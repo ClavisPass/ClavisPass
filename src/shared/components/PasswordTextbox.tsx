@@ -69,6 +69,7 @@ function PasswordTextbox(props: Props) {
     >
       <TextInput
         ref={getTextInputRef()}
+        autoFocus={props.autofocus}
         placeholder={props.placeholder}
         outlineStyle={[
           globalStyles.outlineStyle,

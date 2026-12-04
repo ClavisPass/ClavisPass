@@ -238,6 +238,7 @@ function Login(props: Props) {
   const authenticate = useCallback(async () => {
     try {
       setLoading(true);
+      setAutofocus(false);
       setFetchError(null);
       setShowNewData(false);
       setVaultFileContent(null);
@@ -278,6 +279,7 @@ function Login(props: Props) {
           if (local.status === "ok") {
             setVaultFileContent(local.content);
             uploadLocalVaultAfterUnlockRef.current = true;
+            setAutofocus(!hasAuthentication);
             setLoading(false);
 
             if (hasAuthentication && !skipAutomaticSystemAuth) {
@@ -291,8 +293,7 @@ function Login(props: Props) {
               }
             }
 
-            setAutofocus(true);
-            setTimeout(() => textInputRef.current?.focus?.(), 50);
+            if (hasAuthentication) setAutofocus(true);
             return;
           }
 
@@ -323,6 +324,7 @@ function Login(props: Props) {
         return;
       }
       setVaultFileContent(res.content);
+      setAutofocus(!hasAuthentication);
       setLoading(false);
 
       if (hasAuthentication && !skipAutomaticSystemAuth) {
@@ -336,8 +338,7 @@ function Login(props: Props) {
         }
       }
 
-      setAutofocus(true);
-      setTimeout(() => textInputRef.current?.focus?.(), 50);
+      if (hasAuthentication) setAutofocus(true);
     } catch (err) {
       logger.error("[Login] Error during authentication/bootstrap:", err);
       setFetchError("Unexpected error while loading vault.");

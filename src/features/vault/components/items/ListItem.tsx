@@ -33,6 +33,7 @@ import { buildFaviconUrl, normalizeUrl } from "../../utils/digitalCardTheme";
 import { detectTauriEnvironment } from "../../../../infrastructure/platform/isTauri";
 import AppIcon from "../../../../shared/components/icons/AppIcon";
 import { getItemSurfaceStyle } from "../../../../shared/ui/glass";
+import { getDateTime } from "../../../../shared/utils/Timestamp";
 
 const failedFaviconUrls = new Set<string>();
 const nonSelectableImageStyle =
@@ -376,7 +377,9 @@ function ListItem(props: Props) {
   const updateListItem = (recipe: (entry: ValuesType) => ValuesType) => {
     vault.update((draft) => {
       draft.values = draft.values.map((entry) =>
-        entry.id === props.item.id ? recipe(entry) : entry,
+        entry.id === props.item.id
+          ? { ...recipe(entry), lastUpdated: getDateTime() }
+          : entry,
       );
     });
   };

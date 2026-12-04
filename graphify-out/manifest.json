@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "android/app/build.gradle": {
-    "mtime": 1794250421.7089822,
-    "seen": 1794250960.1453707,
-    "ast_hash": "09086293046a1a2fddf786b5cee2d9ac",
+    "mtime": 1794252585.0267377,
+    "seen": 1794261498.4391317,
+    "ast_hash": "d354cae8b0c40da60b398f6941f14683",
     "semantic_hash": ""
   },
   "android/app/src/main/java/com/clavispass/app/dev/MainActivity.kt": {
@@ -66,9 +66,9 @@
     "semantic_hash": "10dd3bd4339547244795c1f22d47fb08"
   },
   "app.json": {
-    "mtime": 1794250421.662261,
-    "seen": 1794250960.1453707,
-    "ast_hash": "bd03caa6d95e7cdc9ac3f2d40a7939e7",
+    "mtime": 1794252584.955542,
+    "seen": 1794261498.4391317,
+    "ast_hash": "0c86d531f4c90a625575d19d0cb18c3d",
     "semantic_hash": ""
   },
   "babel.config.js": {
@@ -348,9 +348,9 @@
     "semantic_hash": "a2706e6d0ad37eeac667c2f51124451c"
   },
   "package.json": {
-    "mtime": 1794250820.0673995,
-    "seen": 1794250960.1453707,
-    "ast_hash": "29d582c0fbc671e53a272cb4ad4d92b2",
+    "mtime": 1794252584.9090798,
+    "seen": 1794261498.4391317,
+    "ast_hash": "6722c4da9bc1217355b479b84d966836",
     "semantic_hash": ""
   },
   "plugins/withAndroidApplicationId.js": {
@@ -420,9 +420,9 @@
     "semantic_hash": "885f4c11e934508a30eb4632f05fb3cd"
   },
   "src-tauri/Cargo.toml": {
-    "mtime": 1794250421.6824226,
-    "seen": 1794250960.1453707,
-    "ast_hash": "ecb1674c166199101dd9c68cf434fe7f",
+    "mtime": 1794252585.0011747,
+    "seen": 1794261498.4391317,
+    "ast_hash": "3c7295593f14ddec3f95c7aac0b3ae98",
     "semantic_hash": ""
   },
   "src-tauri/build.rs": {
@@ -564,9 +564,9 @@
     "semantic_hash": "1e81aa389c93e45a2c7ebe55da44bbc2"
   },
   "src-tauri/tauri.conf.json": {
-    "mtime": 1794250421.68091,
-    "seen": 1794250960.1453707,
-    "ast_hash": "763d16b73b4cbf6448b4206937f1f4f5",
+    "mtime": 1794252584.97426,
+    "seen": 1794261498.4391317,
+    "ast_hash": "cba6c5ef425446ccd33cd521bc43eea5",
     "semantic_hash": ""
   },
   "src/app/auth/ProtectedRoute.tsx": {
@@ -804,9 +804,9 @@
     "semantic_hash": "b18c005154696b758d73359a31d7bcfd"
   },
   "src/features/auth/components/Login.tsx": {
-    "mtime": 1794249885.37717,
-    "seen": 1794249893.7993824,
-    "ast_hash": "5edae184415675ed7f43e2e01019d197",
+    "mtime": 1794261444.7627852,
+    "seen": 1794261498.4391317,
+    "ast_hash": "0fb004124ead8741c772659419426dce",
     "semantic_hash": ""
   },
   "src/features/auth/model/ScreenLockLogoutController.ts": {
@@ -1242,9 +1242,9 @@
     "semantic_hash": "f3b09603df0d91cbfe38a6b2f832b512"
   },
   "src/features/vault/components/items/ListItem.tsx": {
-    "mtime": 1791915389.299791,
-    "seen": 1791915440.9728184,
-    "ast_hash": "d3c2adab842bad7b823ad49036159ab1",
+    "mtime": 1796391908.8585205,
+    "seen": 1796392022.0548828,
+    "ast_hash": "ab89593eb8fb48d1ed6b3a4885f77360",
     "semantic_hash": ""
   },
   "src/features/vault/components/items/TotpItem.tsx": {
@@ -2676,10 +2676,10 @@
     "semantic_hash": "dd101aa0eeed11140a110b2c987d8c66"
   },
   "src/shared/components/PasswordTextbox.tsx": {
-    "mtime": 1789326403.2712505,
-    "seen": 1791564566.803268,
-    "ast_hash": "93228e77911ad4e4c3cae8723e10db69",
-    "semantic_hash": "93228e77911ad4e4c3cae8723e10db69"
+    "mtime": 1794261444.7451284,
+    "seen": 1794261498.4391317,
+    "ast_hash": "d71affcf456ede9314d79962cedfa932",
+    "semantic_hash": ""
   },
   "src/shared/components/SearchHeader.tsx": {
     "mtime": 1791839351.202639,
@@ -3180,9 +3180,9 @@
     "semantic_hash": "807abc3d57ccbace3e7141c8abd12374"
   },
   "version.json": {
-    "mtime": 1794250399.8716335,
-    "seen": 1794250960.1575944,
-    "ast_hash": "2c11cef119d7d011e5e168891cd24c41",
+    "mtime": 1794252572.2537498,
+    "seen": 1794261498.4391317,
+    "ast_hash": "99a8fae49a8e3d130e60dc44b63fcc8c",
     "semantic_hash": ""
   },
   "vitest.config.ts": {
@@ -3981,6 +3981,12 @@
     "mtime": 1794222732.102826,
     "seen": 1794222787.467598,
     "ast_hash": "7d65e5631f6aaeee1388ae4a5cbcd93f",
+    "semantic_hash": ""
+  },
+  "src/features/vault/components/items/ListItem.persistence.test.tsx": {
+    "mtime": 1796392030.7056043,
+    "seen": 1796392065.9345443,
+    "ast_hash": "9ab76405463d2a384843d660287af99c",
     "semantic_hash": ""
   }
 }
