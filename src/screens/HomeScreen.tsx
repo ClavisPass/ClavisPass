@@ -40,6 +40,11 @@ import Blur from "../shared/components/Blur";
 import AppChip from "../shared/components/chips/AppChip";
 import FolderFilter from "../features/vault/components/FolderFilter";
 import AnimatedContainer from "../shared/components/container/AnimatedContainer";
+import {
+  WindowDragRegion,
+  WindowNoDragRegion,
+  windowNoDragStyle as webNoDragStyle,
+} from "../shared/components/WindowDragRegion";
 import SearchInput from "../shared/components/SearchInput";
 import {
   useFocusEffect,
@@ -199,23 +204,6 @@ const compactSearchExit = () => {
     },
   };
 };
-const webNoDragStyle =
-  Platform.OS === "web"
-    ? ({
-        WebkitAppRegion: "no-drag",
-        appRegion: "no-drag",
-      } as any)
-    : null;
-const webDragStyle =
-  Platform.OS === "web"
-    ? ({
-        WebkitAppRegion: "drag",
-        appRegion: "drag",
-        cursor: "default",
-      } as any)
-    : null;
-const webDragRegionProps =
-  Platform.OS === "web" ? ({ dataSet: { tauriDragRegion: "" } } as any) : null;
 
 type HomeValueListItemProps = {
   item: ValuesType;
@@ -1875,10 +1863,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
                 </Animated.View>
               ) : (
                 <Animated.View
-                  id="home-header-brand-drag-region"
-                  {...(isFocused && !searchHeaderVisible
-                    ? webDragRegionProps
-                    : null)}
                   entering={FadeInLeft.duration(180).easing(
                     headerSearchTransition,
                   )}
@@ -1896,24 +1880,28 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
                       position: "relative",
                       zIndex: 5,
                     },
-                    isFocused && !searchHeaderVisible ? webDragStyle : null,
                   ]}
                 >
-                  <AppHeaderBrand compact={isCompactHeader} />
+                  <WindowDragRegion
+                    id="home-header-brand-drag-region"
+                    enabled={isFocused && !searchHeaderVisible}
+                    style={{
+                      flex: 1,
+                      alignSelf: "stretch",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <AppHeaderBrand compact={isCompactHeader} />
+                  </WindowDragRegion>
                 </Animated.View>
               )}
               {!isCompactHeader ? (
-                <View
+                <WindowNoDragRegion
                   id="home-wide-search"
                   style={{
                     height: 34,
-                    left: "50%",
-                    marginLeft: -wideSearchWidth / 2,
-                    position: "absolute",
-                    top: 0,
                     width: wideSearchWidth,
-                    zIndex: 6,
-                    ...webNoDragStyle,
+                    flexShrink: 0,
                   }}
                 >
                   <SearchInput
@@ -1925,38 +1913,39 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
                     height={34}
                     fontSize={13}
                   />
-                </View>
+                </WindowNoDragRegion>
               ) : null}
               {isCompactHeader ? (
                 !searchHeaderVisible ? (
-                  <IconButton
-                    accessibilityLabel={t("home:search")}
-                    icon="magnify"
-                    iconColor={theme.colors.primary}
-                    size={22}
-                    onPress={openHeaderSearch}
-                    style={{
-                      margin: 0,
-                      marginRight: 0,
-                      width: 36,
-                      height: 32,
-                      position: "relative",
-                      zIndex: 5,
-                      ...webNoDragStyle,
-                    }}
-                  />
+                  <WindowNoDragRegion>
+                    <IconButton
+                      accessibilityLabel={t("home:search")}
+                      icon="magnify"
+                      iconColor={theme.colors.primary}
+                      size={22}
+                      onPress={openHeaderSearch}
+                      style={{
+                        margin: 0,
+                        marginRight: 0,
+                        width: 36,
+                        height: 32,
+                        position: "relative",
+                        zIndex: 5,
+                        ...webNoDragStyle,
+                      }}
+                    />
+                  </WindowNoDragRegion>
                 ) : null
               ) : (
-                <View
+                <WindowDragRegion
                   id="home-header-right-drag-region"
-                  {...(isFocused ? webDragRegionProps : null)}
+                  enabled={isFocused}
                   style={[
                     {
                       flex: 1,
                       alignSelf: "stretch",
                       minHeight: 34,
                     },
-                    isFocused ? webDragStyle : null,
                   ]}
                 />
               )}

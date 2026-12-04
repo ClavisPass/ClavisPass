@@ -54,26 +54,15 @@ import FirstOpened from "../features/onboarding/components/FirstOpened";
 import { useSetting } from "../app/providers/SettingsProvider";
 import Modal from "../shared/components/modals/Modal";
 import AnimatedPressable from "../shared/components/AnimatedPressable";
+import { WindowDragRegion } from "../shared/components/WindowDragRegion";
 import {
   TITLEBAR_CONTROLS_WIDTH,
   TITLEBAR_HEIGHT,
 } from "../shared/components/titlebarMetrics";
 import { resolveWindowControlsSide } from "../infrastructure/platform/windowControls";
-import {
-  getGlassChromeStyle,
-  getScreenContentStyle,
-} from "../shared/ui/glass";
+import { getGlassChromeStyle, getScreenContentStyle } from "../shared/ui/glass";
 
 type LoginScreenProps = NativeStackScreenProps<LoginStackParamList, "Login">;
-
-const webDragRegionProps =
-  Platform.OS === "web"
-    ? ({ dataSet: { tauriDragRegion: "" } } as any)
-    : null;
-const webDragStyle =
-  Platform.OS === "web"
-    ? ({ WebkitAppRegion: "drag", appRegion: "drag", cursor: "default" } as const)
-    : undefined;
 
 const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
   const { isOnline } = useOnline();
@@ -117,11 +106,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
       setHeaderSpacing(0);
       setTitlebarCenterGap(0);
       setTitlebarOverlayDragEnabled(false);
-    }, [
-      setHeaderSpacing,
-      setTitlebarCenterGap,
-      setTitlebarOverlayDragEnabled,
-    ]),
+    }, [setHeaderSpacing, setTitlebarCenterGap, setTitlebarOverlayDragEnabled]),
   );
 
   const loadUserInfo = useCallback(async () => {
@@ -316,7 +301,9 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
         <View
           style={{
             ...glassChromeStyle,
-            minHeight: isWideLoginLayout ? undefined : 37 + Constants.statusBarHeight,
+            minHeight: isWideLoginLayout
+              ? undefined
+              : 37 + Constants.statusBarHeight,
             width: "100%",
             display: "flex",
             flexDirection: "column",
@@ -343,17 +330,21 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
                   : 0,
             }}
           >
-            <View
-              {...webDragRegionProps}
-              style={{ flex: 1, minWidth: 0, justifyContent: "center", ...webDragStyle }}
+            <WindowDragRegion
+              enabled={isFocused}
+              style={{ flex: 1, minWidth: 0, justifyContent: "center" }}
             >
               <AppHeaderBrand compact={!isWideLoginLayout} />
-            </View>
+            </WindowDragRegion>
           </View>
         </View>
         <View
           id="clavispass-login-page"
-          style={[screenContentStyle, styles.page, showSplitLayout && styles.splitPage]}
+          style={[
+            screenContentStyle,
+            styles.page,
+            showSplitLayout && styles.splitPage,
+          ]}
         >
           {showSplitLayout && !showStartupLogo ? (
             <AnimatedLoginVisual
@@ -442,7 +433,9 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
                       size={18}
                       color={theme.colors.primary}
                     />
-                    <Text style={{ color: theme.colors.primary, flexShrink: 1 }}>
+                    <Text
+                      style={{ color: theme.colors.primary, flexShrink: 1 }}
+                    >
                       {t("login:cloudSave")}
                     </Text>
                   </View>
@@ -483,7 +476,9 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
                         size={18}
                         color={theme.colors.primary}
                       />
-                      <Text style={{ color: theme.colors.primary, flexShrink: 1 }}>
+                      <Text
+                        style={{ color: theme.colors.primary, flexShrink: 1 }}
+                      >
                         {connectedProviderLabel}
                       </Text>
                     </View>

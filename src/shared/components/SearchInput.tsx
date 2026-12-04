@@ -3,11 +3,14 @@ import {
   Platform,
   StyleSheet,
   TextInput as NativeTextInput,
-  View,
 } from "react-native";
 import type { StyleProp, TextStyle, ViewStyle } from "react-native";
 import { IconButton, Searchbar } from "react-native-paper";
 import { useTheme } from "../../app/providers/ThemeProvider";
+import {
+  WindowNoDragRegion,
+  windowNoDragStyle as webNoDragStyle,
+} from "./WindowDragRegion";
 
 type SearchInputProps = {
   value: string;
@@ -23,14 +26,6 @@ type SearchInputProps = {
   style?: StyleProp<ViewStyle>;
   inputStyle?: StyleProp<TextStyle>;
 };
-
-const webNoDragStyle =
-  Platform.OS === "web"
-    ? ({
-        WebkitAppRegion: "no-drag",
-        appRegion: "no-drag",
-      } as any)
-    : null;
 
 function focusRef(ref: React.RefObject<any>) {
   requestAnimationFrame(() => {
@@ -94,7 +89,7 @@ const SearchInput = forwardRef<any, SearchInputProps>(
 
     if (compact) {
       return (
-        <View style={fieldStyle}>
+        <WindowNoDragRegion style={fieldStyle}>
           <NativeTextInput
             ref={inputRef}
             autoFocus={autoFocus}
@@ -120,6 +115,7 @@ const SearchInput = forwardRef<any, SearchInputProps>(
                 includeFontPadding: false,
                 outlineStyle: "none",
               } as any,
+              Platform.OS === "web" ? ({ cursor: "text" } as any) : null,
               inputStyle,
             ]}
           />
@@ -138,49 +134,52 @@ const SearchInput = forwardRef<any, SearchInputProps>(
               }}
             />
           ) : null}
-        </View>
+        </WindowNoDragRegion>
       );
     }
 
     return (
-      <Searchbar
-        ref={inputRef}
-        autoFocus={autoFocus}
-        inputStyle={[
-          {
-            height,
-            minHeight: height,
-            fontSize,
-            color: theme.colors.onSurface,
-            paddingVertical: 0,
-          },
-          inputStyle,
-        ]}
-        style={fieldStyle}
-        placeholder={placeholder}
-        onChangeText={onChangeText}
-        value={value}
-        loading={false}
-        iconColor={theme.colors.onSurfaceVariant}
-        placeholderTextColor={theme.colors.onSurfaceVariant}
-        right={() =>
-          value ? (
-            <IconButton
-              accessibilityLabel={resetLabel}
-              icon="close"
-              iconColor={theme.colors.onSurfaceVariant}
-              size={Math.min(18, height - 12)}
-              onPress={clear}
-              style={{
-                marginVertical: 0,
-                marginLeft: 0,
-                marginRight: 1,
-                ...webNoDragStyle,
-              }}
-            />
-          ) : null
-        }
-      />
+      <WindowNoDragRegion style={{ width: "100%" }}>
+        <Searchbar
+          ref={inputRef}
+          autoFocus={autoFocus}
+          inputStyle={[
+            {
+              height,
+              minHeight: height,
+              fontSize,
+              color: theme.colors.onSurface,
+              paddingVertical: 0,
+            },
+            Platform.OS === "web" ? ({ cursor: "text" } as any) : null,
+            inputStyle,
+          ]}
+          style={fieldStyle}
+          placeholder={placeholder}
+          onChangeText={onChangeText}
+          value={value}
+          loading={false}
+          iconColor={theme.colors.onSurfaceVariant}
+          placeholderTextColor={theme.colors.onSurfaceVariant}
+          right={() =>
+            value ? (
+              <IconButton
+                accessibilityLabel={resetLabel}
+                icon="close"
+                iconColor={theme.colors.onSurfaceVariant}
+                size={Math.min(18, height - 12)}
+                onPress={clear}
+                style={{
+                  marginVertical: 0,
+                  marginLeft: 0,
+                  marginRight: 1,
+                  ...webNoDragStyle,
+                }}
+              />
+            ) : null
+          }
+        />
+      </WindowNoDragRegion>
     );
   },
 );

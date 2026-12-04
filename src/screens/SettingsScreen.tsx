@@ -18,6 +18,11 @@ import Constants from "expo-constants";
 import * as Updates from "expo-updates";
 import AnimatedContainer from "../shared/components/container/AnimatedContainer";
 import {
+  WindowDragRegion,
+  WindowNoDragRegion,
+  windowNoDragStyle as webNoDragStyle,
+} from "../shared/components/WindowDragRegion";
+import {
   useFocusEffect,
   useIsFocused,
   useScrollToTop,
@@ -177,23 +182,6 @@ const compactSearchExit = () => {
     },
   };
 };
-const webNoDragStyle =
-  Platform.OS === "web"
-    ? ({
-        WebkitAppRegion: "no-drag",
-        appRegion: "no-drag",
-      } as any)
-    : null;
-const webDragStyle =
-  Platform.OS === "web"
-    ? ({
-        WebkitAppRegion: "drag",
-        appRegion: "drag",
-        cursor: "default",
-      } as any)
-    : null;
-const webDragRegionProps =
-  Platform.OS === "web" ? ({ dataSet: { tauriDragRegion: "" } } as any) : null;
 
 const normalizeSettingsSearch = (value: string) =>
   value
@@ -1275,8 +1263,6 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
           </Animated.View>
         ) : (
           <Animated.View
-            id="settings-header-title-drag-region"
-            {...(isFocused && !searchHeaderVisible ? webDragRegionProps : null)}
             entering={FadeInLeft.duration(180).easing(settingsSearchTransition)}
             exiting={FadeOutLeft.duration(120).easing(settingsSearchTransition)}
             layout={Layout.duration(180).easing(settingsSearchTransition)}
@@ -1290,34 +1276,39 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
                 position: "relative",
                 zIndex: 5,
               },
-              isFocused && !searchHeaderVisible ? webDragStyle : null,
             ]}
           >
-            <Text
+            <WindowDragRegion
+              id="settings-header-title-drag-region"
+              enabled={isFocused && !searchHeaderVisible}
               style={{
-                color: theme.colors.onSurfaceVariant,
-                userSelect: "none",
-                fontSize: 15,
-                marginLeft: 16,
+                flex: 1,
+                alignSelf: "stretch",
+                justifyContent: "center",
               }}
-              variant="titleSmall"
-              numberOfLines={1}
             >
-              {t("bar:Settings")}
-            </Text>
+              <Text
+                style={{
+                  color: theme.colors.onSurfaceVariant,
+                  userSelect: "none",
+                  fontSize: 15,
+                  marginLeft: 16,
+                }}
+                variant="titleSmall"
+                numberOfLines={1}
+              >
+                {t("bar:Settings")}
+              </Text>
+            </WindowDragRegion>
           </Animated.View>
         )}
         {!isCompactHeader ? (
-          <View
+          <WindowNoDragRegion
             id="settings-wide-search"
             style={{
               height: 34,
-              left: "50%",
-              marginLeft: -wideSearchWidth / 2,
-              position: "absolute",
               width: wideSearchWidth,
-              zIndex: 6,
-              ...webNoDragStyle,
+              flexShrink: 0,
             }}
           >
             <SearchInput
@@ -1329,38 +1320,39 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
               height={34}
               fontSize={13}
             />
-          </View>
+          </WindowNoDragRegion>
         ) : null}
         {isCompactHeader ? (
           !searchHeaderVisible ? (
-            <IconButton
-              accessibilityLabel={t("settings:search")}
-              icon="magnify"
-              iconColor={theme.colors.primary}
-              size={22}
-              onPress={openHeaderSearch}
-              style={{
-                margin: 0,
-                marginRight: 8,
-                width: 36,
-                height: 32,
-                position: "relative",
-                zIndex: 5,
-                ...webNoDragStyle,
-              }}
-            />
+            <WindowNoDragRegion>
+              <IconButton
+                accessibilityLabel={t("settings:search")}
+                icon="magnify"
+                iconColor={theme.colors.primary}
+                size={22}
+                onPress={openHeaderSearch}
+                style={{
+                  margin: 0,
+                  marginRight: 8,
+                  width: 36,
+                  height: 32,
+                  position: "relative",
+                  zIndex: 5,
+                  ...webNoDragStyle,
+                }}
+              />
+            </WindowNoDragRegion>
           ) : null
         ) : (
-          <View
+          <WindowDragRegion
             id="settings-header-right-drag-region"
-            {...(isFocused ? webDragRegionProps : null)}
+            enabled={isFocused}
             style={[
               {
                 flex: 1,
                 alignSelf: "stretch",
                 minHeight: 34,
               },
-              isFocused ? webDragStyle : null,
             ]}
           />
         )}

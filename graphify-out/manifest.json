@@ -2502,9 +2502,9 @@
     "semantic_hash": ""
   },
   "src/screens/HomeScreen.tsx": {
-    "mtime": 1794220713.6818578,
-    "seen": 1794220817.632496,
-    "ast_hash": "e252b9906717d3d46b190fff132a496c",
+    "mtime": 1796393526.537957,
+    "seen": 1796393562.382966,
+    "ast_hash": "63874d16be2e42f38febe0af123e3b4a",
     "semantic_hash": ""
   },
   "src/screens/IdentitiesScreen.tsx": {
@@ -2520,9 +2520,9 @@
     "semantic_hash": ""
   },
   "src/screens/LoginScreen.tsx": {
-    "mtime": 1794249906.6048882,
-    "seen": 1794249964.1633406,
-    "ast_hash": "fc042a2317c05f976595252f701746cb",
+    "mtime": 1796393404.3135862,
+    "seen": 1796393562.382966,
+    "ast_hash": "9a1e7559a33f00a3c9977216f73e1341",
     "semantic_hash": ""
   },
   "src/screens/LogoutScreen.render.test.tsx": {
@@ -2562,9 +2562,9 @@
     "semantic_hash": ""
   },
   "src/screens/SettingsScreen.tsx": {
-    "mtime": 1794224102.6959708,
-    "seen": 1794224128.5436764,
-    "ast_hash": "11f8ac9cf176684dd14e049a1e424bdd",
+    "mtime": 1796393526.64732,
+    "seen": 1796393562.382966,
+    "ast_hash": "775d2d42281c8fe7542fb8d18497711b",
     "semantic_hash": ""
   },
   "src/screens/TotpScanScreen.tsx": {
@@ -2622,9 +2622,9 @@
     "semantic_hash": "74f7ca5a01188bbf22865cf116cbb5d4"
   },
   "src/shared/components/CustomTitlebar.tsx": {
-    "mtime": 1791750915.1619744,
-    "seen": 1791751099.3240235,
-    "ast_hash": "4862487bdcc2bcd393aef740f3fdd2af",
+    "mtime": 1796393403.7858658,
+    "seen": 1796393562.3834753,
+    "ast_hash": "26cae7099205acb93f02c62d2ced62ed",
     "semantic_hash": ""
   },
   "src/shared/components/Divider.tsx": {
@@ -2658,9 +2658,9 @@
     "semantic_hash": "66520285978f761c342edefb8a64666f"
   },
   "src/shared/components/Header.tsx": {
-    "mtime": 1791913155.495141,
-    "seen": 1791913191.5643644,
-    "ast_hash": "f664adbf22d172d0b6057ecfbd7921e6",
+    "mtime": 1796393403.6216726,
+    "seen": 1796393562.3834753,
+    "ast_hash": "7a5d95718b71e9aa0b4be1df6a8550b4",
     "semantic_hash": ""
   },
   "src/shared/components/HintCard.tsx": {
@@ -2682,15 +2682,15 @@
     "semantic_hash": ""
   },
   "src/shared/components/SearchHeader.tsx": {
-    "mtime": 1791839351.202639,
-    "seen": 1791839405.2388453,
-    "ast_hash": "69974b9b8d15512ee3fb84bef251749c",
+    "mtime": 1796393496.5947163,
+    "seen": 1796393562.3834753,
+    "ast_hash": "d0887b7143bf669972878483110bf231",
     "semantic_hash": ""
   },
   "src/shared/components/SearchInput.tsx": {
-    "mtime": 1794224102.6827435,
-    "seen": 1794224128.5436764,
-    "ast_hash": "76963079498efe3c8a77049587ef9dad",
+    "mtime": 1796393403.74699,
+    "seen": 1796393562.3834753,
+    "ast_hash": "95df58715ad7c04fe008deab0fefceee",
     "semantic_hash": ""
   },
   "src/shared/components/StartupScreen.tsx": {
@@ -3336,9 +3336,9 @@
     "semantic_hash": ""
   },
   "docs/context/ui.md": {
-    "mtime": 1791564877.003196,
-    "seen": 1791564931.2506914,
-    "ast_hash": "8b9a4983dee8422a36ee1788e1ac42b5",
+    "mtime": 1796393467.337919,
+    "seen": 1796393562.3834753,
+    "ast_hash": "c44270d643d0b2cee3f6a3856f6fe910",
     "semantic_hash": ""
   },
   "docs/context/vault-modules.md": {
@@ -3987,6 +3987,18 @@
     "mtime": 1796392030.7056043,
     "seen": 1796392065.9345443,
     "ast_hash": "9ab76405463d2a384843d660287af99c",
+    "semantic_hash": ""
+  },
+  "src/shared/components/WindowDragRegion.test.tsx": {
+    "mtime": 1796393496.6632924,
+    "seen": 1796393562.3834753,
+    "ast_hash": "26c276b91832d89f01ebec99f774002f",
+    "semantic_hash": ""
+  },
+  "src/shared/components/WindowDragRegion.tsx": {
+    "mtime": 1796393265.9934838,
+    "seen": 1796393562.3834753,
+    "ast_hash": "d51d5472f557109031ae806befc5bd3c",
     "semantic_hash": ""
   }
 }

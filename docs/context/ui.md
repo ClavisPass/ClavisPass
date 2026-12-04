@@ -35,6 +35,10 @@ When changing headers, compact headers, search placement, titlebars, window cont
 - Verify `CustomTitlebar.tsx`.
 - Interactive controls must stay outside drag overlays.
 - Empty header space should remain draggable on desktop.
+- Use `WindowDragRegion` for empty space and decorative titles/logos only. Its children are pointer-transparent on web so Tauri hits the handle itself.
+- Put inputs, back buttons, and arbitrary header actions in sibling `WindowNoDragRegion` slots, never inside a drag region. `Header` protects its `leftNode` and action slots automatically.
+- Use Tauri's data attribute through the shared component; do not add CSS `app-region: drag` or cursor rules targeting all drag-region descendants.
+- Keep header search in the flex row between drag regions, not absolutely positioned over them. Preserve this separation in compact mode and animations.
 
 ## Menus And Dropdowns
 

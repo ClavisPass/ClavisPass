@@ -20,6 +20,7 @@ import {
 import { resolveWindowControlsSide } from "../../infrastructure/platform/windowControls";
 import { isDemoDistribution } from "../utils/distribution";
 import { suppressNextSystemAuthAutoUnlock } from "../../features/auth/utils/systemAuthAutoUnlock";
+import { WindowNoDragRegion } from "./WindowDragRegion";
 
 export { TITLEBAR_CONTROLS_WIDTH, TITLEBAR_HEIGHT };
 
@@ -63,7 +64,7 @@ function WindowControls(props: WindowControlsProps) {
   const macIconColor = "rgba(45, 45, 45, 0.72)";
 
   return (
-    <View
+    <WindowNoDragRegion
       style={styles.windowControls}
       pointerEvents="box-none"
       {...({
@@ -115,13 +116,13 @@ function WindowControls(props: WindowControlsProps) {
           <Icon source="arrow-expand" size={7} color={macIconColor} />
         ) : null}
       </View>
-    </View>
+    </WindowNoDragRegion>
   );
 }
 
 function WindowsWindowControls(props: WindowControlsProps) {
   return (
-    <View
+    <WindowNoDragRegion
       style={{
         display: "flex",
         flexDirection: "row",
@@ -146,11 +147,7 @@ function WindowsWindowControls(props: WindowControlsProps) {
           borderRadius: 4,
         }}
       >
-        <Icon
-          source={"window-minimize"}
-          size={20}
-          color="#787FF6"
-        />
+        <Icon source={"window-minimize"} size={20} color="#787FF6" />
       </AnimatedPressable>
       <AnimatedPressable
         {...({ className: "clavispass-cursor-pointer" } as any)}
@@ -167,13 +164,9 @@ function WindowsWindowControls(props: WindowControlsProps) {
           borderBottomEndRadius: 12,
         }}
       >
-        <Icon
-          source={"window-close"}
-          size={20}
-          color="#787FF6"
-        />
+        <Icon source={"window-close"} size={20} color="#787FF6" />
       </AnimatedPressable>
-    </View>
+    </WindowNoDragRegion>
   );
 }
 
@@ -242,9 +235,8 @@ function CustomTitlebar() {
             user-select: text;
           }
 
-          [data-tauri-drag-region],
-          [data-tauri-drag-region] * {
-            cursor: default !important;
+          [data-tauri-drag-region] {
+            cursor: default;
           }
 
           .clavispass-cursor-pointer,

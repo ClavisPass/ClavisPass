@@ -19,13 +19,15 @@ import Animated, {
 
 import { useTheme } from "../../app/providers/ThemeProvider";
 import { useSetting } from "../../app/providers/SettingsProvider";
-import {
-  TITLEBAR_CONTROLS_WIDTH,
-  TITLEBAR_HEIGHT,
-} from "./titlebarMetrics";
+import { TITLEBAR_CONTROLS_WIDTH, TITLEBAR_HEIGHT } from "./titlebarMetrics";
 import { resolveWindowControlsSide } from "../../infrastructure/platform/windowControls";
 import SearchInput from "./SearchInput";
 import { getGlassChromeStyle } from "../ui/glass";
+import {
+  WindowDragRegion,
+  WindowNoDragRegion,
+  windowNoDragStyle as webNoDragStyle,
+} from "./WindowDragRegion";
 
 const searchTransition = Easing.out(Easing.cubic);
 
@@ -82,26 +84,6 @@ const compactSearchExit = () => {
     },
   };
 };
-
-const webNoDragStyle =
-  Platform.OS === "web"
-    ? ({
-        WebkitAppRegion: "no-drag",
-        appRegion: "no-drag",
-      } as any)
-    : null;
-
-const webDragStyle =
-  Platform.OS === "web"
-    ? ({
-        WebkitAppRegion: "drag",
-        appRegion: "drag",
-        cursor: "default",
-      } as any)
-    : null;
-
-const webDragRegionProps =
-  Platform.OS === "web" ? ({ dataSet: { tauriDragRegion: "" } } as any) : null;
 
 type SearchHeaderProps = {
   idPrefix: string;
@@ -363,8 +345,6 @@ export default function SearchHeader({
           </Animated.View>
         ) : (
           <Animated.View
-            id={`${idPrefix}-header-title-drag-region`}
-            {...(isFocused && !searchHeaderVisible ? webDragRegionProps : null)}
             entering={FadeInLeft.duration(180).easing(searchTransition)}
             exiting={FadeOutLeft.duration(120).easing(searchTransition)}
             layout={Layout.duration(180).easing(searchTransition)}
@@ -378,48 +358,57 @@ export default function SearchHeader({
                 position: "relative",
                 zIndex: 5,
               },
-              isFocused && !searchHeaderVisible ? webDragStyle : null,
             ]}
           >
             {onBack ? (
-              <IconButton
-                icon="chevron-left"
-                iconColor={theme.colors.primary}
-                size={20}
-                onPress={onBack}
-                style={[
-                  { margin: 0 },
-                  webNoDragStyle,
-                  Platform.OS === "web" ? ({ cursor: "pointer" } as any) : null,
-                ]}
-              />
+              <WindowNoDragRegion>
+                <IconButton
+                  icon="chevron-left"
+                  iconColor={theme.colors.primary}
+                  size={20}
+                  onPress={onBack}
+                  style={[
+                    { margin: 0 },
+                    webNoDragStyle,
+                    Platform.OS === "web"
+                      ? ({ cursor: "pointer" } as any)
+                      : null,
+                  ]}
+                />
+              </WindowNoDragRegion>
             ) : null}
-            <Text
+            <WindowDragRegion
+              id={`${idPrefix}-header-title-drag-region`}
+              enabled={isFocused && !searchHeaderVisible}
               style={{
-                color: theme.colors.onSurfaceVariant,
-                userSelect: "none",
-                fontSize: 15,
-                marginLeft: onBack ? 0 : 16,
+                flex: 1,
+                alignSelf: "stretch",
+                justifyContent: "center",
               }}
-              variant="titleSmall"
-              numberOfLines={1}
             >
-              {title}
-            </Text>
+              <Text
+                style={{
+                  color: theme.colors.onSurfaceVariant,
+                  userSelect: "none",
+                  fontSize: 15,
+                  marginLeft: onBack ? 0 : 16,
+                }}
+                variant="titleSmall"
+                numberOfLines={1}
+              >
+                {title}
+              </Text>
+            </WindowDragRegion>
           </Animated.View>
         )}
 
         {!isCompactHeader ? (
-          <View
+          <WindowNoDragRegion
             id={`${idPrefix}-wide-search`}
             style={{
               height: 34,
-              left: "50%",
-              marginLeft: -wideSearchWidth / 2,
-              position: "absolute",
               width: wideSearchWidth,
-              zIndex: 6,
-              ...webNoDragStyle,
+              flexShrink: 0,
             }}
           >
             <SearchInput
@@ -431,39 +420,40 @@ export default function SearchHeader({
               height={34}
               fontSize={13}
             />
-          </View>
+          </WindowNoDragRegion>
         ) : null}
 
         {isCompactHeader ? (
           !searchHeaderVisible ? (
-            <IconButton
-              accessibilityLabel={placeholder}
-              icon="magnify"
-              iconColor={theme.colors.primary}
-              size={22}
-              onPress={openHeaderSearch}
-              style={{
-                margin: 0,
-                marginRight: 8,
-                width: 36,
-                height: 32,
-                position: "relative",
-                zIndex: 5,
-                ...webNoDragStyle,
-              }}
-            />
+            <WindowNoDragRegion>
+              <IconButton
+                accessibilityLabel={placeholder}
+                icon="magnify"
+                iconColor={theme.colors.primary}
+                size={22}
+                onPress={openHeaderSearch}
+                style={{
+                  margin: 0,
+                  marginRight: 8,
+                  width: 36,
+                  height: 32,
+                  position: "relative",
+                  zIndex: 5,
+                  ...webNoDragStyle,
+                }}
+              />
+            </WindowNoDragRegion>
           ) : null
         ) : (
-          <View
+          <WindowDragRegion
             id={`${idPrefix}-header-right-drag-region`}
-            {...(isFocused ? webDragRegionProps : null)}
+            enabled={isFocused}
             style={[
               {
                 flex: 1,
                 alignSelf: "stretch",
                 minHeight: 34,
               },
-              isFocused ? webDragStyle : null,
             ]}
           />
         )}

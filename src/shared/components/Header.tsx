@@ -14,18 +14,7 @@ import { isTauriEnvironment } from "../../infrastructure/platform/isTauri";
 import { resolveWindowControlsSide } from "../../infrastructure/platform/windowControls";
 import { isDemoDistribution } from "../utils/distribution";
 import { getGlassChromeStyle } from "../ui/glass";
-
-const webDragRegionProps =
-  Platform.OS === "web"
-    ? ({ dataSet: { tauriDragRegion: "" } } as any)
-    : null;
-const webNoDragStyle =
-  Platform.OS === "web"
-    ? ({
-        WebkitAppRegion: "no-drag",
-        appRegion: "no-drag",
-      } as any)
-    : null;
+import { WindowDragRegion, WindowNoDragRegion } from "./WindowDragRegion";
 
 type Props = {
   children?: ReactNode;
@@ -37,10 +26,7 @@ type Props = {
 };
 
 function Header(props: Props) {
-  const {
-    theme,
-    darkmode,
-  } = useTheme();
+  const { theme, darkmode } = useTheme();
   const { width } = useWindowDimensions();
   const { value: windowControlsStyle } = useSetting("WINDOW_CONTROLS_STYLE");
   const controlsLeft =
@@ -114,48 +100,59 @@ function Header(props: Props) {
           }}
         >
           {props.onPress ? (
-            <IconButton
-              {...(Platform.OS === "web"
-                ? ({ className: "clavispass-cursor-pointer" } as any)
-                : null)}
-              icon={"chevron-left"}
-              iconColor={theme.colors?.primary}
-              size={20}
-              onPress={props.onPress}
-              style={[
-                { margin: 0 },
-                webNoDragStyle,
-                Platform.OS === "web" ? ({ cursor: "pointer" } as any) : null,
-              ]}
-            />
+            <WindowNoDragRegion>
+              <IconButton
+                {...(Platform.OS === "web"
+                  ? ({ className: "clavispass-cursor-pointer" } as any)
+                  : null)}
+                icon={"chevron-left"}
+                iconColor={theme.colors?.primary}
+                size={20}
+                onPress={props.onPress}
+                style={[
+                  { margin: 0 },
+                  Platform.OS === "web" ? ({ cursor: "pointer" } as any) : null,
+                ]}
+              />
+            </WindowNoDragRegion>
           ) : null}
           {props.title ? (
-            <Text
-              style={{
-                color: theme.colors.onSurfaceVariant,
-                userSelect: "none",
-                fontSize: 15,
-                marginLeft: props.leftNode ? 0 : 16,
-              }}
-              variant="titleSmall"
+            <WindowDragRegion
+              enabled={contentDraggable}
+              style={{ justifyContent: "center" }}
             >
-              {props.title}
-            </Text>
+              <Text
+                style={{
+                  color: theme.colors.onSurfaceVariant,
+                  userSelect: "none",
+                  fontSize: 15,
+                  marginLeft: props.leftNode ? 0 : 16,
+                }}
+                variant="titleSmall"
+              >
+                {props.title}
+              </Text>
+            </WindowDragRegion>
           ) : null}
-          {props.leftNode}
+          {props.leftNode ? (
+            <WindowNoDragRegion style={{ minWidth: 0, flexShrink: 1 }}>
+              {props.leftNode}
+            </WindowNoDragRegion>
+          ) : null}
           {contentDraggable ? (
-            <View
-              {...webDragRegionProps}
-              style={{
-                flex: 1,
-                alignSelf: "stretch",
-                minWidth: 24,
-                cursor: Platform.OS === "web" ? "default" : undefined,
-              } as any}
+            <WindowDragRegion
+              style={
+                {
+                  flex: 1,
+                  alignSelf: "stretch",
+                  minWidth: 24,
+                  cursor: Platform.OS === "web" ? "default" : undefined,
+                } as any
+              }
             />
           ) : null}
         </View>
-        <View
+        <WindowNoDragRegion
           style={{
             display: "flex",
             flexDirection: "row",
@@ -163,11 +160,10 @@ function Header(props: Props) {
             alignItems: "center",
             paddingLeft: 16,
             flexShrink: 0,
-            ...webNoDragStyle,
           }}
         >
           {props.children}
-        </View>
+        </WindowNoDragRegion>
       </View>
     </View>
   );
