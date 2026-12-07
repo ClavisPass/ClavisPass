@@ -128,7 +128,7 @@ export default function AnimatedLoginVisual({
     >
       {!compact ? (
         <LinearGradient
-          style={StyleSheet.absoluteFill}
+          style={[StyleSheet.absoluteFill, { opacity: 0.55 }]}
           colors={
             darkmode
               ? ["#131A28", "#242B44", "#1C2033"]
@@ -146,7 +146,7 @@ export default function AnimatedLoginVisual({
                 <Stop
                   offset="0%"
                   stopColor={darkmode ? "#8F9EF5" : "#A9C4F6"}
-                  stopOpacity={darkmode ? 0.26 : 0.44}
+                  stopOpacity={darkmode ? 0.14 : 0.24}
                 />
                 <Stop
                   offset="100%"

@@ -148,7 +148,7 @@ export default function GlassAppearanceSettings() {
         onPress={() => {
           void reset();
         }}
-        style={{ alignSelf: "flex-start" }}
+        style={{ alignSelf: "flex-start", borderRadius: 12 }}
       >
         {t("common:reset")}
       </Button>

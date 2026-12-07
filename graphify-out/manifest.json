@@ -3870,9 +3870,9 @@
     "semantic_hash": ""
   },
   "src/features/settings/components/GlassAppearanceSettings.tsx": {
-    "mtime": 1794178665.2923813,
-    "seen": 1794178752.6235294,
-    "ast_hash": "4edb46998c09a7fae064dc55a54ab58c",
+    "mtime": 1796642993.665839,
+    "seen": 1796643031.4485986,
+    "ast_hash": "140ada867863f92b3079c2a8cabfbd2e",
     "semantic_hash": ""
   },
   "src/shared/ui/glassAppearance.test.ts": {
@@ -3978,9 +3978,9 @@
     "semantic_hash": ""
   },
   "src/features/auth/components/AnimatedLoginVisual.tsx": {
-    "mtime": 1794222732.102826,
-    "seen": 1794222787.467598,
-    "ast_hash": "7d65e5631f6aaeee1388ae4a5cbcd93f",
+    "mtime": 1796655395.3453295,
+    "seen": 1796655447.882395,
+    "ast_hash": "a839489f066240304c77155143b31e07",
     "semantic_hash": ""
   },
   "src/features/vault/components/items/ListItem.persistence.test.tsx": {
