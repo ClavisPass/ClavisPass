@@ -1,6 +1,6 @@
 [package]
 name = "ClavisPass"
-version = "1.9.9"
+version = "1.9.10"
 description = "ClavisPass"
 authors = ["Arratel"]
 license = ""
