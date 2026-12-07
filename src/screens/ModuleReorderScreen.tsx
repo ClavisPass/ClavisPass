@@ -276,6 +276,7 @@ export default function ModuleReorderScreen({
               flexDirection: "row",
               alignItems: "center",
               gap: 6,
+              marginRight: 8,
               zIndex: 10,
             },
             webNoDragStyle,

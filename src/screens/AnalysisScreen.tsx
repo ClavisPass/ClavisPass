@@ -203,6 +203,21 @@ const AnalysisScreen: React.FC<AnalysisScreenProps> = ({ navigation }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [appliedQuery, setAppliedQuery] = useState("");
   const [filterHeight, setFilterHeight] = useState(32);
+  const listTopInset = filterHeight + GAP;
+
+  useEffect(() => {
+    if (Platform.OS !== "web" || typeof document === "undefined") return;
+
+    const style = document.createElement("style");
+    style.textContent = `
+      [data-clavispass-analysis-list-scroll]::-webkit-scrollbar-track,
+      [data-clavispass-analysis-list-scroll] *::-webkit-scrollbar-track {
+        margin-top: ${listTopInset}px;
+      }
+    `;
+    document.head.appendChild(style);
+    return () => style.remove();
+  }, [listTopInset]);
 
   const deferredAppliedQuery = useDeferredValue(appliedQuery.trim());
   const scrollRef = React.useRef<ScrollView>(null);
@@ -691,12 +706,14 @@ const AnalysisScreen: React.FC<AnalysisScreenProps> = ({ navigation }) => {
 
   const isQualityTab = activeTab === "quality";
   const visibleEntries = isQualityTab ? qualityValues : riskValues;
-  const listTopInset = filterHeight + GAP;
   const fadeStart = Math.max(0, filterHeight - 12);
   const webFade = `linear-gradient(to bottom, transparent ${fadeStart}px, black ${listTopInset}px, black 100%)`;
   const entryList = (
     <ScrollView
       ref={scrollRef}
+      {...(Platform.OS === "web"
+        ? { dataSet: { clavispassAnalysisListScroll: "" } }
+        : {})}
       style={styles.listArea}
       scrollIndicatorInsets={{ top: listTopInset }}
       contentContainerStyle={{
@@ -728,6 +745,7 @@ const AnalysisScreen: React.FC<AnalysisScreenProps> = ({ navigation }) => {
         cardStyle,
         {
           paddingVertical: 18,
+          marginRight: SCROLLBAR_CONTENT_GAP,
           alignItems: "center",
           gap: 10,
         },

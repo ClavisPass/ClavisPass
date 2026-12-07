@@ -1,7 +1,7 @@
-# Graph Report - ClavisPass  (2026-12-04)
+# Graph Report - ClavisPass  (2026-12-07)
 
 ## Corpus Check
-- 604 files · ~371,214 words
+- 604 files · ~371,268 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 37 file(s) not represented in the graph (top: .xml 11, (none) 8, .properties 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0f9437b7`
+- Built from commit: `5fc5266c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -870,7 +870,7 @@ Nodes (37): Interaction Polish, Item Surfaces, react-native-gesture-handler, ext
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `vitest` connect `vitest` to `zod`, `package.json`, `bitwarden.ts`, `pinnedEntries.ts`, `useTheme`, `VaultDataType.ts`, `ClavisPassHubClient.ts`, `SettingsScreen.tsx`, `DeviceStorageClient.ts`, `ModuleReorderScreen.tsx`, `withIosGoogleOAuthScheme.js`, `HomeScreen.tsx`, `vaultDevices.ts`, `store.ts`, `vite.config.ts`, `VaultV2.test.ts`, `vaultIdentity.ts`, `BrowserBridgeWriteSync.tsx`, `App.tsx`, `hotkeys.ts`, `generatePassword.ts`, `getModuleData`, `deriveIdentityClusters.ts`, `CloudStorageClient.ts`, `GoogleDriveLoginButton.tsx`, `domain.ts`?**
-  _High betweenness centrality (0.128) - this node is a cross-community bridge._
+  _High betweenness centrality (0.120) - this node is a cross-community bridge._
 - **What connects `react`, `react-dom`, `tldts` to the rest of the system?**
   _132 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
@@ -880,6 +880,6 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `ModulesType.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.04368752313957793 - nodes in this community are weakly interconnected._
 - **Why does `dependencies` connect `dependencies` to `package.json`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Should `AnalysisScreen.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.12 - nodes in this community are weakly interconnected._

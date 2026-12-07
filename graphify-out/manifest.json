@@ -714,9 +714,9 @@
     "semantic_hash": "af0d2274b90d41dab10114c1bce15864"
   },
   "src/features/analysis/components/Filter.tsx": {
-    "mtime": 1794248255.0916715,
-    "seen": 1794248285.957477,
-    "ast_hash": "e9dd9e231ac90e2d603bf78d2c32f5c4",
+    "mtime": 1796656449.1998525,
+    "seen": 1796656481.919998,
+    "ast_hash": "66a2d89e76d4eeac0e423fd2d906217b",
     "semantic_hash": ""
   },
   "src/features/analysis/components/Pattern.tsx": {
@@ -2442,9 +2442,9 @@
     "semantic_hash": ""
   },
   "src/screens/AnalysisScreen.tsx": {
-    "mtime": 1794248255.0916715,
-    "seen": 1794248285.957477,
-    "ast_hash": "521370a702b932065af8eade6e08eb04",
+    "mtime": 1796656449.1998525,
+    "seen": 1796656481.9209988,
+    "ast_hash": "3386f43d591f9b27a9d3082ed31e4177",
     "semantic_hash": ""
   },
   "src/screens/AttachmentPreviewScreen.native.tsx": {
@@ -2538,9 +2538,9 @@
     "semantic_hash": "a84a4be55a2062174576cbd76f48f018"
   },
   "src/screens/ModuleReorderScreen.tsx": {
-    "mtime": 1791752372.3005967,
-    "seen": 1791752435.4329884,
-    "ast_hash": "bf5a42e6996721868f7a8d345ed768aa",
+    "mtime": 1796656764.4925938,
+    "seen": 1796656784.6825163,
+    "ast_hash": "546f5d65659571726a4da8eb93eefc5a",
     "semantic_hash": ""
   },
   "src/screens/NoteEditorScreen.tsx": {
@@ -2550,9 +2550,9 @@
     "semantic_hash": ""
   },
   "src/screens/ReorderScreen.tsx": {
-    "mtime": 1791802636.393195,
-    "seen": 1791802675.6559014,
-    "ast_hash": "d7a1c729610ecdeff12ae01f6665c63f",
+    "mtime": 1796656764.4915936,
+    "seen": 1796656784.6825163,
+    "ast_hash": "64e3d5be5774ad68fc34fcbda1e01f91",
     "semantic_hash": ""
   },
   "src/screens/ScanScreen.tsx": {

@@ -3761,7 +3761,7 @@
       "file_type": "code",
       "norm_label": "filtersnarrowprops",
       "source_file": "src/features/analysis/components/Filter.tsx",
-      "source_location": "L28"
+      "source_location": "L27"
     },
     {
       "id": "src_features_analysis_components_filter_filterswideprops",
@@ -3774,7 +3774,7 @@
       "file_type": "code",
       "norm_label": "filterswideprops",
       "source_file": "src/features/analysis/components/Filter.tsx",
-      "source_location": "L83"
+      "source_location": "L82"
     },
     {
       "id": "src_screens_analysisscreen_analysisscreenprops",
@@ -33262,7 +33262,7 @@
       "file_type": "code",
       "norm_label": "filtersnarrow",
       "source_file": "src/features/analysis/components/Filter.tsx",
-      "source_location": "L47"
+      "source_location": "L46"
     },
     {
       "id": "src_features_analysis_components_filter_filterswide",
@@ -33273,7 +33273,7 @@
       "file_type": "code",
       "norm_label": "filterswide",
       "source_file": "src/features/analysis/components/Filter.tsx",
-      "source_location": "L89"
+      "source_location": "L88"
     },
     {
       "id": "src_features_analysis_components_filter_styles",
@@ -33306,7 +33306,7 @@
       "file_type": "code",
       "norm_label": "styles",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L882"
+      "source_location": "L900"
     },
     {
       "id": "ref_react_native_masked_view_masked_view",
@@ -52625,7 +52625,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/features/analysis/components/Filter.tsx",
-      "source_location": "L68",
+      "source_location": "L67",
       "weight": 1.0
     },
     {
@@ -52637,7 +52637,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/features/analysis/components/Filter.tsx",
-      "source_location": "L103",
+      "source_location": "L102",
       "weight": 1.0
     },
     {
@@ -66665,7 +66665,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L263",
+      "source_location": "L278",
       "weight": 1.0
     },
     {
@@ -66677,7 +66677,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L266",
+      "source_location": "L281",
       "weight": 1.0
     },
     {
@@ -66689,7 +66689,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L267",
+      "source_location": "L282",
       "weight": 1.0
     },
     {
@@ -66701,7 +66701,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L316",
+      "source_location": "L331",
       "weight": 1.0
     },
     {
@@ -66713,7 +66713,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L378",
+      "source_location": "L393",
       "weight": 1.0
     },
     {
@@ -66725,7 +66725,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L384",
+      "source_location": "L399",
       "weight": 1.0
     },
     {
@@ -66737,7 +66737,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L396",
+      "source_location": "L411",
       "weight": 1.0
     },
     {
@@ -66749,7 +66749,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L477",
+      "source_location": "L492",
       "weight": 1.0
     },
     {
@@ -66761,7 +66761,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L478",
+      "source_location": "L493",
       "weight": 1.0
     },
     {
@@ -66773,7 +66773,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L493",
+      "source_location": "L508",
       "weight": 1.0
     },
     {
@@ -66785,7 +66785,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L516",
+      "source_location": "L531",
       "weight": 1.0
     },
     {
@@ -66797,7 +66797,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L571",
+      "source_location": "L586",
       "weight": 1.0
     },
     {
@@ -66809,7 +66809,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L572",
+      "source_location": "L587",
       "weight": 1.0
     },
     {
@@ -66821,7 +66821,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L764",
+      "source_location": "L782",
       "weight": 1.0
     },
     {
@@ -66833,7 +66833,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L765",
+      "source_location": "L783",
       "weight": 1.0
     },
     {
@@ -66845,7 +66845,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L771",
+      "source_location": "L789",
       "weight": 1.0
     },
     {
@@ -66857,7 +66857,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L863",
+      "source_location": "L881",
       "weight": 1.0
     },
     {
@@ -159470,7 +159470,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/features/analysis/components/Filter.tsx",
-      "source_location": "L28",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -159481,7 +159481,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/features/analysis/components/Filter.tsx",
-      "source_location": "L47",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -159503,7 +159503,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/features/analysis/components/Filter.tsx",
-      "source_location": "L83",
+      "source_location": "L82",
       "weight": 1.0
     },
     {
@@ -159514,7 +159514,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/features/analysis/components/Filter.tsx",
-      "source_location": "L89",
+      "source_location": "L88",
       "weight": 1.0
     },
     {
@@ -171504,7 +171504,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L882",
+      "source_location": "L900",
       "weight": 1.0
     },
     {
@@ -181005,7 +181005,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L389",
+      "source_location": "L404",
       "weight": 1.0
     },
     {
@@ -181017,7 +181017,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "src/screens/AnalysisScreen.tsx",
-      "source_location": "L401",
+      "source_location": "L416",
       "weight": 1.0
     },
     {
@@ -183026,5 +183026,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "0f9437b7691f392716c1506af99e33447594c8c3"
+  "built_at_commit": "5fc5266c87deaca0a11fb7077bebfe815eb85c5e"
 }

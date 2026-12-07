@@ -18,7 +18,6 @@ const styles = StyleSheet.create({
   },
   filterListContent: {
     alignItems: "center",
-    paddingHorizontal: 8,
   },
   filterSeparator: {
     width: 8,

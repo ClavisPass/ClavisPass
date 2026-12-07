@@ -277,6 +277,7 @@ export default function ReorderScreen({ route, navigation }: ReorderScreenProps)
               flexDirection: "row",
               alignItems: "center",
               gap: 6,
+              marginRight: 8,
               zIndex: 10,
             },
             webNoDragStyle,
