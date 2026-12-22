@@ -4,7 +4,7 @@ import { Platform, useWindowDimensions } from "react-native";
 import { Feather } from "@expo/vector-icons";
 
 import HomeStack from "./stacks/HomeStack";
-import IdentityStack from "./stacks/IdentityStack";
+import ToolsStack from "./stacks/ToolsStack";
 import AddTriggerStack from "./stacks/AddTriggerStack";
 import SettingsStack from "./stacks/SettingsStack";
 import LogoutStack from "./stacks/LogoutStack";
@@ -53,13 +53,13 @@ export default function TabNavigator() {
       />
 
       <Tab.Screen
-        name="IdentityStack"
-        component={IdentityStack}
+        name="ToolsStack"
+        component={ToolsStack}
         options={{
-          tabBarLabel: "Identities",
-          title: "Identities",
+          tabBarLabel: "Toolbox",
+          title: "Tools",
           tabBarIcon: ({ color, size }) => (
-            <Feather name="users" size={size} color={color} />
+            <Feather name="tool" size={size} color={color} />
           ),
         }}
       />

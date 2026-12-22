@@ -1,34 +1,12 @@
-import { useEffect, useState } from "react";
-import { Keyboard, StyleSheet, View } from "react-native";
-import {
-  Divider,
-  IconButton,
-  Switch,
-  Text,
-  TextInput,
-} from "react-native-paper";
-import { Slider } from "@react-native-assets/slider";
+import { useState } from "react";
+import { Keyboard, ScrollView, View, useWindowDimensions } from "react-native";
+import { useTranslation } from "react-i18next";
 
-import generatePassword from "../../utils/generatePassword";
-import CopyToClipboard from "../../../../shared/components/buttons/CopyToClipboard";
+import PasswordGeneratorPanel from "../PasswordGeneratorPanel";
 import Modal from "../../../../shared/components/modals/Modal";
 import ModalSurface from "../../../../shared/components/modals/ModalSurface";
 import { useTheme } from "../../../../app/providers/ThemeProvider";
 import Button from "../../../../shared/components/buttons/Button";
-import { useTranslation } from "react-i18next";
-
-const styles = StyleSheet.create({
-  container: {
-    display: "flex",
-    flexDirection: "row",
-    width: "100%",
-    justifyContent: "space-between",
-    alignItems: "center",
-    margin: 4,
-    height: 40,
-    padding: 8,
-  },
-});
 
 type Props = {
   visible: boolean;
@@ -36,141 +14,56 @@ type Props = {
   changePassword: (password: string) => void;
 };
 
+// Mirrors the limits in ModalSurface (max height 620, vertical margin 96),
+// minus the surface padding and the fixed footer with the "Use" button.
+const SURFACE_MAX_HEIGHT = 620;
+const VERTICAL_MARGIN = 96;
+const CONTENT_PADDING = 16; // padding inside the ScrollView content
+const FOOTER_HEIGHT = 60;
+
 function PasswordGeneratorModal(props: Props) {
-  const { globalStyles, theme } = useTheme();
+  const { theme } = useTheme();
   const { t } = useTranslation();
-  const [valueSlider, setvalueSlider] = useState(20);
-
-  const [upperInclude, setupperInclude] = useState(true);
-  const [numberInclude, setNumberInclude] = useState(true);
-  const [symbolInclude, setSymbolInclude] = useState(true);
-
-  const generate = () => {
-    setGenPassword(
-      generatePassword(valueSlider, upperInclude, numberInclude, symbolInclude),
-    );
-  };
-
-  const [genPassword, setGenPassword] = useState(
-    generatePassword(valueSlider, upperInclude, numberInclude, symbolInclude),
-  );
-
-  useEffect(() => {
-    generate();
-  }, [upperInclude, numberInclude, symbolInclude]);
+  const { height: windowHeight } = useWindowDimensions();
+  const [password, setPassword] = useState("");
 
   const hideModal = () => props.setVisible(false);
+  const scrollMaxHeight = Math.max(
+    160,
+    Math.min(SURFACE_MAX_HEIGHT, windowHeight - VERTICAL_MARGIN) -
+      CONTENT_PADDING -
+      FOOTER_HEIGHT,
+  );
+
   return (
     <Modal visible={props.visible} onDismiss={hideModal}>
       <ModalSurface
-        width={320}
-        contentStyle={{
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 0,
-        }}
+        width={340}
+        footer={
+          <View style={{ padding: 8, alignItems: "center" }}>
+            <Button
+              maxWidth={300}
+              text={t("common:use")}
+              onPress={() => {
+                Keyboard.dismiss();
+                props.changePassword(password);
+                hideModal();
+              }}
+              color={theme.colors.primary}
+            />
+          </View>
+        }
+        separatedHeader
+        padded={false}
       >
-        <View style={{ width: "100%", height: 40, marginBottom: 8 }}>
-          <TextInput
-            outlineStyle={[globalStyles.outlineStyle]}
-            style={[globalStyles.textInputStyle, { textAlign: "center" }]}
-            value={genPassword}
-            mode="outlined"
-            autoCapitalize="none"
-            readOnly={true}
-          />
-        </View>
-        <Divider
-          style={{ marginBottom: 0, marginTop: 0, height: 1, width: "100%" }}
-        />
-        <View
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            height: 40,
-          }}
+        <ScrollView
+          style={{ maxHeight: scrollMaxHeight }}
+          contentContainerStyle={{ padding: 8 }}
+          showsVerticalScrollIndicator
+          keyboardShouldPersistTaps="handled"
         >
-          <IconButton
-            iconColor={theme.colors.primary}
-            icon="autorenew"
-            size={20}
-            onPress={generate}
-          />
-          <Slider
-            value={valueSlider}
-            onValueChange={setvalueSlider}
-            onSlidingComplete={generate}
-            style={{ width: 200, height: 40 }}
-            minimumValue={1}
-            maximumValue={50}
-            step={1}
-            minimumTrackTintColor="lightgray"
-            maximumTrackTintColor="lightgray"
-            thumbTintColor={theme.colors.primary}
-          />
-          <CopyToClipboard value={genPassword} />
-        </View>
-        <Divider
-          style={{ marginBottom: 0, marginTop: 0, height: 1, width: "100%" }}
-        />
-        <View style={styles.container}>
-          <Text style={{ userSelect: "none" }} variant="bodyLarge">
-            {t("common:passwordLength")}
-          </Text>
-          <Text style={{ userSelect: "none" }} variant="bodyLarge">
-            {valueSlider}
-          </Text>
-        </View>
-        <Divider
-          style={{ marginBottom: 0, marginTop: 0, height: 1, width: "100%" }}
-        />
-        <View style={styles.container}>
-          <Text variant="bodyLarge">{t("common:includeUppercase")}</Text>
-          <Switch
-            value={upperInclude}
-            onValueChange={() => {
-              setupperInclude(!upperInclude);
-            }}
-          />
-        </View>
-        <Divider
-          style={{ marginBottom: 0, marginTop: 0, height: 1, width: "100%" }}
-        />
-        <View style={styles.container}>
-          <Text style={{ userSelect: "none" }} variant="bodyLarge">
-            {t("common:includeNumbers")}
-          </Text>
-          <Switch
-            value={numberInclude}
-            onValueChange={() => setNumberInclude(!numberInclude)}
-          />
-        </View>
-        <Divider
-          style={{ marginBottom: 0, marginTop: 0, height: 1, width: "100%" }}
-        />
-        <View style={styles.container}>
-          <Text style={{ userSelect: "none" }} variant="bodyLarge">
-            {t("common:includeSymbols")}
-          </Text>
-          <Switch
-            value={symbolInclude}
-            onValueChange={() => setSymbolInclude(!symbolInclude)}
-          />
-        </View>
-        <Divider
-          style={{ marginBottom: 8, marginTop: 0, height: 1, width: "100%" }}
-        />
-        <Button
-          maxWidth={300}
-          text={t("common:use")}
-          onPress={() => {
-            Keyboard.dismiss();
-            props.changePassword(genPassword);
-            hideModal();
-          }}
-          color={theme.colors.primary}
-        />
+          <PasswordGeneratorPanel onPasswordChange={setPassword} />
+        </ScrollView>
       </ModalSurface>
     </Modal>
   );

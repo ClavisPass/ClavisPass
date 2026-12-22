@@ -84,7 +84,11 @@ import { useSetting } from "../app/providers/SettingsProvider";
 import Sync from "../features/sync/components/Sync";
 import { useVault } from "../app/providers/VaultProvider";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
-import { HomeStackParamList } from "../app/navigation/model/types";
+import type { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
+import type {
+  AppTabsParamList,
+  HomeStackParamList,
+} from "../app/navigation/model/types";
 import { decryptVaultContent } from "../infrastructure/crypto/decryptVaultContent";
 import { extractUrlFromEntry } from "../features/vault/utils/digitalCardTheme";
 import {
@@ -1272,7 +1276,10 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
   const openAnalysisScreen = useCallback(() => {
     closeCompactSearchIfEmpty();
     setHomeContentVisible(false);
-    navigation.navigate("Analysis");
+    navigation.getParent<BottomTabNavigationProp<AppTabsParamList>>()?.navigate(
+      "ToolsStack",
+      { screen: "Analysis" },
+    );
   }, [closeCompactSearchIfEmpty, navigation]);
 
   const actionChipStyle = {

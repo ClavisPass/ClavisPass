@@ -46,11 +46,11 @@ import { getPwnedCountForPassword } from "../features/analysis/utils/hibp";
 import getPasswordStrengthColor from "../features/analysis/utils/getPasswordStrengthColor";
 import getPasswordStrengthIcon from "../features/analysis/utils/getPasswordStrengthIcon";
 import { MODULE_ICON } from "../features/vault/model/ModuleIconsEnum";
-import { AppTabsParamList, HomeStackParamList } from "../app/navigation/model/types";
+import { AppTabsParamList, ToolsStackParamList } from "../app/navigation/model/types";
 
 import { evaluatePasswordForDetail } from "../features/analysis/utils/riskModel";
 
-type AnalysisDetailScreenProps = NativeStackScreenProps<HomeStackParamList, "AnalysisDetail">;
+type AnalysisDetailScreenProps = NativeStackScreenProps<ToolsStackParamList, "AnalysisDetail">;
 
 type CharacterAnalysis = {
   letters: number;

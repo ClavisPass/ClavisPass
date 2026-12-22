@@ -1,0 +1,157 @@
+import React from "react";
+import { Platform, View } from "react-native";
+import { Text, TextInput } from "react-native-paper";
+
+import CopyToClipboard from "../../../shared/components/buttons/CopyToClipboard";
+import AppChip from "../../../shared/components/chips/AppChip";
+import { useTheme } from "../../../app/providers/ThemeProvider";
+
+const monospace =
+  Platform.OS === "web" ? ({ fontFamily: "monospace" } as any) : null;
+
+type InputProps = {
+  label: string;
+  value: string;
+  onChangeText: (text: string) => void;
+  placeholder?: string;
+  multiline?: boolean;
+  secureTextEntry?: boolean;
+  mono?: boolean;
+};
+
+/** Labelled text field. Multiline fields grow to a readable height. */
+export function ToolInput({
+  label,
+  value,
+  onChangeText,
+  placeholder,
+  multiline,
+  secureTextEntry,
+  mono,
+}: InputProps) {
+  const { globalStyles, theme } = useTheme();
+  return (
+    <View style={{ gap: 4 }}>
+      <Text
+        variant="labelMedium"
+        style={{ color: theme.colors.primary, userSelect: "none", paddingHorizontal: 8 } as any}
+      >
+        {label}
+      </Text>
+      <TextInput
+        mode="outlined"
+        value={value}
+        onChangeText={onChangeText}
+        placeholder={placeholder}
+        multiline={multiline}
+        secureTextEntry={secureTextEntry}
+        autoCapitalize="none"
+        autoCorrect={false}
+        spellCheck={false}
+        outlineStyle={[globalStyles.outlineStyle]}
+        style={[
+          globalStyles.textInputStyle,
+          { minWidth: 0 },
+          multiline ? { height: undefined, minHeight: 96, paddingTop: 8 } : null,
+          mono ? monospace : null,
+        ]}
+      />
+    </View>
+  );
+}
+
+type OutputProps = {
+  label: string;
+  value: string;
+  multiline?: boolean;
+  error?: string | null;
+  kind?: React.ComponentProps<typeof CopyToClipboard>["kind"];
+  sensitive?: boolean;
+};
+
+/** Read-only result field with a copy button inside the field. */
+export function ToolOutput({ label, value, multiline, error, kind, sensitive }: OutputProps) {
+  const { globalStyles, theme } = useTheme();
+  return (
+    <View style={{ gap: 4 }}>
+      <Text
+        variant="labelMedium"
+        style={{ color: theme.colors.primary, userSelect: "none", paddingHorizontal: 8 } as any}
+      >
+        {label}
+      </Text>
+      <View style={{ justifyContent: multiline ? "flex-start" : "center" }}>
+        <TextInput
+          mode="outlined"
+          value={error ? "" : value}
+          readOnly
+          multiline={multiline}
+          autoCapitalize="none"
+          autoCorrect={false}
+          error={!!error}
+          placeholder={error ?? undefined}
+          outlineStyle={[globalStyles.outlineStyle]}
+          style={[
+            globalStyles.textInputStyle,
+            { minWidth: 0, paddingRight: 44, ...monospace },
+            multiline ? { height: undefined, minHeight: 96, paddingTop: 8 } : null,
+          ]}
+        />
+        <View style={{ position: "absolute", right: 4, top: multiline ? 4 : undefined }}>
+          <CopyToClipboard
+            value={error ? "" : value}
+            disabled={!!error || !value}
+            kind={kind}
+            sensitive={sensitive}
+            margin={0}
+          />
+        </View>
+      </View>
+    </View>
+  );
+}
+
+type ChipRowProps<T extends string> = {
+  label?: string;
+  options: { value: T; label: string }[];
+  selected: T;
+  onSelect: (value: T) => void;
+  info?: React.ReactNode;
+};
+
+/** Single-select chip row with an optional label and info button. */
+export function ToolChipRow<T extends string>({
+  label,
+  options,
+  selected,
+  onSelect,
+  info,
+}: ChipRowProps<T>) {
+  const { theme } = useTheme();
+  return (
+    <View style={{ gap: 4 }}>
+      {label ? (
+        <View style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: 8 }}>
+          <Text
+            variant="labelMedium"
+            style={{ color: theme.colors.primary, userSelect: "none" } as any}
+          >
+            {label}
+          </Text>
+          {info}
+        </View>
+      ) : null}
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, paddingHorizontal: 8 }}>
+        {options.map((option) => (
+          <AppChip
+            key={option.value}
+            selected={selected === option.value}
+            onPress={() => onSelect(option.value)}
+          >
+            {option.label}
+          </AppChip>
+        ))}
+      </View>
+    </View>
+  );
+}

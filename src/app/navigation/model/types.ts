@@ -7,8 +7,6 @@ import AnalysisRef from "../../../features/analysis/model/AnalysisRef";
 
 export type HomeStackParamList = {
   Home: { triggerAdd?: boolean | number } | undefined;
-  Analysis: undefined;
-  AnalysisDetail: { ref: AnalysisRef };
   Edit: {
     value: ValuesType;
     favorite?: boolean;
@@ -55,14 +53,18 @@ export type HomeStackParamList = {
   };
 };
 
-export type AnalysisStackParamList = {
+export type ToolsStackParamList = {
+  Tools: undefined;
   Analysis: undefined;
   AnalysisDetail: { ref: AnalysisRef };
-};
-
-export type IdentityStackParamList = {
   Identities: undefined;
   IdentityDetail: { identityId: string };
+  PasswordGenerator: undefined;
+  KeyGenerator: undefined;
+  HashCalculator: undefined;
+  Converter: undefined;
+  TotpTester: undefined;
+  QrGenerator: undefined;
 };
 
 export type SettingsStackParamList = {
@@ -87,7 +89,7 @@ export type AddTriggerStackParamList = {
 
 export type AppTabsParamList = {
   HomeStack: NavigatorScreenParams<HomeStackParamList>;
-  IdentityStack: NavigatorScreenParams<IdentityStackParamList>;
+  ToolsStack: NavigatorScreenParams<ToolsStackParamList>;
   AddTriggerStack: NavigatorScreenParams<AddTriggerStackParamList>;
   SettingsStack: NavigatorScreenParams<SettingsStackParamList>;
   LogoutStack: NavigatorScreenParams<LogoutStackParamList>;

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { View } from "react-native";
+import { Keyboard, View } from "react-native";
 import { TextInput, Text } from "react-native-paper";
 import KeyModuleType from "../../model/modules/KeyModuleType";
 import ModuleContainer from "../ModuleContainer";
@@ -10,6 +10,8 @@ import identifyKeyType from "../../utils/regex/identifyKeyType";
 import { useTranslation } from "react-i18next";
 import ModulesEnum from "../../model/ModulesEnum";
 import { MODULE_ICON } from "../../model/ModuleIconsEnum";
+import AppChip from "../../../../shared/components/chips/AppChip";
+import KeyGeneratorModal from "../modals/KeyGeneratorModal";
 
 function KeyModule(props: KeyModuleType & Props) {
   const didMount = useRef(false);
@@ -17,6 +19,7 @@ function KeyModule(props: KeyModuleType & Props) {
   const { t } = useTranslation();
   const [value, setValue] = useState(props.value);
   const [keyType, setKeyType] = useState(identifyKeyType(value));
+  const [generatorVisible, setGeneratorVisible] = useState(false);
   useEffect(() => {
     setValue(props.value);
   }, [props.value]);
@@ -60,11 +63,36 @@ function KeyModule(props: KeyModuleType & Props) {
         </View>
         <CopyToClipboard value={value} kind="key" />
       </View>
-      {keyType !== "false" && (
-        <Text style={{ marginLeft: 6, color: theme.colors.primary }}>
-          {keyType}
-        </Text>
-      )}
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 8,
+        }}
+      >
+        <AppChip
+          compact
+          onPress={() => {
+            Keyboard.dismiss();
+            setGeneratorVisible(true);
+          }}
+          style={{ minHeight: 30 }}
+          textStyle={{ flexShrink: 1, color: theme.colors.onSurfaceVariant }}
+        >
+          {t("tools:keyGenerator")}
+        </AppChip>
+        {keyType !== "false" && (
+          <Text style={{ marginLeft: 6, color: theme.colors.primary }}>
+            {keyType}
+          </Text>
+        )}
+      </View>
+      <KeyGeneratorModal
+        visible={generatorVisible}
+        setVisible={setGeneratorVisible}
+        changeKey={setValue}
+      />
     </ModuleContainer>
   );
 }

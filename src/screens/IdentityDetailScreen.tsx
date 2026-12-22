@@ -20,7 +20,7 @@ import { useTranslation } from "react-i18next";
 
 import type {
   AppTabsParamList,
-  IdentityStackParamList,
+  ToolsStackParamList,
 } from "../app/navigation/model/types";
 import { useTheme } from "../app/providers/ThemeProvider";
 import { useVault } from "../app/providers/VaultProvider";
@@ -48,7 +48,7 @@ import {
 } from "../shared/ui/glass";
 
 type IdentityDetailScreenProps = NativeStackScreenProps<
-  IdentityStackParamList,
+  ToolsStackParamList,
   "IdentityDetail"
 >;
 
