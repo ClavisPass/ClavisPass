@@ -11,6 +11,14 @@ Keep this file small. Do not read large docs by default. Pick only the context f
 - Desktop runs the Expo web bundle inside Tauri, so desktop-only JS often appears behind `Platform.OS === "web"`.
 - User-facing text belongs in the typed i18n contract: `src/shared/i18n/TranslationSchema.ts`, plus both `src/shared/i18n/languages/de.ts` and `src/shared/i18n/languages/en.ts`.
 
+## Commands
+
+- `npm run typecheck`: TypeScript check (run after TS/UI changes).
+- `npm test`: Vitest run (`npm run test:watch` for watch mode).
+- `npm run web`: Expo web dev server.
+- `npm run tauri:dev`: desktop app in Tauri.
+- `npm run extension:typecheck` / `npm run extension:build`: browser extension.
+
 ## Context Routing
 
 - Agent workflow, token-saving, Graphify usage, shared assistant artifacts: read [docs/context/agent-workflow.md](/e:/Projects/ClavisPass/docs/context/agent-workflow.md).
@@ -38,6 +46,7 @@ Keep this file small. Do not read large docs by default. Pick only the context f
 - `src/app`: app shell, providers, navigation.
 - `src/screens`: screen-level containers.
 - `src/features`: feature-specific UI, models, utilities.
+- Toolbox tab (`ToolsStack`): overview in `src/screens/ToolsScreen.tsx`; tool logic and shared tool UI in `src/features/tools`; generators (password, passphrase, key) in `src/features/vault/utils` with secure RNG in `secureRandom.ts`. Never use `Math.random` for secrets.
 - `src/infrastructure`: storage, crypto, cloud clients, logging, platform helpers.
 - `src/shared`: reusable UI, hooks, i18n, theme.
 - `src-tauri`: Rust/Tauri host and native desktop commands.
