@@ -1,8 +1,8 @@
 {
   ".claude/settings.json": {
-    "mtime": 1797941658.8043423,
-    "seen": 1797941681.2954385,
-    "ast_hash": "2c62101b2484d040ea9bc655c188607b",
+    "mtime": 1797955558.4543314,
+    "seen": 1798042604.104199,
+    "ast_hash": "6e1d4ce09db9a24fff93cef48a6efd4f",
     "semantic_hash": ""
   },
   ".codex/hooks.json": {
@@ -576,44 +576,38 @@
     "semantic_hash": "95e7797443b3b2019cfd03ed1690c78a"
   },
   "src/app/navigation/CustomBottomTab.tsx": {
-    "mtime": 1789057984.3324757,
-    "seen": 1791564566.803268,
-    "ast_hash": "fde2b6b363bd95983fd2d3f6334eb571",
-    "semantic_hash": "fde2b6b363bd95983fd2d3f6334eb571"
+    "mtime": 1798042300.6132808,
+    "seen": 1798042604.104199,
+    "ast_hash": "638091bc9b051b32932d07059092be19",
+    "semantic_hash": ""
   },
   "src/app/navigation/LeftSideBar.tsx": {
-    "mtime": 1791753617.8276768,
-    "seen": 1791796076.7587178,
-    "ast_hash": "3c6c16523562c31ad0a4226ce72db893",
+    "mtime": 1798042300.60928,
+    "seen": 1798042604.104199,
+    "ast_hash": "c91a9fe2bea7478c675cbe22adb01318",
     "semantic_hash": ""
   },
   "src/app/navigation/NavigationContainer.tsx": {
-    "mtime": 1791750921.548975,
-    "seen": 1791751099.3230224,
-    "ast_hash": "d8a8e191975fc34d513c1e5be6fd2da9",
+    "mtime": 1798042300.7913525,
+    "seen": 1798042604.104199,
+    "ast_hash": "492137ac121527ee32c4b5c524870097",
     "semantic_hash": ""
   },
   "src/app/navigation/TabNavigator.tsx": {
-    "mtime": 1797947389.0849557,
-    "seen": 1797948045.643213,
-    "ast_hash": "417dafe0def96eb8f1cee0fd72bc035d",
+    "mtime": 1798042300.6867957,
+    "seen": 1798042604.104199,
+    "ast_hash": "52ecb315c350d24a1a69705b8611196f",
     "semantic_hash": ""
   },
   "src/app/navigation/model/types.ts": {
-    "mtime": 1797955123.759778,
-    "seen": 1797955205.3736236,
-    "ast_hash": "9d71632f8a327edde7d9ecca682ada74",
+    "mtime": 1798042157.5793326,
+    "seen": 1798042604.104199,
+    "ast_hash": "f992f9b8ffaf32af59001b32153746c7",
     "semantic_hash": ""
   },
-  "src/app/navigation/stacks/AddTriggerStack.tsx": {
-    "mtime": 1766528645.4728472,
-    "seen": 1791564566.803268,
-    "ast_hash": "f4d84802756c7cc5dd34d434a5ac8d43",
-    "semantic_hash": "f4d84802756c7cc5dd34d434a5ac8d43"
-  },
   "src/app/navigation/stacks/HomeStack.tsx": {
-    "mtime": 1797943675.0124054,
-    "seen": 1797943788.9696767,
+    "mtime": 1797955558.4850864,
+    "seen": 1798042604.104199,
     "ast_hash": "4bfb9c60cedbf20f1332376bbd80d93c",
     "semantic_hash": ""
   },
@@ -622,12 +616,6 @@
     "seen": 1791564566.803268,
     "ast_hash": "3a0f3fb89ed123516c454af21254d61d",
     "semantic_hash": "3a0f3fb89ed123516c454af21254d61d"
-  },
-  "src/app/navigation/stacks/LogoutStack.tsx": {
-    "mtime": 1766528696.2909114,
-    "seen": 1791564566.803268,
-    "ast_hash": "f3e6eeb221af28e414524bdbd58b4430",
-    "semantic_hash": "f3e6eeb221af28e414524bdbd58b4430"
   },
   "src/app/navigation/stacks/SettingsStack.tsx": {
     "mtime": 1787170318.2964504,
@@ -1194,9 +1182,9 @@
     "semantic_hash": "1735d71f17eb3dd507dc0bfbef4df6af"
   },
   "src/features/vault/components/FolderFilter.tsx": {
-    "mtime": 1791889540.5045097,
-    "seen": 1791889587.5454624,
-    "ast_hash": "a1869435796dfea27ddca73814e234d7",
+    "mtime": 1798044639.0013294,
+    "seen": 1798044671.9793413,
+    "ast_hash": "4e22d07ea8e6848b46d4f8bfeca0c38e",
     "semantic_hash": ""
   },
   "src/features/vault/components/ModuleContainer.tsx": {
@@ -1212,9 +1200,9 @@
     "semantic_hash": "c728ffc6c2ac7cfb3b21976b8dd7cd2d"
   },
   "src/features/vault/components/items/CardItem.tsx": {
-    "mtime": 1791915389.2992847,
-    "seen": 1791915440.9728184,
-    "ast_hash": "a247e70fa001f64b6ee4eb4bfafcac3e",
+    "mtime": 1798043457.5887985,
+    "seen": 1798043580.0112846,
+    "ast_hash": "61f1e10d78834d1918f8f38b39216df9",
     "semantic_hash": ""
   },
   "src/features/vault/components/items/CategoryItem.tsx": {
@@ -1398,8 +1386,8 @@
     "semantic_hash": ""
   },
   "src/features/vault/components/modals/PasswordGeneratorModal.tsx": {
-    "mtime": 1797954128.376295,
-    "seen": 1797954496.2182121,
+    "mtime": 1797955558.4968834,
+    "seen": 1798042604.104199,
     "ast_hash": "9d09510e62eca2cad1a3c9a1f06c8df5",
     "semantic_hash": ""
   },
@@ -1464,8 +1452,8 @@
     "semantic_hash": "a2bb97a2db0cb455fbf27fa30997f148"
   },
   "src/features/vault/components/modules/KeyModule.tsx": {
-    "mtime": 1797954499.625758,
-    "seen": 1797955205.3736236,
+    "mtime": 1797955558.4968834,
+    "seen": 1798042604.104199,
     "ast_hash": "1b9489f445a8ef4dbfdc28e0b4cb30b0",
     "semantic_hash": ""
   },
@@ -1866,14 +1854,14 @@
     "semantic_hash": "e3ee6382b106fcebc9e978f1a51fb67c"
   },
   "src/features/vault/utils/generatePassword.test.ts": {
-    "mtime": 1797947932.8213685,
-    "seen": 1797948045.643213,
-    "ast_hash": "34498e3dcb3eef6624ec7e93a4ba79c6",
+    "mtime": 1797955558.497969,
+    "seen": 1798042604.104199,
+    "ast_hash": "cf86a8fb07e5da3d2ca98505f69382bc",
     "semantic_hash": ""
   },
   "src/features/vault/utils/generatePassword.ts": {
-    "mtime": 1797954413.4318535,
-    "seen": 1797954496.2182121,
+    "mtime": 1797955558.497969,
+    "seen": 1798042604.104199,
     "ast_hash": "6cb673075baf45900a909759c2654049",
     "semantic_hash": ""
   },
@@ -2417,22 +2405,16 @@
     "ast_hash": "bf1b508ab9b398c591d786e217a967eb",
     "semantic_hash": ""
   },
-  "src/screens/AddTriggerScreen.tsx": {
-    "mtime": 1766529141.5916312,
-    "seen": 1791564566.803268,
-    "ast_hash": "691bc9408b6f62f09a5bcb9faaecd47f",
-    "semantic_hash": "691bc9408b6f62f09a5bcb9faaecd47f"
-  },
   "src/screens/AnalysisDetailScreen.tsx": {
-    "mtime": 1797943675.0370858,
-    "seen": 1797943788.9706764,
-    "ast_hash": "fea77166d1ef1ff6caf88a348e8b0c4e",
+    "mtime": 1798042162.1999733,
+    "seen": 1798042604.104199,
+    "ast_hash": "793164fe5d9b32147b8e11b0c93dfae6",
     "semantic_hash": ""
   },
   "src/screens/AnalysisScreen.tsx": {
-    "mtime": 1797943675.0400896,
-    "seen": 1797943788.9706764,
-    "ast_hash": "67878ea8ed5305b51ea27a885e3a9f15",
+    "mtime": 1798042095.5607338,
+    "seen": 1798042604.104199,
+    "ast_hash": "e3537b757983174caed5cde28a602673",
     "semantic_hash": ""
   },
   "src/screens/AttachmentPreviewScreen.native.tsx": {
@@ -2454,9 +2436,9 @@
     "semantic_hash": ""
   },
   "src/screens/CardDetailsScreen.tsx": {
-    "mtime": 1791750977.4721072,
-    "seen": 1791751099.3240235,
-    "ast_hash": "f516f269aec0567b9a64262ce8d3e804",
+    "mtime": 1798042161.9511404,
+    "seen": 1798042604.104199,
+    "ast_hash": "b2cf0b29c57a066f613560039851e8e1",
     "semantic_hash": ""
   },
   "src/screens/DevicesScreen.render.test.tsx": {
@@ -2478,9 +2460,9 @@
     "semantic_hash": ""
   },
   "src/screens/EditScreen.tsx": {
-    "mtime": 1794179438.5285401,
-    "seen": 1794179518.8861713,
-    "ast_hash": "d9efc1c37d8ad0ec86215e7de094d195",
+    "mtime": 1798042157.6734936,
+    "seen": 1798042604.104199,
+    "ast_hash": "2dd851959fb279dbb2ae0da032b687bb",
     "semantic_hash": ""
   },
   "src/screens/FastAccessScreen.tsx": {
@@ -2490,21 +2472,21 @@
     "semantic_hash": ""
   },
   "src/screens/HomeScreen.tsx": {
-    "mtime": 1797943726.391501,
-    "seen": 1797943788.9706764,
-    "ast_hash": "c211181479518830b568ad023c33ad5c",
+    "mtime": 1798044626.1183789,
+    "seen": 1798044671.9793413,
+    "ast_hash": "f844bcc252884fc2450bd2cdc6dffae7",
     "semantic_hash": ""
   },
   "src/screens/IdentitiesScreen.tsx": {
-    "mtime": 1797947282.2287803,
-    "seen": 1797947319.335674,
-    "ast_hash": "8799a16740da0334e1dfadd43f93975f",
+    "mtime": 1798042095.5762653,
+    "seen": 1798042604.104199,
+    "ast_hash": "1149b03552f8e8165110915b59e70843",
     "semantic_hash": ""
   },
   "src/screens/IdentityDetailScreen.tsx": {
-    "mtime": 1797943675.0380936,
-    "seen": 1797943788.9706764,
-    "ast_hash": "70d0ce2c51b19b45134a6b4ba9219c47",
+    "mtime": 1798042162.203688,
+    "seen": 1798042604.104199,
+    "ast_hash": "7d6223fd13fb52ded1d0b8e366116fae",
     "semantic_hash": ""
   },
   "src/screens/LoginScreen.tsx": {
@@ -2512,18 +2494,6 @@
     "seen": 1796393562.382966,
     "ast_hash": "9a1e7559a33f00a3c9977216f73e1341",
     "semantic_hash": ""
-  },
-  "src/screens/LogoutScreen.render.test.tsx": {
-    "mtime": 1779394568.813124,
-    "seen": 1791564566.803268,
-    "ast_hash": "1a5bb762e526ebf95ac5426fd1ceee16",
-    "semantic_hash": "1a5bb762e526ebf95ac5426fd1ceee16"
-  },
-  "src/screens/LogoutScreen.tsx": {
-    "mtime": 1766529302.71032,
-    "seen": 1791564566.803268,
-    "ast_hash": "a84a4be55a2062174576cbd76f48f018",
-    "semantic_hash": "a84a4be55a2062174576cbd76f48f018"
   },
   "src/screens/ModuleReorderScreen.tsx": {
     "mtime": 1796656764.4925938,
@@ -2784,8 +2754,8 @@
     "semantic_hash": "c145ea75464881c67bcb921c9a3c5903"
   },
   "src/shared/components/icons/AppIcon.tsx": {
-    "mtime": 1797955123.7782023,
-    "seen": 1797955205.3736236,
+    "mtime": 1797955558.510743,
+    "seen": 1798042604.1052012,
     "ast_hash": "9a345b136e6e2e1878ad02db00727a6e",
     "semantic_hash": ""
   },
@@ -2916,27 +2886,27 @@
     "semantic_hash": "f8ba37e05d95b36f88857664ece74d7d"
   },
   "src/shared/i18n/TranslationSchema.ts": {
-    "mtime": 1797955123.759778,
-    "seen": 1797955205.3736236,
-    "ast_hash": "83934722e54b219d1b40b7bb604922dd",
+    "mtime": 1798042125.2975364,
+    "seen": 1798042604.1052012,
+    "ast_hash": "1f5fe4761acb6ceb7a701db44ddd1822",
     "semantic_hash": ""
   },
   "src/shared/i18n/index.ts": {
-    "mtime": 1797943693.6335669,
-    "seen": 1797943788.9706764,
+    "mtime": 1797955558.5127504,
+    "seen": 1798042604.1052012,
     "ast_hash": "b75339d78040f1aeec80a390a77af183",
     "semantic_hash": ""
   },
   "src/shared/i18n/languages/de.ts": {
-    "mtime": 1797955123.759778,
-    "seen": 1797955205.3736236,
-    "ast_hash": "b1bbf461b77c8810c988820f3c489c03",
+    "mtime": 1798042125.4694772,
+    "seen": 1798042604.1052012,
+    "ast_hash": "280bba60e520c25c2eff60ad4df3c9c3",
     "semantic_hash": ""
   },
   "src/shared/i18n/languages/en.ts": {
-    "mtime": 1797955123.759778,
-    "seen": 1797955205.3736236,
-    "ast_hash": "2aeed0df498444ad1c758853c3fc59be",
+    "mtime": 1798042125.4654734,
+    "seen": 1798042604.1052012,
+    "ast_hash": "397f70d829f2ac83227f79f69f40efd8",
     "semantic_hash": ""
   },
   "src/shared/i18n/types.ts": {
@@ -3204,14 +3174,14 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797955173.7549586,
-    "seen": 1797955205.3736236,
+    "mtime": 1797955558.4555087,
+    "seen": 1798042604.1052012,
     "ast_hash": "155540726f8635d7f4424f92a054dfdf",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1797941658.035471,
-    "seen": 1797941681.2954385,
+    "mtime": 1797955558.4565418,
+    "seen": 1798042604.1052012,
     "ast_hash": "b0517ee048d45b5cd5463430230eb52f",
     "semantic_hash": ""
   },
@@ -3990,165 +3960,225 @@
     "semantic_hash": ""
   },
   "src/app/navigation/stacks/ToolsStack.tsx": {
-    "mtime": 1797955157.668811,
-    "seen": 1797955205.3736236,
-    "ast_hash": "2666e86a650329517ab336fd1fd2c7dc",
+    "mtime": 1798042095.8478332,
+    "seen": 1798042604.104199,
+    "ast_hash": "626568e8813f5b4310f4c0a40e55382b",
     "semantic_hash": ""
   },
   "src/features/vault/components/PasswordGeneratorPanel.tsx": {
-    "mtime": 1797955103.7547548,
-    "seen": 1797955205.3736236,
+    "mtime": 1797955558.4954727,
+    "seen": 1798042604.104199,
     "ast_hash": "81f5195800c4344eb4e39bafd60c9aba",
     "semantic_hash": ""
   },
   "src/screens/PasswordGeneratorScreen.tsx": {
-    "mtime": 1797953947.6918278,
-    "seen": 1797953996.212984,
+    "mtime": 1797955558.5072823,
+    "seen": 1798042604.104199,
     "ast_hash": "06fbc022d76444c77ee4bb4ed8e3097a",
     "semantic_hash": ""
   },
   "src/screens/ToolsScreen.tsx": {
-    "mtime": 1797955157.668811,
-    "seen": 1797955205.3736236,
-    "ast_hash": "a314d76df27cc45de75f99d92a14326f",
+    "mtime": 1798042112.8175695,
+    "seen": 1798042604.104199,
+    "ast_hash": "87fa9b87b0a4753088df83e86314e00a",
     "semantic_hash": ""
   },
   "src/features/vault/components/KeyGeneratorPanel.tsx": {
-    "mtime": 1797955103.7557561,
-    "seen": 1797955205.3736236,
+    "mtime": 1797955558.493467,
+    "seen": 1798042604.104199,
     "ast_hash": "a2b3ebf63cdfcc1a617584918801a957",
     "semantic_hash": ""
   },
   "src/features/vault/components/modals/KeyGeneratorModal.tsx": {
-    "mtime": 1797954462.6994467,
-    "seen": 1797954496.2182121,
-    "ast_hash": "a21d3553dc3ce92a71de355c62fe84e1",
+    "mtime": 1797955558.4954727,
+    "seen": 1798042604.104199,
+    "ast_hash": "5241a87a9b20ffec036ea0810f186f39",
     "semantic_hash": ""
   },
   "src/features/vault/utils/generateKey.test.ts": {
-    "mtime": 1797954413.5847723,
-    "seen": 1797954496.2182121,
-    "ast_hash": "5bbff0e3178ec23b052b942365d11479",
+    "mtime": 1797955558.497969,
+    "seen": 1798042604.104199,
+    "ast_hash": "6992b551c9183514f7358484f92e23ce",
     "semantic_hash": ""
   },
   "src/features/vault/utils/generateKey.ts": {
-    "mtime": 1797954413.535139,
-    "seen": 1797954496.2182121,
-    "ast_hash": "0d52fe110986d6dceaddc4f9264848f5",
+    "mtime": 1797955558.497969,
+    "seen": 1798042604.104199,
+    "ast_hash": "1b44a4174bb4ccda56c52c9a3ec97dae",
     "semantic_hash": ""
   },
   "src/features/vault/utils/secureRandom.ts": {
-    "mtime": 1797954413.4844458,
-    "seen": 1797954496.2182121,
-    "ast_hash": "72fcdaa85f348af1bcc7ce92346f143d",
+    "mtime": 1797955558.497969,
+    "seen": 1798042604.104199,
+    "ast_hash": "1bec1c21104f95a6774b9bb13fddae1c",
     "semantic_hash": ""
   },
   "src/screens/KeyGeneratorScreen.tsx": {
-    "mtime": 1797954462.7591717,
-    "seen": 1797954496.2182121,
-    "ast_hash": "4d5ec2223c7d6e4f480b017d11012ad1",
+    "mtime": 1797955558.5072823,
+    "seen": 1798042604.104199,
+    "ast_hash": "63ac5e1d610d102cbea028e379e7fd6f",
     "semantic_hash": ""
   },
   "src/features/tools/components/ToolFields.tsx": {
-    "mtime": 1797955103.9659693,
-    "seen": 1797955205.3736236,
-    "ast_hash": "2701737843c28385020d675dfc9cb3e6",
+    "mtime": 1797955558.488087,
+    "seen": 1798042604.104199,
+    "ast_hash": "a698d9c6be7abb1767563d99786545eb",
     "semantic_hash": ""
   },
   "src/features/tools/components/ToolScreen.tsx": {
-    "mtime": 1797955103.9162667,
-    "seen": 1797955205.3736236,
-    "ast_hash": "3962260547ab6b8a5b0b9ce18c42fc46",
+    "mtime": 1797955558.4885924,
+    "seen": 1798042604.104199,
+    "ast_hash": "e3839de1d17069ae0222a37ab1d7b357",
     "semantic_hash": ""
   },
   "src/features/tools/utils/convertText.test.ts": {
-    "mtime": 1797955080.439108,
-    "seen": 1797955205.3736236,
-    "ast_hash": "e5641bbecb0924d984d81b3cea10ab6a",
+    "mtime": 1797955558.4885924,
+    "seen": 1798042604.104199,
+    "ast_hash": "afccd59ceeb56c9eae9e91fe3a5cb330",
     "semantic_hash": ""
   },
   "src/features/tools/utils/convertText.ts": {
-    "mtime": 1797955080.3912082,
-    "seen": 1797955205.3736236,
-    "ast_hash": "8a13efa76fcebbef0e8cdf554f65ad62",
+    "mtime": 1797955558.4895973,
+    "seen": 1798042604.104199,
+    "ast_hash": "5ce6904861b953e9b490ac30296f5be1",
     "semantic_hash": ""
   },
   "src/features/tools/utils/hashText.test.ts": {
-    "mtime": 1797955079.9424057,
-    "seen": 1797955205.3736236,
-    "ast_hash": "2810cc0d0defc0c65aa312d58a6079ac",
+    "mtime": 1797955558.4899127,
+    "seen": 1798042604.104199,
+    "ast_hash": "e67aebec2ed51a8287d916acaa23e059",
     "semantic_hash": ""
   },
   "src/features/tools/utils/hashText.ts": {
-    "mtime": 1797955046.5222914,
-    "seen": 1797955205.3736236,
-    "ast_hash": "0c61708465a4dbfb59fc845ebb082754",
+    "mtime": 1797955558.49046,
+    "seen": 1798042604.104199,
+    "ast_hash": "697cedb164e070ce0a3903cf53ca507c",
     "semantic_hash": ""
   },
   "src/features/tools/utils/passphraseWords.ts": {
-    "mtime": 1797954978.4269266,
-    "seen": 1797955205.3736236,
+    "mtime": 1797955558.49046,
+    "seen": 1798042604.104199,
     "ast_hash": "d243477f1e9f0d4e7b421f94c90a3bc3",
     "semantic_hash": ""
   },
   "src/features/tools/utils/qrPayload.test.ts": {
-    "mtime": 1797955080.6341624,
-    "seen": 1797955205.3736236,
-    "ast_hash": "e95840e96b01c33e04f926b8f670fc0e",
+    "mtime": 1797955558.4914677,
+    "seen": 1798042604.104199,
+    "ast_hash": "1f82569a1ce33e516eef36311046647c",
     "semantic_hash": ""
   },
   "src/features/tools/utils/qrPayload.ts": {
-    "mtime": 1797955080.5837574,
-    "seen": 1797955205.3736236,
-    "ast_hash": "72b145facd359a64d8fc072e7cfa2743",
+    "mtime": 1797955558.4924679,
+    "seen": 1798042604.104199,
+    "ast_hash": "e5d647a6a0bf15deafad7ad7c7bb31fd",
     "semantic_hash": ""
   },
   "src/features/tools/utils/totpTester.test.ts": {
-    "mtime": 1797955080.5343485,
-    "seen": 1797955205.3736236,
-    "ast_hash": "7b4e854cd035bf4bd09f20433b099d88",
+    "mtime": 1797955558.4924679,
+    "seen": 1798042604.104199,
+    "ast_hash": "e7e31825e977f5ec6211c2348c07aed7",
     "semantic_hash": ""
   },
   "src/features/tools/utils/totpTester.ts": {
-    "mtime": 1797955080.4875908,
-    "seen": 1797955205.3736236,
-    "ast_hash": "f7b7af8b5855999f71b3d74190f388c3",
+    "mtime": 1797955558.493467,
+    "seen": 1798042604.104199,
+    "ast_hash": "f248944bdd09ae256cfc4ffcc2cfe367",
     "semantic_hash": ""
   },
   "src/features/vault/utils/generatePassphrase.test.ts": {
-    "mtime": 1797954991.209777,
-    "seen": 1797955205.3736236,
-    "ast_hash": "106faac53c124199686ffb392ef3ad32",
+    "mtime": 1797955558.497969,
+    "seen": 1798042604.104199,
+    "ast_hash": "efbbfd54a47247353b266e03da2e9fb4",
     "semantic_hash": ""
   },
   "src/features/vault/utils/generatePassphrase.ts": {
-    "mtime": 1797954991.1606555,
-    "seen": 1797955205.3736236,
-    "ast_hash": "35f74482624ca9a82ffc9fdaaab97fed",
+    "mtime": 1797955558.497969,
+    "seen": 1798042604.104199,
+    "ast_hash": "e510675183e20a9e7656fb44a31a82f5",
     "semantic_hash": ""
   },
   "src/screens/ConverterScreen.tsx": {
-    "mtime": 1797955157.4604213,
-    "seen": 1797955205.3736236,
-    "ast_hash": "bd894abcc5fa8c796acca637c988e04d",
+    "mtime": 1797955558.5038073,
+    "seen": 1798042604.104199,
+    "ast_hash": "ade82f57e0214c83b6077e9bdf592277",
     "semantic_hash": ""
   },
   "src/screens/HashCalculatorScreen.tsx": {
-    "mtime": 1797955157.4121966,
-    "seen": 1797955205.3736236,
-    "ast_hash": "0115e065a93110622d697be9865e6ab5",
+    "mtime": 1797955558.504314,
+    "seen": 1798042604.104199,
+    "ast_hash": "3932e375b142d995148d3933c9a323d3",
     "semantic_hash": ""
   },
   "src/screens/QrGeneratorScreen.tsx": {
-    "mtime": 1797955173.65774,
-    "seen": 1797955205.3736236,
-    "ast_hash": "ec30d451eab3bb4151f3cca5b37bb709",
+    "mtime": 1797955558.5092888,
+    "seen": 1798042604.104199,
+    "ast_hash": "454a62043fc878f176cb88eb4f33e7fd",
     "semantic_hash": ""
   },
   "src/screens/TotpTesterScreen.tsx": {
-    "mtime": 1797955157.5101755,
-    "seen": 1797955205.3736236,
-    "ast_hash": "83bab60276b21c9e1cdadfc1870e0021",
+    "mtime": 1797955558.5092888,
+    "seen": 1798042604.104199,
+    "ast_hash": "a01aeaf7b2e0eb46015be08b589e8614",
+    "semantic_hash": ""
+  },
+  "src/app/navigation/ProfileMenu.tsx": {
+    "mtime": 1798042258.712864,
+    "seen": 1798042604.104199,
+    "ast_hash": "c7650a1d51ecf2f97911ab61f7820782",
+    "semantic_hash": ""
+  },
+  "src/app/navigation/returnNavigation.ts": {
+    "mtime": 1798042157.5584962,
+    "seen": 1798042604.104199,
+    "ast_hash": "1e619a8ead6ddf65eeb9f5d31db561f9",
+    "semantic_hash": ""
+  },
+  "src/app/navigation/stacks/SecurityStack.tsx": {
+    "mtime": 1798042112.8175695,
+    "seen": 1798042604.104199,
+    "ast_hash": "9bf5458fbf8c6c75cca326ad5144b2c8",
+    "semantic_hash": ""
+  },
+  "src/app/navigation/stacks/WalletStack.tsx": {
+    "mtime": 1798042221.7499797,
+    "seen": 1798042604.104199,
+    "ast_hash": "5ae8e281b78ad1a2ae8ba1d85e3d94df",
+    "semantic_hash": ""
+  },
+  "src/features/account/AccountAvatar.tsx": {
+    "mtime": 1798042247.350257,
+    "seen": 1798042604.104199,
+    "ast_hash": "f5e9ae6ed9dade79078b4dcff251e34a",
+    "semantic_hash": ""
+  },
+  "src/features/account/useAccountInfo.ts": {
+    "mtime": 1798042247.295813,
+    "seen": 1798042604.104199,
+    "ast_hash": "e18781c6fe0ba844467409fdf30e1fd5",
+    "semantic_hash": ""
+  },
+  "src/features/tools/components/OverviewList.tsx": {
+    "mtime": 1798042104.4034667,
+    "seen": 1798042604.104199,
+    "ast_hash": "86c215172a1dd1e31335046eb89b86cc",
+    "semantic_hash": ""
+  },
+  "src/infrastructure/events/profileMenuBus.ts": {
+    "mtime": 1798042247.4009364,
+    "seen": 1798042604.104199,
+    "ast_hash": "5895f83fb60fbe21e9812bdfbe69691f",
+    "semantic_hash": ""
+  },
+  "src/screens/SecurityScreen.tsx": {
+    "mtime": 1798042112.8175695,
+    "seen": 1798042604.104199,
+    "ast_hash": "0fe8c0f5a5ea0c93e0d3dff4b0032c02",
+    "semantic_hash": ""
+  },
+  "src/screens/WalletScreen.tsx": {
+    "mtime": 1798044483.2100093,
+    "seen": 1798044513.9735227,
+    "ast_hash": "a5e7f4cb214917d56a8130d6a043fcf1",
     "semantic_hash": ""
   }
 }

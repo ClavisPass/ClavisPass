@@ -1,40 +1,40 @@
-# Graph Report - ClavisPass  (2026-12-22)
+# Graph Report - ClavisPass  (2026-12-23)
 
 ## Corpus Check
-- 629 files · ~382,132 words
+- 634 files · ~383,095 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 36 file(s) not represented in the graph (top: .xml 11, (none) 8, .properties 2)
 
 ## Summary
-- 4216 nodes · 12043 edges · 221 communities (170 shown, 51 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 182 edges (avg confidence: 0.89)
+- 4241 nodes · 12159 edges · 216 communities (168 shown, 48 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 182 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3bdd8d60`
+- Built from commit: `dac161b4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- ContentProtectionProvider.tsx
+- Header
 - dependencies
 - ModulesEnum
 - vaultRecovery.ts
 - package.json
-- AnalysisScreen.tsx
-- ToolsStack.tsx
+- AnalysisDetailScreen.tsx
+- HashCalculatorScreen.tsx
 - bitwarden.ts
-- HomeScreen.tsx
-- SettingsScreen.tsx
 - isTauri.ts
+- SettingsScreen.tsx
+- AnalysisScreen.tsx
 - content/index.ts
 - shared/types.ts
 - popup/App.tsx
-- totp.ts
+- TotpTesterScreen.tsx
 - background/index.ts
 - shared/bridge.ts
 - mapKdbxToClavisPass.ts
-- modulePolicy.ts
+- react-native-reanimated
 - detectTauriEnvironment
 - VaultProvider.tsx
 - expo
@@ -42,93 +42,93 @@
 - UpdateManager.tsx
 - write.rs
 - scripts
-- VaultV2.ts
+- CryptoProvider
 - manifest.json
 - vitest
 - forms.ts
 - lib.rs
 - ClavisPass Native Messaging Bridge
-- CustomTitlebar.tsx
+- ModuleReorderScreen.tsx
 - native_host_registration.rs
 - commands.rs
 - LoginScreen.tsx
 - DeviceStorageClient.ts
-- AnimatedLoginVisual.tsx
+- CloudProvider.tsx
 - state.ts
-- DraggableModulesList.shared.tsx
-- AttachmentModule.tsx
-- ClavisPass Passkey Management Roadmap
+- ModulesList.tsx
+- vcardExport.ts
+- store.ts
 - host.rs
 - vault.rs
-- store.ts
+- hotkeys.ts
 - release.js
-- AddValueModal.tsx
-- useClipboardCopy.ts
-- CardItem.tsx
+- getModuleData
+- isTauriEnvironment
+- CardDetailsScreen.tsx
 - ClavisPass Website Marketing Brief
-- protocol.rs
+- DarkModeSwitch.tsx
 - pairing.rs
 - mergeVaultData.ts
 - Idee: Identity als persönlicher Hauptscreen
-- Sync.tsx
-- useSetting
+- useVault
+- analysisEngine.ts
 - vite.config.ts
 - devDependencies
 - prepare-msix.js
-- logger.ts
+- AuthProvider.tsx
 - Login.tsx
-- Header
+- IdentityDetailScreen.tsx
 - ClavisPass
-- verifyVaultV1Provider.ts
-- ListItem.tsx
+- AttachmentModule.tsx
+- useTheme
 - compilerOptions
 - AttachmentPreviewScreen.native.tsx
 - webauthn.rs
-- AppChip
+- SettingsProvider.tsx
 - reactNativePaper.tsx
 - MainApplication.kt
 - Vault V2 Key Envelope Roadmap
 - model/types.ts
 - Datenschutzerklärung
-- autofill-preferences.ts
-- Modal
+- autofill-cache.ts
+- HomeScreen.tsx
 - Privacy Policy
-- ThemeProvider.tsx
+- authenticateUser.ts
 - Nutzungsbedingungen
-- SettingInfoButton.tsx
+- FilterAnalysisModal.tsx
 - prepare-native-host-sidecar.js
-- useTheme
+- BrowserExtensionsScreen.tsx
 - i18n/index.ts
 - MainActivity.kt
 - session.rs
 - scripts
-- LeftSideBar.tsx
+- Sync And Storage Context
 - App.tsx
-- DevicesScreen.tsx
-- ValuesType.ts
+- CachedAnalysisItem.ts
+- encryptVaultContent.ts
 - Terms Of Use
 - UI Context
-- IdentityDetailScreen.tsx
+- Backup.tsx
 - check-tauri-version-sync.js
 - prepare-sodium-16kb.js
 - ClavisPass Product Strategy Roadmap
 - PasswordGeneratorPanel.tsx
 - bundle
-- Website presets
+- GlassAppearanceSettings.tsx
 - Identity Management Concept
 - GoogleDriveClient.ts
-- I18nBridge.tsx
+- ExpiryNotificationScheduler.tsx
 - tauri.conf.json
 - withAndroidApplicationId.js
 - build-web-demo.js
-- MenuItem
+- ref_react
 - plugins
-- EditHistoryModal.tsx
+- editHistory.ts
 - ValueIconsEnum
 - screen_lock.rs
 - CloseBehaviorState
-- errorBus.ts
-- DocumentTypeEnum
+- hibp.ts
+- ValuesType.ts
 - reactNative.ts
 - reactNativeReanimated.tsx
 - reactNavigationNative.ts
@@ -138,11 +138,11 @@
 - tsconfig.json
 - Store Release Roadmap
 - ObjcId
-- CloudStorageClient.ts
+- FastAccessPositionPicker.tsx
 - container/AnimatedOpacityContainer.tsx
-- domain.ts
+- modulePolicy.ts
 - serve-webauthn-test-page.js
-- triggerGlobalError
+- deriveIdentityClusters.ts
 - macOS
 - windows
 - gorhomBottomSheet.tsx
@@ -152,10 +152,10 @@
 - NoteModule.tsx
 - GlobalClipboardSnackbar.tsx
 - BridgeStatusBadge.tsx
-- NoteFullscreenEditor.web.tsx
+- bridge_commands.rs
 - linux
 - asyncStorage.ts
-- CreditCardModule.tsx
+- entropyUi.ts
 - tokens.ts
 - env.d.ts
 - DROPBOX_CLIENT_ID
@@ -170,83 +170,78 @@
 - ref_fs
 - BrowserBridgeWriteSync.tsx
 - Firefox Store Release Notes
-- bridge_commands.rs
+- ScanScreen.tsx
 - generate-webauthn-test-passkey.js
 - ClavisPass Firefox Add-on Reviewer Build
-- NavigationContainer.tsx
+- ProfileMenu.tsx
 - Bitwarden Import Roadmap
 - Agent Workflow Context
 - Build, Release, And Update Context
 - Identity Context
 - complete_request
-- EditScreen.tsx
+- SettingsQuickSelect.tsx
 - CLAUDE.md
 - .claude/CLAUDE.md
-- WifiModule.tsx
-- MobileFastAccessOverlay.tsx
+- vaultDevices.ts
+- AnimatedLogo.tsx
 - ClavisPass Agent Context
 - expo-constants
-- getModule.tsx
-- WindowDragRegion.test.tsx
+- Security And Vault Context
+- ClavisPass Project Context
 - dependencies
-- AuthProvider
+- tab-context.ts
 - Crypto Context
-- CloudProvider.tsx
+- ContentProtectionProvider.tsx
 - UI Patterns Context
 - RemoteFileContent.ts
-- ref_react
-- Security And Vault Context
-- AmbientBackground.tsx
-- OnlineProvider.tsx
-- ClavisPass Project Context
-- tab-context.ts
+- react-native-paper
+- expiry.ts
+- Vault Modules Context
+- pinnedEntries.ts
+- @tauri-apps/plugin-fs
+- hotkeyRecordingBus.ts
 - Desktop And Tauri Context
-- Tech Stack
-- useClipboardCopy
-- pkce.web.ts
+- VaultProvider
+- PairingStatus
+- BrowserWriteKind
 - BrandHeader.tsx
 - InlineNotice.tsx
-- AuthReplyBlock
-- Cryptography & Encryption Model
-- WebSpecific.tsx
-- SearchShortcut.tsx
+- AuthState
 - DropdownLayer.web.tsx
-- serialize
 - expoVectorIcons.tsx
-- Vault Architecture & Trust Boundaries
 
 ## God Nodes (most connected - your core abstractions)
-1. `useTheme()` - 307 edges
-2. `react-native` - 203 edges
-3. `react-native-paper` - 140 edges
-4. `ModulesEnum` - 118 edges
-5. `react-i18next` - 117 edges
+1. `useTheme()` - 313 edges
+2. `react-native` - 206 edges
+3. `react-native-paper` - 143 edges
+4. `react-i18next` - 120 edges
+5. `ModulesEnum` - 119 edges
 6. `detectTauriEnvironment()` - 80 edges
 7. `AnimatedPressable` - 80 edges
 8. `Modal()` - 63 edges
-9. `SettingsScreen()` - 59 edges
-10. `useVault()` - 57 edges
+9. `useVault()` - 59 edges
+10. `SettingsScreen()` - 59 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `Master Password Lifetime` --references--> `AuthProvider()`  [INFERRED]
+  docs/context/security.md → src/app/providers/AuthProvider.tsx
+- `Implementation` --references--> `AuthProvider()`  [INFERRED]
+  README.md → src/app/providers/AuthProvider.tsx
 - `Tokens` --references--> `CloudProvider()`  [INFERRED]
   docs/context/sync-storage.md → src/app/providers/CloudProvider.tsx
 - `Current Visual Direction` --references--> `ThemeProvider()`  [INFERRED]
   docs/context/ui-patterns.md → src/app/providers/ThemeProvider.tsx
-- `High-Risk Rules` --references--> `VaultProvider()`  [INFERRED]
-  AGENTS.md → src/app/providers/VaultProvider.tsx
-- `Vault Session Boundary` --references--> `VaultProvider()`  [INFERRED]
-  docs/context/security.md → src/app/providers/VaultProvider.tsx
-- `Applying a preset` --references--> `buildFaviconUrl()`  [INFERRED]
-  docs/website-presets.md → src/features/vault/utils/digitalCardTheme.ts
+- `Reorder Flows` --references--> `Header()`  [INFERRED]
+  docs/context/vault-modules.md → src/shared/components/Header.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (221 total, 51 thin omitted)
+## Communities (216 total, 48 thin omitted)
 
-### Community 0 - "ContentProtectionProvider.tsx"
-Cohesion: 0.32
-Nodes (6): expo-screen-capture, applyNativeContentProtection(), applyTauriContentProtection(), ContentProtectionContext, ContentProtectionContextValue, ContentProtectionProvider()
+### Community 0 - "Header"
+Cohesion: 0.11
+Nodes (39): Standard Screen Structure, expo-camera, @react-navigation/native, OverviewEntry, OverviewList(), Props, Props, NoteFullscreenEditor() (+31 more)
 
 ### Community 1 - "dependencies"
 Cohesion: 0.02
@@ -254,43 +249,43 @@ Nodes (105): dependencies, argon2-browser, @babel/plugin-proposal-export-namespa
 
 ### Community 2 - "ModulesEnum"
 Cohesion: 0.03
-Nodes (104): zod, payload, FastAccessType, FastAccessTypeSchema, AddressModuleType, AddressModuleTypeSchema, regex, AttachmentFileSchema (+96 more)
+Nodes (124): zod, AddressModule(), CompanyModule(), CustomFieldModule(), DocumentModule(), EmailModule(), KeyModule(), normalizeTransports() (+116 more)
 
 ### Community 3 - "vaultRecovery.ts"
 Cohesion: 0.14
-Nodes (26): actionStyle, Props, VaultRecoveryDialog(), VaultDataTypeSchema, entropyToStrength(), getEmptyData(), DecryptVaultContentResult, getCryptoProvider() (+18 more)
+Nodes (24): VaultDataTypeSchema, DecryptVaultContentResult, td, te, webSodiumProvider, VaultV1Schema, makeV2KeywrapAadBytes(), makeV2PayloadAadBytes() (+16 more)
 
 ### Community 4 - "package.json"
 Cohesion: 0.03
-Nodes (71): react, react-dom, tldts, @types/react, @types/react-dom, typescript, main, name (+63 more)
+Nodes (72): react, react-dom, tldts, @types/react, @types/react-dom, typescript, main, name (+64 more)
 
-### Community 5 - "AnalysisScreen.tsx"
-Cohesion: 0.05
-Nodes (74): expo-crypto, useAuthMaster(), FiltersNarrow, AnalysisFlags, AnalysisRef, CachedAnalysisItem, CacheResult, PasswordStrengthLevel (+66 more)
+### Community 5 - "AnalysisDetailScreen.tsx"
+Cohesion: 0.17
+Nodes (18): useAuthMaster(), deriveAnalysisPepperFromMaster(), getPasswordStrengthColor(), AnalysisDetailScreen(), AnalysisDetailScreenProps, analyzeCharacterComposition(), buildStrengthVsRiskExplanation(), buildWhyRisky() (+10 more)
 
-### Community 6 - "ToolsStack.tsx"
+### Community 6 - "HashCalculatorScreen.tsx"
 Cohesion: 0.08
-Nodes (40): RFC-6238, crypto-js, ToolsStackParamList, Stack, ChipRowProps, InputProps, OutputProps, ToolChipRow() (+32 more)
+Nodes (40): crypto-js, ToolsStackParamList, Stack, ChipRowProps, InputProps, OutputProps, ToolChipRow(), ToolInput() (+32 more)
 
 ### Community 7 - "bitwarden.ts"
-Cohesion: 0.20
-Nodes (24): addCardModule(), addCustomField(), addExpiryModule(), addIdentityModules(), addLoginModules(), addNote(), addPasskeyModules(), addSshKeyModule() (+16 more)
+Cohesion: 0.17
+Nodes (25): addCardModule(), addCustomField(), addExpiryModule(), addIdentityModules(), addLoginModules(), addNote(), addPasskeyModules(), addSshKeyModule() (+17 more)
 
-### Community 8 - "HomeScreen.tsx"
-Cohesion: 0.10
-Nodes (23): react-native-reanimated, Props, styles, TotpItem(), Totp(), extractUrlFromEntry(), comparePinnedFirst(), isPinnedEntry() (+15 more)
+### Community 8 - "isTauri.ts"
+Cohesion: 0.07
+Nodes (29): Headers, sidebarWidth, styles, detectBrowserWebEnvironment(), isMacWebRuntime(), Window, StartBehavior, resolveWindowControlsSide() (+21 more)
 
 ### Community 9 - "SettingsScreen.tsx"
 Cohesion: 0.07
-Nodes (44): Common Refactor Targets, Files To Check First, Known Custom Screens, Screen Standardization Context, Standard Checklist, expo-linking, @gorhom/bottom-sheet, simple-icons (+36 more)
+Nodes (35): expo-linking, @gorhom/bottom-sheet, simple-icons, @tauri-apps/plugin-shell, useContentProtection(), AppearanceSettingsSection(), Props, BackupImportButton() (+27 more)
 
-### Community 10 - "isTauri.ts"
-Cohesion: 0.15
-Nodes (19): Props, styles, DevModeContext, DevModeContextType, DevModeProvider(), Props, getClipboardText(), setClipboardText() (+11 more)
+### Community 10 - "AnalysisScreen.tsx"
+Cohesion: 0.18
+Nodes (18): FiltersNarrow, riskScoreFromCached(), AnalysisScreen(), AnalysisScreenProps, AnalysisTab, FilterItem, filterValuesWithNonEmptySecrets(), getItemRisk() (+10 more)
 
 ### Community 11 - "content/index.ts"
 Cohesion: 0.08
-Nodes (53): applyTargets(), buildNoFieldsResult(), collectFillTargets(), emitInputEvents(), executeFill(), FillPreviewResult, FillSnapshot, FillTarget (+45 more)
+Nodes (50): applyTargets(), buildNoFieldsResult(), collectFillTargets(), emitInputEvents(), executeFill(), FillPreviewResult, FillSnapshot, FillTarget (+42 more)
 
 ### Community 12 - "shared/types.ts"
 Cohesion: 0.05
@@ -298,67 +293,67 @@ Nodes (46): BackgroundHandler, BackgroundHandlerMap, BackgroundMessageContext, B
 
 ### Community 13 - "popup/App.tsx"
 Cohesion: 0.07
-Nodes (40): registerContentFrame(), setupWebAuthnProbe(), App(), handleFill(), handleOpenDesktopApp(), handlePasskeyAssertion(), handlePromptResolution(), handleToggleSavePrompts() (+32 more)
+Nodes (43): registerContentFrame(), setupWebAuthnProbe(), App(), handleFill(), handleOpenDesktopApp(), handlePasskeyAssertion(), handlePromptResolution(), handleToggleSavePrompts() (+35 more)
 
-### Community 14 - "totp.ts"
-Cohesion: 0.40
-Nodes (4): otpauth, codeFromUri(), parseOtpauth(), TotpAlgo
+### Community 14 - "TotpTesterScreen.tsx"
+Cohesion: 0.18
+Nodes (13): RFC-6238, otpauth, computeTotp(), formatTotpCode(), TOTP_ALGORITHMS, TOTP_DIGITS, TOTP_PERIODS, TotpAlgorithm (+5 more)
 
 ### Community 15 - "background/index.ts"
-Cohesion: 0.09
-Nodes (53): clearAutofillDomainCache(), countPasswordSuggestions(), countVisibleSuggestions(), DomainAutofillCache, DomainAutofillCacheEntry, getAutofillEligibilityForUrl(), getCachedAutofillMatchCountForUrl(), getCachedMatchCount() (+45 more)
+Cohesion: 0.12
+Nodes (37): countVisibleSuggestions(), activeWebAuthnRequests, assertActiveWebAuthnRequest(), clearTabBadge(), delay(), deliverWebAuthnAssertionToTab(), desktopBridge, ensureContentScriptReady() (+29 more)
 
 ### Community 16 - "shared/bridge.ts"
-Cohesion: 0.07
-Nodes (48): Desktop bridge, deriveAppState(), DesktopBridgeService, getStoredPairingStatus(), normalizeAssertionCredential(), normalizeDesktopStatus(), normalizePasskeyMetadata(), normalizePasskeyRequestCandidates() (+40 more)
+Cohesion: 0.06
+Nodes (61): Desktop bridge, deriveAppState(), DesktopBridgeService, getStoredPairingStatus(), normalizeAssertionCredential(), normalizeDesktopStatus(), normalizeFillData(), normalizePasskeyMetadata() (+53 more)
 
 ### Community 17 - "mapKdbxToClavisPass.ts"
 Cohesion: 0.15
 Nodes (22): kdbxweb, configureKdbxArgon2(), importKdbx(), addCustomField(), addTotpModule(), addValueModule(), binaryToBytes(), binaryWithMetaToAttachment() (+14 more)
 
-### Community 18 - "modulePolicy.ts"
-Cohesion: 0.17
-Nodes (14): VaultProvider(), buildEntryMeta(), EntryMeta, firstModule(), firstValue(), getSecretFor(), isManagedModule(), MANAGED_MODULE_VALUES (+6 more)
+### Community 18 - "react-native-reanimated"
+Cohesion: 0.07
+Nodes (37): react-native-reanimated, Props, styles, FilterItem, FiltersNarrowProps, FiltersWide, FiltersWideProps, styles (+29 more)
 
 ### Community 19 - "detectTauriEnvironment"
-Cohesion: 0.12
-Nodes (34): getCurrentWindowSafe(), @tauri-apps/api, invokeTauriSystemAuth(), invokeTauriSystemAuthAvailable(), FastAccessSessionBridge(), FAST_ACCESS_NOTIFICATION_CATEGORY, FAST_ACCESS_POPUP_LABEL, FAST_ACCESS_POSITION_CHANGED_EVENT (+26 more)
+Cohesion: 0.11
+Nodes (40): @tauri-apps/api, invokeTauriSystemAuth(), FastAccessSessionBridge(), FAST_ACCESS_NOTIFICATION_CATEGORY, FAST_ACCESS_POPUP_LABEL, FAST_ACCESS_POSITION_CHANGED_EVENT, FAST_ACCESS_READY_EVENT, FAST_ACCESS_UPDATE_EVENT (+32 more)
 
 ### Community 20 - "VaultProvider.tsx"
 Cohesion: 0.14
-Nodes (16): VaultContext, VaultData, folder, VaultDataType, VaultEntryTombstone, VaultEntryTombstoneSchema, VaultDeviceSchema, VaultDeviceType (+8 more)
+Nodes (17): VaultContext, VaultData, folder, VaultDataType, VaultEntryTombstoneSchema, VaultDeviceSchema, VaultDeviceType, VaultSessionState (+9 more)
 
 ### Community 21 - "expo"
 Cohesion: 0.05
 Nodes (39): backgroundColor, foregroundImage, adaptiveIcon, blockedPermissions, package, permissions, versionCode, projectId (+31 more)
 
 ### Community 22 - "ClavisPassHubClient.ts"
-Cohesion: 0.10
-Nodes (37): calculateExpiresIn(), checkDiscovery(), createHubError(), createHubErrorFromPayload(), DiscoveryResponse, fetchFile(), fetchUserInfo(), getConfiguredHostUrl() (+29 more)
+Cohesion: 0.09
+Nodes (44): calculateExpiresIn(), checkDiscovery(), createHubError(), createHubErrorFromPayload(), DiscoveryResponse, fetchFile(), fetchUserInfo(), getConfiguredHostUrl() (+36 more)
 
 ### Community 23 - "UpdateManager.tsx"
-Cohesion: 0.14
-Nodes (22): expo-updates, react-native-safe-area-context, @tauri-apps/plugin-process, @tauri-apps/plugin-updater, Listener, listeners, publishUpdateCheck(), subscribeUpdateCheck() (+14 more)
+Cohesion: 0.11
+Nodes (30): expo-updates, react-native-safe-area-context, @tauri-apps/plugin-process, @tauri-apps/plugin-updater, Listener, listeners, publishUpdateCheck(), subscribeUpdateCheck() (+22 more)
 
 ### Community 24 - "write.rs"
-Cohesion: 0.10
-Nodes (34): as_io_error(), BrowserWriteKind, CreateEntryFromBrowser, ReservePasskeyAssertion, UpdateEntryFromBrowser, BrowserWriteRequest, BrowserWriteRequestStore, BrowserWriteResult (+26 more)
+Cohesion: 0.11
+Nodes (30): as_io_error(), BrowserWriteRequest, BrowserWriteRequestStore, BrowserWriteResult, BrowserWriteResultStore, claim_pending_requests(), CLAIM_STALE_AFTER_MS, CreateEntryFromBrowserPayload (+22 more)
 
 ### Community 25 - "scripts"
 Cohesion: 0.05
 Nodes (39): scripts, android, android:build:apk, android:build:store, android:build:store-submit, android:submit:store, extension:build, extension:build:chrome (+31 more)
 
-### Community 26 - "VaultV2.ts"
-Cohesion: 0.13
-Nodes (28): CryptoProvider, decodeRecoveryKey(), generateRecoveryKey(), makeV3PayloadAad(), recoveryAad(), unwrapRecoveryKey(), wrapRecoveryKey(), makeV1AadBytes() (+20 more)
+### Community 26 - "CryptoProvider"
+Cohesion: 0.21
+Nodes (17): CryptoProvider, decodeRecoveryKey(), generateRecoveryKey(), makeV3PayloadAad(), recoveryAad(), unwrapRecoveryKey(), wrapRecoveryKey(), decryptVaultV1() (+9 more)
 
 ### Community 27 - "manifest.json"
 Cohesion: 0.06
 Nodes (35): action, default_icon, default_popup, default_title, background, service_worker, type, browser_specific_settings (+27 more)
 
 ### Community 28 - "vitest"
-Cohesion: 0.17
-Nodes (14): react-test-renderer, vitest, verifyKey, Preview(), native, update, target, v2 (+6 more)
+Cohesion: 0.24
+Nodes (10): react-test-renderer, vitest, verifyKey, native, update, devices, setPlatform(), renderBare() (+2 more)
 
 ### Community 29 - "forms.ts"
 Cohesion: 0.11
@@ -369,104 +364,104 @@ Cohesion: 0.11
 Nodes (19): clamp_window_size(), clamp_window_size_to_monitor(), DEFAULT_WINDOW_HEIGHT, DEFAULT_WINDOW_WIDTH, emit_lock_vault(), emit_vault_file_open_request(), get_requested_vault_file_path(), get_window_size_file_path() (+11 more)
 
 ### Community 31 - "ClavisPass Native Messaging Bridge"
-Cohesion: 0.05
-Nodes (35): Architecture, Browser loading notes, ClavisPass Browser Extension, Current feature set, Development, Important note, Working from the repo root, Chosen architecture (+27 more)
+Cohesion: 0.06
+Nodes (29): Architecture, Browser loading notes, ClavisPass Browser Extension, Current feature set, Development, Important note, Working from the repo root, Chosen architecture (+21 more)
 
-### Community 32 - "CustomTitlebar.tsx"
-Cohesion: 0.11
-Nodes (24): @tauri-apps/plugin-cli, showMainWindow(), StartBehavior, CustomTitlebar(), Props, styles, TitlebarHeight(), WindowControls() (+16 more)
+### Community 32 - "ModuleReorderScreen.tsx"
+Cohesion: 0.12
+Nodes (22): @hello-pangea/dnd, react-native-draggable-flatlist, HomeStackParamList, Stack, ModulesType, AttachmentPreviewScreen(), AttachmentPreviewScreenProps, getDataUri() (+14 more)
 
 ### Community 33 - "native_host_registration.rs"
-Cohesion: 0.21
+Cohesion: 0.19
 Nodes (10): CHROME_EXTENSION_IDS, chromium_origins(), CREATE_NO_WINDOW, EDGE_EXTENSION_IDS, find_native_host_exe(), FIREFOX_EXTENSION_ID, native_host_candidates(), NATIVE_HOST_NAME (+2 more)
 
 ### Community 34 - "commands.rs"
-Cohesion: 0.10
-Nodes (10): AUTH_REPLY_SIGNATURE, authenticate_with_system(), BLOCK_HAS_SIGNATURE, CF_UNICODETEXT_FORMAT, get_main_window_hwnd(), LAPOLICY_DEVICE_OWNER_AUTHENTICATION, reset_window_size(), set_content_protection() (+2 more)
+Cohesion: 0.09
+Nodes (12): AUTH_REPLY_DESCRIPTOR, AUTH_REPLY_SIGNATURE, authenticate_with_system(), BLOCK_HAS_SIGNATURE, BlockDescriptor, CF_UNICODETEXT_FORMAT, get_main_window_hwnd(), LAPOLICY_DEVICE_OWNER_AUTHENTICATION (+4 more)
 
 ### Community 35 - "LoginScreen.tsx"
-Cohesion: 0.19
-Nodes (27): useToken(), useOnline(), Auth(), Props, FirstOpened(), Props, Step, ShowQRCodeButton() (+19 more)
+Cohesion: 0.13
+Nodes (37): LoginStackParamList, useToken(), OnlineContext, OnlineContextType, Props, useOnline(), UseOnlineResult, useAccountInfo() (+29 more)
 
 ### Community 36 - "DeviceStorageClient.ts"
-Cohesion: 0.27
+Cohesion: 0.26
 Nodes (16): @react-native-async-storage/async-storage, cacheSyncedVault(), fetchFile(), getActiveLocalVaultIdKey(), getLocalSyncKey(), getLocalSyncMetadataKey(), getVaultLocalSyncKey(), getVaultLocalSyncMetadataKey() (+8 more)
 
-### Community 37 - "AnimatedLoginVisual.tsx"
-Cohesion: 0.20
-Nodes (8): react-native-svg, AnimatedLoginVisual(), Props, styles, AnimatedLogo(), AnimatedRect, styles, Logo()
+### Community 37 - "CloudProvider.tsx"
+Cohesion: 0.26
+Nodes (8): OAuthRefreshError, Props, StoredAuth, TokenContext, TokenContextValue, FetchFileParams, TokenRefreshParams, Provider
 
 ### Community 38 - "state.ts"
 Cohesion: 0.10
 Nodes (18): buildCreatePayload(), buildUpdatePayload(), resolvePromptWithDesktopWrite(), toAppliedResult(), buildPromptTitle(), ExtensionState, normalizeIdentity(), PreparedFillRecord (+10 more)
 
-### Community 39 - "DraggableModulesList.shared.tsx"
-Cohesion: 0.11
-Nodes (26): Important Boundaries, Reorder Flows, Shared Module UI, Vault Modules Context, Verification, NativeDragHandleScrollLockProvider(), WebDragHandlePropsProvider(), dragDropAnimationConfig (+18 more)
+### Community 39 - "ModulesList.tsx"
+Cohesion: 0.17
+Nodes (17): NativeDragHandleScrollLockProvider(), WebDragHandlePropsProvider(), dragDropAnimationConfig, DraggableModulesList(), DraggableModulesFooter(), DraggableModulesListProps, reorderModules(), DraggableModulesListWeb() (+9 more)
 
-### Community 40 - "AttachmentModule.tsx"
-Cohesion: 0.11
-Nodes (30): expo-file-system, expo-sharing, @tauri-apps/plugin-dialog, @tauri-apps/plugin-fs, AttachmentModule(), canPreviewAttachment(), downloadBrowserAttachment(), formatBytes() (+22 more)
+### Community 40 - "vcardExport.ts"
+Cohesion: 0.30
+Nodes (11): expo-file-system, expo-sharing, buildFormattedName(), buildVCard(), canExportVCard(), clean(), escapeVCardText(), exportVCard() (+3 more)
 
-### Community 41 - "ClavisPass Passkey Management Roadmap"
-Cohesion: 0.18
-Nodes (10): ClavisPass Passkey Management Roadmap, Core Principles, Phase 0: Architecture Decision, Phase 1: Vault Passkey Module, Phase 3: Import And Export Preparation, Phase 5: Platform Integration, Phase 6: Security, UX, And Verification, Product Scope (+2 more)
+### Community 41 - "store.ts"
+Cohesion: 0.17
+Nodes (16): BooleanDef, DEVICE_RESET_KEYS, EnumDef, get(), isModulesEnumValue(), JsonDef, listeners, MODULES_ENUM_VALUES (+8 more)
 
 ### Community 42 - "host.rs"
 Cohesion: 0.13
 Nodes (23): app_scheme(), AssertPasskeyPayload, bridge_result_to_response(), ensure_ready(), FillPayload, handle_request(), is_es256_algorithm(), MatchPasskeysPayload (+15 more)
 
 ### Community 43 - "vault.rs"
-Cohesion: 0.11
-Nodes (39): domain_contains(), entry_match_hosts(), fill_data_for_entry(), FillDataResult, first_string(), FolderRef, has_passkey(), login_entry() (+31 more)
+Cohesion: 0.07
+Nodes (46): BridgeClientInfo, BridgeError, BridgePairingEnvelope, BridgeRequest, BridgeResponse, HOST_NAME, PROTOCOL_VERSION, domain_contains() (+38 more)
 
-### Community 44 - "store.ts"
-Cohesion: 0.05
-Nodes (48): Core Files, Providers, Settings Schema, Storage Layers, Sync And Storage Context, Tokens, Corner, CornerOption() (+40 more)
+### Community 44 - "hotkeys.ts"
+Cohesion: 0.16
+Nodes (18): HotkeyRecorderItem(), Props, ACTIONS, BLOCKED_HOTKEYS, DEFAULT_HOTKEYS, getDefaultHotkey(), getDefaultHotkeys(), getHotkeyConflict() (+10 more)
 
 ### Community 45 - "release.js"
 Cohesion: 0.12
 Nodes (19): androidGradleHasVersionCode(), androidGradleHasVersionName(), androidStringsHasRuntimeVersion(), cargoLockHasVersion(), cargoTomlHasVersion(), { execSync }, existingTags, filesToUpdate (+11 more)
 
-### Community 46 - "AddValueModal.tsx"
-Cohesion: 0.10
-Nodes (26): Editor(), Props, TemplateEnum, BANK_ACCOUNT, BLANK, CREDIT_CARD, DIGITAL_CARD, DOCUMENT (+18 more)
+### Community 46 - "getModuleData"
+Cohesion: 0.11
+Nodes (25): Editor(), TemplateEnum, BANK_ACCOUNT, BLANK, CREDIT_CARD, DIGITAL_CARD, DOCUMENT, IDENTITY (+17 more)
 
-### Community 47 - "useClipboardCopy.ts"
-Cohesion: 0.14
-Nodes (10): configureMobileFastAccess(), clipboardClearScheduler, ClipboardContentKind, clipboardOwnership, fingerprintValue(), OwnedClipboardRecord, TrackClipboardCopyOptions, copyWithAutoClear() (+2 more)
+### Community 47 - "isTauriEnvironment"
+Cohesion: 0.16
+Nodes (14): expo-clipboard, getClipboardText(), setClipboardText(), tryNavigatorReadText(), tryNavigatorWriteText(), clipboardOwnership, fingerprintValue(), OwnedClipboardRecord (+6 more)
 
-### Community 48 - "CardItem.tsx"
-Cohesion: 0.24
-Nodes (15): CardItem(), Props, styles, URLModule(), buildFaviconUrl(), DigitalCardPalette, getHostnameLabel(), getReadableTextColor() (+7 more)
+### Community 48 - "CardDetailsScreen.tsx"
+Cohesion: 0.13
+Nodes (25): Applying a preset, Catalog, Verification, Website presets, expo-image, @kichiyaki/react-native-barcode-generator, react-qr-code, NavigationWithParent (+17 more)
 
 ### Community 49 - "ClavisPass Website Marketing Brief"
 Cohesion: 0.05
 Nodes (43): Attachments And Previews, Brand Details, Bring Your Own Sync, Browser Extension, Can I import my existing passwords?, Can my cloud provider read my passwords?, ClavisPass Website Marketing Brief, Conversion Priorities (+35 more)
 
-### Community 50 - "protocol.rs"
-Cohesion: 0.20
-Nodes (7): BridgeClientInfo, BridgeError, BridgePairingEnvelope, BridgeRequest, BridgeResponse, HOST_NAME, PROTOCOL_VERSION
+### Community 50 - "DarkModeSwitch.tsx"
+Cohesion: 0.11
+Nodes (19): react-native-circular-progress, react-native-vector-icons, useDevMode(), AnalysisEntry(), Props, AnalysisEntryGradient(), Props, CheckedType (+11 more)
 
 ### Community 51 - "pairing.rs"
-Cohesion: 0.21
-Nodes (21): approve_pairing(), evaluate_pairing(), list_paired_clients(), list_pending_pairings(), list_rejected_clients(), load_pairing_store(), now_ms(), optional_identity_matches() (+13 more)
+Cohesion: 0.28
+Nodes (17): approve_pairing(), evaluate_pairing(), list_paired_clients(), list_pending_pairings(), list_rejected_clients(), load_pairing_store(), now_ms(), optional_identity_matches() (+9 more)
 
 ### Community 52 - "mergeVaultData.ts"
-Cohesion: 0.19
-Nodes (21): addLatestTombstones(), areSame(), clone(), conflictCopyMatchesBaseEntry(), conflictCopyWasDeleted(), entryContentFingerprint(), entryIsDeletedBy(), getConflictCopyBaseId() (+13 more)
+Cohesion: 0.18
+Nodes (22): VaultEntryTombstone, addLatestTombstones(), areSame(), clone(), conflictCopyMatchesBaseEntry(), conflictCopyWasDeleted(), entryContentFingerprint(), entryIsDeletedBy() (+14 more)
 
 ### Community 53 - "Idee: Identity als persönlicher Hauptscreen"
 Cohesion: 0.22
 Nodes (8): Datenschutz, Einschätzung, Gestaltungsprinzipien und offene Fragen, Idee: Identity als persönlicher Hauptscreen, Mögliche Ausbaustufen, Mögliche Funktionen, Technischer Ansatz, Ziel
 
-### Community 54 - "Sync.tsx"
+### Community 54 - "useVault"
 Cohesion: 0.16
-Nodes (25): DemoBootstrap(), Implementation Phases, useAuth(), BackupExportButton(), Props, Sync(), createVaultDeviceId(), DeviceIdentity (+17 more)
+Nodes (28): Current Vault Format, Implementation Phases, useAuth(), useVault(), removeAuthentication(), BackupExportButton(), ChangeMasterPasswordModal(), Props (+20 more)
 
-### Community 55 - "useSetting"
-Cohesion: 0.16
-Nodes (17): Item Surfaces, react-native-gesture-handler, useSetting(), AppearanceSettingsSection(), Props, DarkModeSwitch(), ThemePreviewCard(), GlassAppearanceSettings() (+9 more)
+### Community 55 - "analysisEngine.ts"
+Cohesion: 0.26
+Nodes (13): buildAnalysisCache(), canonicalizeForVariants(), findSequentialTriples(), fingerprintPassword(), hasRepeatedChars(), normalize(), strengthFromEntropyBits(), THRESH_BITS (+5 more)
 
 ### Community 57 - "devDependencies"
 Cohesion: 0.09
@@ -476,45 +471,45 @@ Nodes (23): devDependencies, @babel/core, eslint, eslint-config-universe, patch-
 Cohesion: 0.10
 Nodes (16): appExe, appVersion, assetsOutputDir, createUnplatedTargetSizeIcons(), escapePowerShellSingleQuoted(), fs, manifest, manifestSource (+8 more)
 
-### Community 59 - "logger.ts"
-Cohesion: 0.10
-Nodes (20): AuthContext, AuthContextType, AuthMasterContext, AuthMasterContextType, Props, ScreenLockLogoutController, initScreenLockLogout(), ListenFn (+12 more)
+### Community 59 - "AuthProvider.tsx"
+Cohesion: 0.23
+Nodes (9): AuthContext, AuthContextType, AuthMasterContext, AuthMasterContextType, Props, ScreenLockLogoutController, initScreenLockLogout(), ListenFn (+1 more)
 
 ### Community 60 - "Login.tsx"
-Cohesion: 0.17
-Nodes (26): useVault(), Login(), Props, Props, styles, VaultRecoverySetupDialog(), isUsingAuthentication(), loadAuthentication() (+18 more)
-
-### Community 61 - "Header"
 Cohesion: 0.13
-Nodes (31): Standard Screen Structure, @hello-pangea/dnd, react-native-draggable-flatlist, Props, CardDetailsScreen(), CardDetailsScreenProps, DigitalCardScanScreen(), IdentityDetailScreen() (+23 more)
+Nodes (30): Login(), Props, actionStyle, Props, VaultRecoveryDialog(), VaultRecoverySetupDialog(), authenticateUser(), isUsingAuthentication() (+22 more)
+
+### Community 61 - "IdentityDetailScreen.tsx"
+Cohesion: 0.15
+Nodes (19): @react-native-masked-view/masked-view, @react-navigation/native-stack, SecurityStackParamList, Stack, IdentityEmailLogo(), getDefaultIdentityName(), normalizeUrl(), countIdentityDomains() (+11 more)
 
 ### Community 62 - "ClavisPass"
-Cohesion: 0.15
-Nodes (12): ClavisPass, Defensive Defaults, FAQ, Features, Homepage, Installation, License, Module Policy System (+4 more)
+Cohesion: 0.07
+Nodes (28): 1. VaultSession (Authoritative & Secret-Capable), 2. VaultProvider (UI-Safe Projection), Authentication & Master Secret Handling, Backend / Plattform, CI / CD & Deployment, ClavisPass, Cryptography & Encryption Model, Defensive Defaults (+20 more)
 
-### Community 63 - "verifyVaultV1Provider.ts"
-Cohesion: 0.14
-Nodes (10): base64-js, react-native-sodium-jsi, getCryptoProvider(), rnSodiumProvider, td, te, verifyProviderInDev(), td (+2 more)
+### Community 63 - "AttachmentModule.tsx"
+Cohesion: 0.33
+Nodes (11): AttachmentModule(), canPreviewAttachment(), downloadBrowserAttachment(), formatBytes(), getAttachmentIcon(), getFileExtension(), getSafeFileName(), pickMobileAttachment() (+3 more)
 
-### Community 64 - "ListItem.tsx"
-Cohesion: 0.09
-Nodes (36): Props, styles, SubItem(), ellipsize(), failedFaviconUrls, ListItem(), maskPassword(), Props (+28 more)
+### Community 64 - "useTheme"
+Cohesion: 0.04
+Nodes (109): Interaction Polish, Item Surfaces, Shared Module UI, expo-linear-gradient, react-native-gesture-handler, useTheme(), Pattern(), Props (+101 more)
 
 ### Community 65 - "compilerOptions"
 Cohesion: 0.10
 Nodes (19): compilerOptions, allowJs, allowSyntheticDefaultImports, esModuleInterop, forceConsistentCasingInFileNames, isolatedModules, jsx, lib (+11 more)
 
 ### Community 66 - "AttachmentPreviewScreen.native.tsx"
-Cohesion: 0.19
-Nodes (15): expo-image, getAttachmentPreview(), AttachmentPreviewScreen(), AttachmentPreviewScreenProps, getDataUri(), getExtension(), iframeStyle, AttachmentPreviewScreen() (+7 more)
+Cohesion: 0.23
+Nodes (10): getAttachmentPreview(), previews, setAttachmentPreview(), AttachmentPreviewScreen(), AttachmentPreviewScreenProps, getExtension(), getImageDataUri(), getSafeFileName() (+2 more)
 
 ### Community 67 - "webauthn.rs"
 Cohesion: 0.10
 Nodes (31): AssertionAuthenticatorResponse, AssertionPublicKeyCredential, AssertionSigningContext, base64url_decode(), base64url_encode(), base64url_round_trips_without_padding(), build_assertion_authenticator_data(), build_assertion_public_key_credential() (+23 more)
 
-### Community 68 - "AppChip"
+### Community 68 - "SettingsProvider.tsx"
 Cohesion: 0.09
-Nodes (32): clampWidth(), Props, SettingsQuickSelect(), styles, FolderFilter(), Props, styles, CategoryItem() (+24 more)
+Nodes (26): ProtectedRoute(), getFocusedRouteName(), NavigationnContainer(), titlebarContentDragRoutes, LoginStack(), TabNavigator(), DEFAULT_KEYS, loadSettingWithTimeout() (+18 more)
 
 ### Community 69 - "reactNativePaper.tsx"
 Cohesion: 0.11
@@ -525,84 +520,84 @@ Cohesion: 0.20
 Nodes (9): Current V1 Behavior, Envelope Design Notes, Goal, Master Password Change, Migration Strategy, Non-Goals, Testing Plan, V2 Behavior (+1 more)
 
 ### Community 72 - "model/types.ts"
-Cohesion: 0.07
-Nodes (40): expo-camera, @react-navigation/native, @react-navigation/native-stack, AddTriggerStackParamList, HomeStackParamList, LoginStackParamList, LogoutStackParamList, RootStackParamList (+32 more)
+Cohesion: 0.11
+Nodes (22): @react-navigation/bottom-tabs, CustomBottomTab(), LeftSideTabBar(), AppTabsParamList, RootStackParamList, SettingsStackParamList, WalletStackParamList, HomeStack() (+14 more)
 
 ### Community 73 - "Datenschutzerklärung"
 Cohesion: 0.09
 Nodes (22): 10. Browser-Erweiterung, 11. Benachrichtigungen, 12. Kontaktaufnahme, 13. Webseite und Hosting, 14. Cookies, Tracking und Analytics, 15. App Stores und Download-Plattformen, 16. Rechtsgrundlagen, 17. Speicherdauer (+14 more)
 
-### Community 74 - "autofill-preferences.ts"
-Cohesion: 0.27
-Nodes (12): buildPreferenceResult(), DEFAULT_POLICY, DomainPolicyStore, normalizeHost(), normalizeMode(), normalizePolicy(), readPolicyStore(), updateAutofillPolicyForHost() (+4 more)
+### Community 74 - "autofill-cache.ts"
+Cohesion: 0.10
+Nodes (37): clearAutofillDomainCache(), countPasswordSuggestions(), DomainAutofillCache, DomainAutofillCacheEntry, getAutofillEligibilityForUrl(), getCachedAutofillMatchCountForUrl(), getCachedMatchCount(), getCachedVisibleMatchCount() (+29 more)
 
-### Community 75 - "Modal"
-Cohesion: 0.12
-Nodes (24): expo-linear-gradient, Props, TokenQRCodeModal(), Import(), AddValueModal(), KeyGeneratorModal(), Props, ModuleFilterModal() (+16 more)
+### Community 75 - "HomeScreen.tsx"
+Cohesion: 0.13
+Nodes (14): @shopify/flash-list, headerSearchTransition, renderFlashList(), HomeScreenProps, homeSpacing, HomeValueListItem, HomeValueListItemProps, styles (+6 more)
 
 ### Community 76 - "Privacy Policy"
 Cohesion: 0.09
 Nodes (22): 10. Browser Extension, 11. Notifications, 12. Contact, 13. Website And Hosting, 14. Cookies, Tracking And Analytics, 15. App Stores And Download Platforms, 16. Legal Bases, 17. Retention (+14 more)
 
-### Community 77 - "ThemeProvider.tsx"
-Cohesion: 0.08
-Nodes (25): react-native-circular-progress, Props, ThemeContext, ThemeContextType, AnalysisEntry(), Props, AnalysisEntryGradient(), Props (+17 more)
+### Community 77 - "authenticateUser.ts"
+Cohesion: 0.30
+Nodes (12): expo-local-authentication, CloudProvider(), isInvalidGrant(), invokeTauriSystemAuthAvailable(), isSystemAuthenticationAvailable(), saveAuthentication(), getData(), getTauriCore() (+4 more)
 
 ### Community 78 - "Nutzungsbedingungen"
 Cohesion: 0.10
 Nodes (20): 10. Erlaubte Nutzung, 11. Open Source und Lizenzen, 12. Kosten, 13. Drittanbieter, 14. Updates, 15. Haftung, 16. Beendigung der Nutzung, 17. Änderungen (+12 more)
 
-### Community 79 - "SettingInfoButton.tsx"
-Cohesion: 0.17
-Nodes (15): useContentProtection(), FilterAnalysisModal(), Props, ContentProtectionSettingsToggle(), Props, Props, SettingInfo, SettingInfoButton() (+7 more)
+### Community 79 - "FilterAnalysisModal.tsx"
+Cohesion: 0.22
+Nodes (9): FilterAnalysisModal(), Props, PasswordStrengthLevel, MEDIUM, STRONG, WEAK, getPasswordStrengthIcon(), Divider() (+1 more)
 
 ### Community 80 - "prepare-native-host-sidecar.js"
 Cohesion: 0.15
 Nodes (12): cargoArgs, { copyFileSync, existsSync, mkdirSync, writeFileSync }, detectHostTriple(), { execFileSync }, { join, resolve }, manifestPath, outputDir, outputPath (+4 more)
 
-### Community 81 - "useTheme"
-Cohesion: 0.09
-Nodes (42): useTheme(), Pattern(), BrowserBridgePairingPrompt(), PairingAction, PromptButton(), styles, actOnBrowserExtensionPairing(), BrowserExtensionPairingChangeListener (+34 more)
+### Community 81 - "BrowserExtensionsScreen.tsx"
+Cohesion: 0.17
+Nodes (21): BrowserBridgePairingPrompt(), actOnBrowserExtensionPairing(), BrowserExtensionPairingChangeListener, buildBrowserClientKey(), listBrowserExtensionPairings(), notifyBrowserExtensionPairingChanges(), PairedClient, pairingChangeListeners (+13 more)
 
 ### Community 82 - "i18n/index.ts"
-Cohesion: 0.31
-Nodes (7): expo-clipboard, i18next, resources, de, en, DEFAULT_NS, TranslationSchema
+Cohesion: 0.36
+Nodes (6): i18next, resources, de, en, DEFAULT_NS, TranslationSchema
 
 ### Community 84 - "session.rs"
 Cohesion: 0.24
-Nodes (8): session_store_path(), BridgeSessionSnapshot, clear_session(), load_session(), now_ms(), publish_session(), SESSION_TTL_MS, write_json_atomically()
+Nodes (7): BridgeSessionSnapshot, clear_session(), load_session(), now_ms(), publish_session(), SESSION_TTL_MS, write_json_atomically()
 
 ### Community 85 - "scripts"
 Cohesion: 0.12
 Nodes (16): scripts, build, build:chrome, build:firefox, build:firefox-local, dev, package:chrome, package:firefox (+8 more)
 
-### Community 86 - "LeftSideBar.tsx"
-Cohesion: 0.24
-Nodes (12): @expo/vector-icons, @react-navigation/bottom-tabs, CustomBottomTab(), getActiveRouteName(), getActiveRouteName(), LeftSideTabBar(), sidebarWidth, styles (+4 more)
+### Community 86 - "Sync And Storage Context"
+Cohesion: 0.25
+Nodes (7): Core Files, Providers, Settings Schema, Storage Layers, Sync And Storage Context, Tokens, StoreSchema
 
 ### Community 87 - "App.tsx"
-Cohesion: 0.07
-Nodes (36): App(), AppShell(), AppWithNavigation(), MainWindowReadySignal(), withAlpha(), @expo-google-fonts/lexend-exa, expo-notifications, react-native-autocomplete-dropdown (+28 more)
+Cohesion: 0.09
+Nodes (36): App(), AppShell(), AppWithNavigation(), DemoBootstrap(), getCurrentWindowSafe(), MainWindowReadySignal(), withAlpha(), AuthProvider() (+28 more)
 
-### Community 88 - "DevicesScreen.tsx"
-Cohesion: 0.16
-Nodes (16): daysBetween(), DEFAULT_DEVICE_UI_POLICY, deriveDeviceUiStatus(), DeviceUiPolicy, DeviceUiStatus, earliestIso(), hasSameDeviceIdentity(), normalizeDeviceIdentityPart() (+8 more)
+### Community 88 - "CachedAnalysisItem.ts"
+Cohesion: 0.36
+Nodes (4): AnalysisFlags, AnalysisRef, CachedAnalysisItem, CacheResult
 
-### Community 89 - "ValuesType.ts"
-Cohesion: 0.15
-Nodes (14): expo-document-picker, papaparse, VaultContextType, PendingKdbxFile, Props, styles, decrypt(), FolderSchema (+6 more)
+### Community 89 - "encryptVaultContent.ts"
+Cohesion: 0.10
+Nodes (17): base64-js, react-native-sodium-jsi, DEFAULT_ENCRYPT_MODE, EncryptMode, EncryptVaultContentResult, getCryptoProvider(), getCryptoProvider(), rnSodiumProvider (+9 more)
 
 ### Community 90 - "Terms Of Use"
 Cohesion: 0.10
 Nodes (20): 10. Permitted Use, 11. Open Source And Licenses, 12. Costs, 13. Third-Party Providers, 14. Updates, 15. Liability, 16. Ending Use, 17. Changes (+12 more)
 
 ### Community 91 - "UI Context"
-Cohesion: 0.25
-Nodes (7): i18n, Important Files, Menus And Dropdowns, Platform Model, Related UI Context, Titlebar And Chrome, UI Context
+Cohesion: 0.13
+Nodes (12): Common Refactor Targets, Files To Check First, Known Custom Screens, Screen Standardization Context, Standard Checklist, i18n, Important Files, Menus And Dropdowns (+4 more)
 
-### Community 92 - "IdentityDetailScreen.tsx"
-Cohesion: 0.11
-Nodes (28): Data Model Direction, @react-native-masked-view/masked-view, AppTabsParamList, IdentityEmailLogo(), IdentityEmailLogoProps, styles, buildPasswordUseCounts(), deriveIdentityClusters() (+20 more)
+### Community 92 - "Backup.tsx"
+Cohesion: 0.14
+Nodes (14): BackupStateType, ExpiryPickerModal(), ExpiryModule(), MetaInformationModuleType, PasswordTextbox(), Props, concealActiveSecretReveal(), emitRevealChange() (+6 more)
 
 ### Community 93 - "check-tauri-version-sync.js"
 Cohesion: 0.24
@@ -617,28 +612,28 @@ Cohesion: 0.11
 Nodes (17): 1. Browser Extension Polish, 2. Passkeys, 3. Emergency Access / Trusted Contact, 4. Optional Web App, 5. Separate Secrets Sharing SaaS, Bitwarden Gaps To Treat As Strategic, ClavisPass Personal, ClavisPass Product Strategy Roadmap (+9 more)
 
 ### Community 96 - "PasswordGeneratorPanel.tsx"
-Cohesion: 0.06
-Nodes (64): RFC-4648, @react-native-assets/slider, CONVERT_FORMATS, ConvertDirection, ConvertFormat, ConvertResult, convertText(), fromBase64() (+56 more)
+Cohesion: 0.08
+Nodes (54): RFC-4648, PASSPHRASE_WORDS, KeyGeneratorPanel(), PanelDivider(), Props, styles, PanelDivider(), PasswordGeneratorPanel() (+46 more)
 
 ### Community 97 - "bundle"
 Cohesion: 0.17
 Nodes (12): bundle, active, category, copyright, createUpdaterArtifacts, externalBin, fileAssociations, icon (+4 more)
 
-### Community 98 - "Website presets"
-Cohesion: 0.40
-Nodes (4): Applying a preset, Catalog, Verification, Website presets
+### Community 98 - "GlassAppearanceSettings.tsx"
+Cohesion: 0.22
+Nodes (12): @react-native-assets/slider, GlassAppearanceSettings(), Preview(), AmbientBackground(), AmbientWash(), Props, styles, withAlpha() (+4 more)
 
 ### Community 99 - "Identity Management Concept"
-Cohesion: 0.15
-Nodes (12): Confidence And Trust, Core Idea, Design Tone, Identity Detail View, Identity Management Concept, Identity Tab, Important Principle, Later Ideas (+4 more)
+Cohesion: 0.13
+Nodes (14): Confidence And Trust, Core Idea, Data Model Direction, Design Tone, Identity Detail View, Identity Management Concept, Identity Tab, Important Principle (+6 more)
 
 ### Community 100 - "GoogleDriveClient.ts"
-Cohesion: 0.15
-Nodes (19): buildMultipartBody(), escapeDriveQueryString(), fetchFile(), findFileIdByName(), GoogleTokenRefreshError, readJsonSafe(), readTextSafe(), refreshAccessToken() (+11 more)
+Cohesion: 0.07
+Nodes (40): fetchFile(), fetchUserInfo(), refreshAccessToken(), uploadFile(), buildMultipartBody(), escapeDriveQueryString(), fetchFile(), fetchUserInfo() (+32 more)
 
-### Community 101 - "I18nBridge.tsx"
-Cohesion: 0.36
-Nodes (5): I18nBridge(), initI18n(), AppLanguage, DEFAULT_LANG, toAppLanguage()
+### Community 101 - "ExpiryNotificationScheduler.tsx"
+Cohesion: 0.39
+Nodes (7): expo-notifications, buildPendingExpiryReminders(), cancelScheduledExpiryReminders(), configureNotificationHandler(), ExpiryNotificationScheduler(), getReminderDate(), PendingExpiryReminder
 
 ### Community 102 - "tauri.conf.json"
 Cohesion: 0.18
@@ -652,37 +647,37 @@ Nodes (4): fs, path, { withDangerousMod }, { withXcodeProject }
 Cohesion: 0.20
 Nodes (8): demoDotenvPath, demoEnv, env, fs, path, result, rewriteDemoPublicPaths(), { spawnSync }
 
-### Community 105 - "MenuItem"
-Cohesion: 0.13
-Nodes (24): FilterItem, FiltersNarrowProps, FiltersWide, FiltersWideProps, styles, HomeFilterMenu(), Props, ExpiryOverviewModal() (+16 more)
+### Community 105 - "ref_react"
+Cohesion: 0.03
+Nodes (90): @monaco-editor/react, react-native, Props, ThemeContext, ThemeContextType, AnimatedLoginVisual(), Props, styles (+82 more)
 
 ### Community 106 - "plugins"
 Cohesion: 0.20
 Nodes (10): args, customProtocol, plugins, cli, deepLink, updater, endpoints, pubkey (+2 more)
 
-### Community 107 - "EditHistoryModal.tsx"
-Cohesion: 0.16
-Nodes (16): ACTION_ICON, Props, styles, Editor(), appendLog(), areValuesEqual(), cloneValue(), createLogEntry() (+8 more)
+### Community 107 - "editHistory.ts"
+Cohesion: 0.21
+Nodes (13): Editor(), appendLog(), areValuesEqual(), cloneValue(), createLogEntry(), EditHistoryActionType, EditHistoryMeta, EditSessionLogEntry (+5 more)
 
 ### Community 108 - "ValueIconsEnum"
 Cohesion: 0.14
 Nodes (13): ValueIconsEnum, BANK_ACCOUNT, BLANK, CREDIT_CARD, DIGITAL_CARD, DOCUMENT, IDENTITY, KEY (+5 more)
 
 ### Community 109 - "screen_lock.rs"
-Cohesion: 0.13
-Nodes (6): CGSessionCopyCurrentDictionary(), emit(), ScreenLockPayload, Session, start(), wndproc()
+Cohesion: 0.11
+Nodes (8): DeviceIdentity, get_device_identity(), CGSessionCopyCurrentDictionary(), emit(), ScreenLockPayload, Session, start(), wndproc()
 
 ### Community 110 - "CloseBehaviorState"
 Cohesion: 0.13
 Nodes (10): claim_pending_lock_request(), close_main_window(), CloseBehavior, Exit, Hide, CloseBehaviorState, focus_main_window(), schedule_exit_watchdog() (+2 more)
 
-### Community 111 - "errorBus.ts"
-Cohesion: 0.42
-Nodes (6): Listener, listeners, subscribeGlobalError(), unsubscribeGlobalError(), GlobalErrorPayload, GlobalErrorSnackbar()
+### Community 111 - "hibp.ts"
+Cohesion: 0.43
+Nodes (6): expo-crypto, fetchRange(), getPwnedCountForPassword(), getPwnedCountsForPasswords(), requestCache, sha1Upper()
 
-### Community 112 - "DocumentTypeEnum"
-Cohesion: 0.33
-Nodes (6): DocumentTypeEnum, BITWARDEN, CHROME, FIREFOX, KDBX, PCLOUD
+### Community 112 - "ValuesType.ts"
+Cohesion: 0.11
+Nodes (19): expo-document-picker, papaparse, VaultContextType, DocumentTypeEnum, BITWARDEN, CHROME, FIREFOX, KDBX (+11 more)
 
 ### Community 113 - "reactNative.ts"
 Cohesion: 0.12
@@ -701,8 +696,8 @@ Cohesion: 0.29
 Nodes (6): compilerOptions, allowSyntheticDefaultImports, composite, module, moduleResolution, include
 
 ### Community 118 - "GoogleDriveLoginButton.tsx"
-Cohesion: 0.15
-Nodes (24): expo-auth-session, expo-random, expo-web-browser, @fabianlars/tauri-plugin-oauth, ANDROID_AUTH_PROMPT_OPTIONS, randState(), SCOPES, ANDROID_AUTH_PROMPT_OPTIONS (+16 more)
+Cohesion: 0.12
+Nodes (30): expo-auth-session, expo-random, expo-web-browser, @fabianlars/tauri-plugin-oauth, ANDROID_AUTH_PROMPT_OPTIONS, randState(), SCOPES, ANDROID_AUTH_PROMPT_OPTIONS (+22 more)
 
 ### Community 119 - "tsconfig.json"
 Cohesion: 0.29
@@ -713,28 +708,28 @@ Cohesion: 0.17
 Nodes (11): Apple Developer Program, Arratel Setup Plan, Chrome Web Store, Goals, Google Play, Microsoft Store, Publisher Naming, References (+3 more)
 
 ### Community 121 - "ObjcId"
-Cohesion: 0.22
-Nodes (15): authenticate_with_system_impl(), _Block_copy(), _Block_release(), check_system_auth_available(), cstring(), new_la_context(), _NSConcreteStackBlock, objc_class() (+7 more)
+Cohesion: 0.19
+Nodes (17): auth_reply(), authenticate_with_system_impl(), AuthReplyBlock, _Block_copy(), _Block_release(), check_system_auth_available(), cstring(), new_la_context() (+9 more)
 
-### Community 122 - "CloudStorageClient.ts"
-Cohesion: 0.27
-Nodes (9): assertUnchangedVault(), pendingVaultOperation, FetchFileParams, TokenRefreshParams, TokenRefreshResult, Provider, UploadFileParams, VaultFetchResult (+1 more)
+### Community 122 - "FastAccessPositionPicker.tsx"
+Cohesion: 0.33
+Nodes (6): Corner, CornerOption(), FastAccessPosition, FastAccessPositionPicker(), Props, StoreValueMap
 
 ### Community 123 - "container/AnimatedOpacityContainer.tsx"
 Cohesion: 0.31
 Nodes (6): AnimatedOpacityContainer(), Props, AnimatedOpacityContainerWeb(), Props, Props, AnimatedOpacityContainer()
 
-### Community 124 - "domain.ts"
-Cohesion: 0.24
-Nodes (10): buildEntrySuggestions(), normalizeHost(), normalizeLookupHost(), normalizeRpHost(), safeUrl(), scoreUrlMatch(), searchEntries(), validateWebAuthnRpId() (+2 more)
+### Community 124 - "modulePolicy.ts"
+Cohesion: 0.17
+Nodes (13): buildEntryMeta(), EntryMeta, firstModule(), firstValue(), getSecretFor(), isManagedModule(), MANAGED_MODULE_VALUES, ManagedModules (+5 more)
 
 ### Community 125 - "serve-webauthn-test-page.js"
 Cohesion: 0.25
 Nodes (4): __dirname, pagePath, port, server
 
-### Community 126 - "triggerGlobalError"
-Cohesion: 0.18
-Nodes (15): Props, UserInfoProps, fetchFile(), fetchUserInfo(), refreshAccessToken(), uploadFile(), fetchUserInfo(), ensureDesktop() (+7 more)
+### Community 126 - "deriveIdentityClusters.ts"
+Cohesion: 0.35
+Nodes (11): buildPasswordUseCounts(), deriveIdentityClusters(), entryHasSimplePasswordRisk(), getEntryDomains(), getEntryModuleTypes(), getEntryPasswordValues(), getEntrySignals(), getModuleValue() (+3 more)
 
 ### Community 127 - "macOS"
 Cohesion: 0.33
@@ -761,24 +756,24 @@ Cohesion: 0.50
 Nodes (3): *.jpg, *.png, *.svg
 
 ### Community 137 - "NoteModule.tsx"
-Cohesion: 0.09
-Nodes (28): Interaction Polish, JsonLine(), NoteCodePreview(), Props, styles, InlinePart, InlineText(), NoteMarkdownPreview() (+20 more)
+Cohesion: 0.10
+Nodes (23): JsonLine(), NoteCodePreview(), Props, styles, InlinePart, InlineText(), NoteMarkdownPreview(), parseInline() (+15 more)
 
 ### Community 138 - "GlobalClipboardSnackbar.tsx"
-Cohesion: 0.38
-Nodes (7): Handler, handlers, subscribeClipboardCopied(), unsubscribeClipboardCopied(), ClipboardCopyPayload, GlobalClipboardSnackbar(), msToSecCeil()
+Cohesion: 0.25
+Nodes (8): clipboardClearScheduler, Handler, handlers, subscribeClipboardCopied(), unsubscribeClipboardCopied(), ClipboardCopyPayload, GlobalClipboardSnackbar(), msToSecCeil()
 
-### Community 141 - "NoteFullscreenEditor.web.tsx"
-Cohesion: 0.33
-Nodes (5): @monaco-editor/react, MONACO_LANGUAGE_BY_NOTE_LANGUAGE, NoteFullscreenEditor(), Props, styles
+### Community 141 - "bridge_commands.rs"
+Cohesion: 0.15
+Nodes (8): bridge_approve_pairing(), bridge_claim_pending_writes(), bridge_complete_write_request(), bridge_list_paired_clients(), bridge_list_pending_pairings(), bridge_list_rejected_clients(), bridge_publish_session(), bridge_reject_pairing()
 
 ### Community 142 - "linux"
 Cohesion: 0.67
 Nodes (3): linux, depends, deb
 
-### Community 144 - "CreditCardModule.tsx"
-Cohesion: 0.26
-Nodes (13): CreditCardModule(), CreditCardState, detectCardBrand(), digitsOnly(), formatCardNumber(), maskCardNumber(), passesLuhn(), Props (+5 more)
+### Community 144 - "entropyUi.ts"
+Cohesion: 0.27
+Nodes (9): CHARSET_SIZES, EntropyOptions, estimateCharsetSize(), hasUnicodeProps, log2(), passwordEntropy(), passwordEntropyBits(), computeEntropyBitsForUi() (+1 more)
 
 ### Community 171 - "withIosGoogleOAuthScheme.js"
 Cohesion: 0.43
@@ -792,24 +787,24 @@ Cohesion: 0.17
 Nodes (11): react, react-dom, tldts, @types/react, @types/react-dom, typescript, name, private (+3 more)
 
 ### Community 174 - "BrowserBridgeWriteSync.tsx"
-Cohesion: 0.22
-Nodes (17): applyUpdateToEntry(), BrowserBridgeWriteSync(), BrowserWriteKind, BrowserWriteRequest, createBrowserEntry(), CreatePayload, effectiveUrl(), normalizeText() (+9 more)
+Cohesion: 0.17
+Nodes (19): applyUpdateToEntry(), BrowserBridgeWriteSync(), BrowserWriteKind, BrowserWriteRequest, createBrowserEntry(), CreatePayload, effectiveUrl(), normalizeText() (+11 more)
 
 ### Community 175 - "Firefox Store Release Notes"
 Cohesion: 0.25
 Nodes (7): Extension Identity, Firefox Store Release Notes, Listing, Pre-Submit Check, Privacy Policy Draft, Release Artifacts, Reviewer Notes
 
-### Community 176 - "bridge_commands.rs"
-Cohesion: 0.15
-Nodes (8): bridge_approve_pairing(), bridge_claim_pending_writes(), bridge_complete_write_request(), bridge_list_paired_clients(), bridge_list_pending_pairings(), bridge_list_rejected_clients(), bridge_publish_session(), bridge_reject_pairing()
+### Community 176 - "ScanScreen.tsx"
+Cohesion: 0.29
+Nodes (6): Stack, refreshAccessToken(), SessionQrPayload, ScanScreenProps, styles, isSessionQrPayload()
 
 ### Community 178 - "ClavisPass Firefox Add-on Reviewer Build"
 Cohesion: 0.33
 Nodes (5): Build Steps, ClavisPass Firefox Add-on Reviewer Build, Environment, Firefox Add-on ID, Native Messaging Notes
 
-### Community 179 - "NavigationContainer.tsx"
+### Community 179 - "ProfileMenu.tsx"
 Cohesion: 0.21
-Nodes (13): ProtectedRoute(), getFocusedRouteName(), NavigationnContainer(), titlebarContentDragRoutes, LoginStack(), TabNavigator(), Handler, handlers (+5 more)
+Nodes (12): @expo/vector-icons, ProfileMenu(), Props, PROVIDER_LABEL, AccountAvatar(), Props, getAccountInitial(), Handler (+4 more)
 
 ### Community 180 - "Bitwarden Import Roadmap"
 Cohesion: 0.33
@@ -828,124 +823,116 @@ Cohesion: 0.33
 Nodes (5): Core Files, Current Product Direction, Identity Context, UI Rules, Verification
 
 ### Community 184 - "complete_request"
-Cohesion: 0.33
-Nodes (8): bridge_dir(), BRIDGE_ENV_KEY, ensure_dir(), pairing_store_path(), platform_base_dir(), write_request_store_path(), write_result_store_path(), complete_request()
+Cohesion: 0.36
+Nodes (9): bridge_dir(), BRIDGE_ENV_KEY, ensure_dir(), pairing_store_path(), platform_base_dir(), session_store_path(), write_request_store_path(), write_result_store_path() (+1 more)
 
-### Community 185 - "EditScreen.tsx"
-Cohesion: 0.11
-Nodes (29): extractFastAccessObject(), ClearCompletedTasksModal(), Props, ClearModulesModal(), Props, DeleteModal(), Props, DeleteModuleModal() (+21 more)
+### Community 185 - "SettingsQuickSelect.tsx"
+Cohesion: 0.29
+Nodes (7): clampWidth(), Props, SettingsQuickSelect(), styles, QuickSelectItem, DraggableHandle(), HandleProps
 
-### Community 189 - "WifiModule.tsx"
-Cohesion: 0.21
-Nodes (12): CustomFieldInputType, EditCustomFieldModal(), Props, Props, WifiQRCodeModal(), WifiModule(), AdaptiveDropdown(), Props (+4 more)
+### Community 189 - "vaultDevices.ts"
+Cohesion: 0.24
+Nodes (9): daysBetween(), DEFAULT_DEVICE_UI_POLICY, DeviceUiPolicy, DeviceUiStatus, earliestIso(), hasSameDeviceIdentity(), normalizeDeviceIdentityPart(), parseIso() (+1 more)
 
-### Community 190 - "MobileFastAccessOverlay.tsx"
-Cohesion: 0.33
-Nodes (9): MobileFastAccessOverlay(), FastAccessPayload, hideFastAccess(), emit(), hideMobileFastAccess(), Listener, listeners, showMobileFastAccess() (+1 more)
+### Community 190 - "AnimatedLogo.tsx"
+Cohesion: 0.25
+Nodes (4): react-native-svg, AnimatedLogo(), AnimatedRect, styles
 
 ### Community 191 - "ClavisPass Agent Context"
-Cohesion: 0.22
-Nodes (8): Always Know, ClavisPass Agent Context, Commands, Context Routing, Fast Map, graphify, High-Risk Rules, ToolsStack()
+Cohesion: 0.25
+Nodes (7): Always Know, ClavisPass Agent Context, Commands, Context Routing, Fast Map, graphify, ToolsStack()
 
 ### Community 192 - "expo-constants"
 Cohesion: 0.31
 Nodes (7): expo-constants, getMobileRedirectUri(), getAppRedirectUri(), getAppScheme(), Constants, resetExpoConfig(), setExpoConfig()
 
-### Community 193 - "getModule.tsx"
-Cohesion: 0.08
-Nodes (39): react-qr-code, ExpiryPickerModal(), ModuleContainer(), AddressModule(), CompanyModule(), CustomFieldModule(), DigitalCardModule(), DigitalCardModuleProps (+31 more)
+### Community 193 - "Security And Vault Context"
+Cohesion: 0.33
+Nodes (5): Core Files, Master Password Lifetime, Module Policy, Security And Vault Context, UI-Safe Metadata
+
+### Community 194 - "ClavisPass Project Context"
+Cohesion: 0.33
+Nodes (5): ClavisPass Project Context, Context Files, Core Mental Model, First Runtime Files, High-Risk Areas
 
 ### Community 195 - "dependencies"
 Cohesion: 0.50
 Nodes (4): dependencies, react, react-dom, tldts
 
-### Community 196 - "AuthProvider"
-Cohesion: 0.25
-Nodes (8): Master Password Lifetime, Core Mental Model, Session Boundary, Authentication & Master Secret Handling, Design Goals, Implementation, Session Lifecycle, AuthProvider()
-
-### Community 197 - "Crypto Context"
-Cohesion: 0.33
-Nodes (5): Core Files, Critical Rules, Crypto Context, Current Vault Format, Verification
-
-### Community 198 - "CloudProvider.tsx"
-Cohesion: 0.24
-Nodes (16): CloudProvider(), isInvalidGrant(), OAuthRefreshError, Props, StoredAuth, TokenContext, TokenContextValue, logout() (+8 more)
-
-### Community 199 - "UI Patterns Context"
-Cohesion: 0.25
-Nodes (7): Chips, Compact Search Behavior, Content Panels, Current Visual Direction, Headers, UI Patterns Context, Verification
-
-### Community 201 - "ref_react"
-Cohesion: 0.10
-Nodes (32): react-i18next, react-native, react-native-paper, Props, Props, FILTERABLE_MODULES, Props, ModuleContainerProps (+24 more)
-
-### Community 202 - "Security And Vault Context"
-Cohesion: 0.33
-Nodes (5): Core Files, Module Policy, Security And Vault Context, UI-Safe Metadata, Vault Session Boundary
-
-### Community 203 - "AmbientBackground.tsx"
-Cohesion: 0.33
-Nodes (8): AmbientBackground(), AmbientWash(), Props, styles, withAlpha(), DEFAULT_GLASS_APPEARANCE, glassLayerOpacity(), normalizeGlassAppearance()
-
-### Community 204 - "OnlineProvider.tsx"
-Cohesion: 0.33
-Nodes (5): expo-network, OnlineContext, OnlineContextType, Props, UseOnlineResult
-
-### Community 205 - "ClavisPass Project Context"
-Cohesion: 0.40
-Nodes (4): ClavisPass Project Context, Context Files, First Runtime Files, High-Risk Areas
-
-### Community 206 - "tab-context.ts"
+### Community 196 - "tab-context.ts"
 Cohesion: 0.60
 Nodes (5): getActiveDomainContext(), normalizeLookupHost(), parseActiveDomain(), sanitizeHost(), ActiveDomainContext
+
+### Community 197 - "Crypto Context"
+Cohesion: 0.40
+Nodes (4): Core Files, Critical Rules, Crypto Context, Verification
+
+### Community 198 - "ContentProtectionProvider.tsx"
+Cohesion: 0.32
+Nodes (6): expo-screen-capture, applyNativeContentProtection(), applyTauriContentProtection(), ContentProtectionContext, ContentProtectionContextValue, ContentProtectionProvider()
+
+### Community 199 - "UI Patterns Context"
+Cohesion: 0.29
+Nodes (6): Chips, Compact Search Behavior, Content Panels, Current Visual Direction, UI Patterns Context, Verification
+
+### Community 201 - "react-native-paper"
+Cohesion: 0.08
+Nodes (52): react-i18next, react-native-paper, FastAccessType, FastAccessTypeSchema, ModuleContainer(), ModuleContainerProps, moduleStyles, AddressState (+44 more)
+
+### Community 202 - "expiry.ts"
+Cohesion: 0.47
+Nodes (4): ExpiryStatus, formatRelative(), getRelativeInfo(), RelativeExpiryInfo
+
+### Community 203 - "Vault Modules Context"
+Cohesion: 0.40
+Nodes (4): Important Boundaries, Reorder Flows, Vault Modules Context, Verification
+
+### Community 204 - "pinnedEntries.ts"
+Cohesion: 0.60
+Nodes (4): comparePinnedFirst(), isPinnedEntry(), orderPinnedFirst(), sortPinnedFirst()
+
+### Community 205 - "@tauri-apps/plugin-fs"
+Cohesion: 0.50
+Nodes (5): @tauri-apps/plugin-dialog, @tauri-apps/plugin-fs, getFileNameFromPath(), pickDesktopAttachment(), saveDesktopAttachment()
+
+### Community 206 - "hotkeyRecordingBus.ts"
+Cohesion: 0.50
+Nodes (4): beginHotkeyRecording(), emit(), Listener, listeners
 
 ### Community 207 - "Desktop And Tauri Context"
 Cohesion: 0.29
 Nodes (6): Chrome And Drag Regions, Core Files, Desktop And Tauri Context, Fast Access, Runtime Model, Tauri Responsibilities
 
-### Community 208 - "Tech Stack"
-Cohesion: 0.40
-Nodes (5): Backend / Plattform, CI / CD & Deployment, Frontend, Security, Tech Stack
-
-### Community 209 - "useClipboardCopy"
+### Community 208 - "VaultProvider"
 Cohesion: 0.50
-Nodes (4): Props, QuickSelect(), styles, useClipboardCopy()
+Nodes (4): High-Risk Rules, Vault Session Boundary, Session Boundary, VaultProvider()
 
-### Community 210 - "pkce.web.ts"
-Cohesion: 0.80
-Nodes (4): base64Url(), createPkcePair(), randomBytes(), toCodeChallenge()
-
-### Community 213 - "AuthReplyBlock"
-Cohesion: 0.29
-Nodes (5): auth_reply(), AUTH_REPLY_DESCRIPTOR, AuthReplyBlock, AuthState, BlockDescriptor
-
-### Community 214 - "Cryptography & Encryption Model"
+### Community 209 - "PairingStatus"
 Cohesion: 0.50
-Nodes (4): Cryptography & Encryption Model, Key Derivation, Platform Consistency, Vault Encryption
+Nodes (4): PairingStatus, Paired, Pending, Unpaired
 
-### Community 220 - "Vault Architecture & Trust Boundaries"
-Cohesion: 0.67
-Nodes (3): 1. VaultSession (Authoritative & Secret-Capable), 2. VaultProvider (UI-Safe Projection), Vault Architecture & Trust Boundaries
+### Community 210 - "BrowserWriteKind"
+Cohesion: 0.50
+Nodes (4): BrowserWriteKind, CreateEntryFromBrowser, ReservePasskeyAssertion, UpdateEntryFromBrowser
 
 ## Knowledge Gaps
 - **133 isolated node(s):** `react`, `react-dom`, `tldts`, `@types/chrome`, `@types/react` (+128 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1762 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **51 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1773 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **48 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `ModulesEnum`, `vaultRecovery.ts`, `package.json`, `ToolsStack.tsx`, `bitwarden.ts`, `HomeScreen.tsx`, `modulePolicy.ts`, `VaultProvider.tsx`, `ClavisPassHubClient.ts`, `DeviceStorageClient.ts`, `DraggableModulesList.shared.tsx`, `withIosGoogleOAuthScheme.js`, `store.ts`, `AddValueModal.tsx`, `vite.config.ts`, `expo-constants`, `WindowDragRegion.test.tsx`, `ref_react`, `AmbientBackground.tsx`, `DevicesScreen.tsx`, `ValuesType.ts`, `PasswordGeneratorPanel.tsx`, `GoogleDriveClient.ts`, `GoogleDriveLoginButton.tsx`, `domain.ts`, `triggerGlobalError`?**
-  _High betweenness centrality (0.095) - this node is a cross-community bridge._
+- **Why does `vitest` connect `vitest` to `vaultRecovery.ts`, `package.json`, `HashCalculatorScreen.tsx`, `bitwarden.ts`, `isTauri.ts`, `TotpTesterScreen.tsx`, `VaultProvider.tsx`, `ClavisPassHubClient.ts`, `DeviceStorageClient.ts`, `ModulesList.tsx`, `store.ts`, `withIosGoogleOAuthScheme.js`, `hotkeys.ts`, `BrowserBridgeWriteSync.tsx`, `getModuleData`, `vite.config.ts`, `Login.tsx`, `vaultDevices.ts`, `expo-constants`, `react-native-paper`, `autofill-cache.ts`, `pinnedEntries.ts`, `PasswordGeneratorPanel.tsx`, `GlassAppearanceSettings.tsx`, `GoogleDriveClient.ts`, `ValuesType.ts`, `GoogleDriveLoginButton.tsx`, `modulePolicy.ts`?**
+  _High betweenness centrality (0.086) - this node is a cross-community bridge._
 - **What connects `react`, `react-dom`, `tldts` to the rest of the system?**
   _133 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `Header` be split into smaller, more focused modules?**
+  _Cohesion score 0.10505050505050505 - nodes in this community are weakly interconnected._
+- **Why does `react-native` connect `ref_react` to `Header`, `ModulesEnum`, `package.json`, `AnalysisDetailScreen.tsx`, `HashCalculatorScreen.tsx`, `isTauri.ts`, `NoteModule.tsx`, `AnalysisScreen.tsx`, `SettingsScreen.tsx`, `GlobalClipboardSnackbar.tsx`, `TotpTesterScreen.tsx`, `react-native-reanimated`, `detectTauriEnvironment`, `ClavisPassHubClient.ts`, `UpdateManager.tsx`, `ModuleReorderScreen.tsx`, `LoginScreen.tsx`, `DeviceStorageClient.ts`, `ModulesList.tsx`, `vcardExport.ts`, `hotkeys.ts`, `CardDetailsScreen.tsx`, `ScanScreen.tsx`, `DarkModeSwitch.tsx`, `ProfileMenu.tsx`, `useVault`, `SettingsQuickSelect.tsx`, `AuthProvider.tsx`, `Login.tsx`, `IdentityDetailScreen.tsx`, `AnimatedLogo.tsx`, `AttachmentModule.tsx`, `useTheme`, `AttachmentPreviewScreen.native.tsx`, `SettingsProvider.tsx`, `ContentProtectionProvider.tsx`, `model/types.ts`, `react-native-paper`, `HomeScreen.tsx`, `authenticateUser.ts`, `FilterAnalysisModal.tsx`, `BrowserExtensionsScreen.tsx`, `App.tsx`, `Backup.tsx`, `PasswordGeneratorPanel.tsx`, `GlassAppearanceSettings.tsx`, `GoogleDriveClient.ts`, `ExpiryNotificationScheduler.tsx`, `ValuesType.ts`, `GoogleDriveLoginButton.tsx`, `FastAccessPositionPicker.tsx`, `container/AnimatedOpacityContainer.tsx`?**
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.01904761904761905 - nodes in this community are weakly interconnected._
-- **Why does `react-native` connect `ref_react` to `ContentProtectionProvider.tsx`, `vaultRecovery.ts`, `package.json`, `AnalysisScreen.tsx`, `ToolsStack.tsx`, `HomeScreen.tsx`, `SettingsScreen.tsx`, `isTauri.ts`, `NoteModule.tsx`, `GlobalClipboardSnackbar.tsx`, `NoteFullscreenEditor.web.tsx`, `CreditCardModule.tsx`, `detectTauriEnvironment`, `UpdateManager.tsx`, `CustomTitlebar.tsx`, `LoginScreen.tsx`, `AnimatedLoginVisual.tsx`, `DraggableModulesList.shared.tsx`, `AttachmentModule.tsx`, `store.ts`, `AddValueModal.tsx`, `CardItem.tsx`, `Sync.tsx`, `useSetting`, `EditScreen.tsx`, `logger.ts`, `Login.tsx`, `Header`, `MobileFastAccessOverlay.tsx`, `WifiModule.tsx`, `ListItem.tsx`, `getModule.tsx`, `AttachmentPreviewScreen.native.tsx`, `WindowDragRegion.test.tsx`, `AppChip`, `CloudProvider.tsx`, `model/types.ts`, `Modal`, `OnlineProvider.tsx`, `ThemeProvider.tsx`, `AmbientBackground.tsx`, `SettingInfoButton.tsx`, `useTheme`, `useClipboardCopy`, `LeftSideBar.tsx`, `App.tsx`, `WebSpecific.tsx`, `ValuesType.ts`, `DevicesScreen.tsx`, `SearchShortcut.tsx`, `IdentityDetailScreen.tsx`, `PasswordGeneratorPanel.tsx`, `MenuItem`, `EditHistoryModal.tsx`, `errorBus.ts`, `GoogleDriveLoginButton.tsx`, `container/AnimatedOpacityContainer.tsx`?**
+- **Why does `useTheme()` connect `useTheme` to `Header`, `ModulesEnum`, `AnalysisDetailScreen.tsx`, `HashCalculatorScreen.tsx`, `isTauri.ts`, `SettingsScreen.tsx`, `NoteModule.tsx`, `AnalysisScreen.tsx`, `GlobalClipboardSnackbar.tsx`, `TotpTesterScreen.tsx`, `react-native-reanimated`, `detectTauriEnvironment`, `ClavisPassHubClient.ts`, `UpdateManager.tsx`, `ModuleReorderScreen.tsx`, `LoginScreen.tsx`, `hotkeys.ts`, `CardDetailsScreen.tsx`, `ScanScreen.tsx`, `DarkModeSwitch.tsx`, `ProfileMenu.tsx`, `useVault`, `SettingsQuickSelect.tsx`, `Login.tsx`, `IdentityDetailScreen.tsx`, `AttachmentModule.tsx`, `AttachmentPreviewScreen.native.tsx`, `SettingsProvider.tsx`, `model/types.ts`, `react-native-paper`, `HomeScreen.tsx`, `FilterAnalysisModal.tsx`, `BrowserExtensionsScreen.tsx`, `App.tsx`, `Backup.tsx`, `PasswordGeneratorPanel.tsx`, `GlassAppearanceSettings.tsx`, `GoogleDriveClient.ts`, `ref_react`, `ValuesType.ts`, `FastAccessPositionPicker.tsx`?**
   _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **Should `ModulesEnum` be split into smaller, more focused modules?**
-  _Cohesion score 0.02939166097060834 - nodes in this community are weakly interconnected._
-- **Why does `useTheme()` connect `useTheme` to `vaultRecovery.ts`, `AnalysisScreen.tsx`, `ToolsStack.tsx`, `HomeScreen.tsx`, `SettingsScreen.tsx`, `isTauri.ts`, `NoteModule.tsx`, `GlobalClipboardSnackbar.tsx`, `NoteFullscreenEditor.web.tsx`, `CreditCardModule.tsx`, `detectTauriEnvironment`, `UpdateManager.tsx`, `vitest`, `CustomTitlebar.tsx`, `LoginScreen.tsx`, `AnimatedLoginVisual.tsx`, `AttachmentModule.tsx`, `store.ts`, `CardItem.tsx`, `NavigationContainer.tsx`, `Sync.tsx`, `useSetting`, `EditScreen.tsx`, `logger.ts`, `Login.tsx`, `Header`, `MobileFastAccessOverlay.tsx`, `WifiModule.tsx`, `ListItem.tsx`, `getModule.tsx`, `AttachmentPreviewScreen.native.tsx`, `AppChip`, `model/types.ts`, `ref_react`, `Modal`, `AmbientBackground.tsx`, `ThemeProvider.tsx`, `SettingInfoButton.tsx`, `useClipboardCopy`, `LeftSideBar.tsx`, `App.tsx`, `DevicesScreen.tsx`, `ValuesType.ts`, `IdentityDetailScreen.tsx`, `PasswordGeneratorPanel.tsx`, `MenuItem`, `EditHistoryModal.tsx`, `errorBus.ts`?**
-  _High betweenness centrality (0.048) - this node is a cross-community bridge._
-- **Should `vaultRecovery.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.14264264264264265 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.02889576883384933 - nodes in this community are weakly interconnected._
