@@ -59,11 +59,11 @@ import PasswordStrengthLevel from "../features/analysis/model/PasswordStrengthLe
 import type CachedAnalysisItem from "../features/analysis/model/CachedAnalysisItem";
 import ModulesEnum from "../features/vault/model/ModulesEnum";
 import WifiModuleType from "../features/vault/model/modules/WifiModuleType";
-import { ToolsStackParamList } from "../app/navigation/model/types";
+import { SecurityStackParamList } from "../app/navigation/model/types";
 import { FiltersNarrow } from "../features/analysis/components/Filter";
 
 type AnalysisScreenProps = NativeStackScreenProps<
-  ToolsStackParamList,
+  SecurityStackParamList,
   "Analysis"
 >;
 
@@ -798,7 +798,7 @@ const AnalysisScreen: React.FC<AnalysisScreenProps> = ({ navigation }) => {
             navigation.goBack();
             return;
           }
-          navigation.navigate("Tools");
+          navigation.navigate("Security");
         }}
       />
 

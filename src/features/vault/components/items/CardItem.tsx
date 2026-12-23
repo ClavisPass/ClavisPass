@@ -26,6 +26,16 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     borderRadius: 12,
   },
+  header: {
+    padding: 8,
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    overflow: "hidden",
+    paddingTop: 12,
+    paddingBottom: 10,
+  },
   cardClip: {
     borderRadius: 12,
     overflow: "hidden",
@@ -125,12 +135,7 @@ function CardItem(props: Props) {
           <AnimatedPressable
             key={props.key}
             style={[
-              styles.ripple,
-              {
-                paddingTop: 12,
-                paddingBottom: 10,
-                alignItems: "flex-start",
-              },
+              styles.header,
             ]}
             onPress={props.onPressEdit}
           >
@@ -186,7 +191,9 @@ function CardItem(props: Props) {
           <Divider />
           <View
             style={{
-              flex: 1,
+              flexGrow: 0,
+              flexShrink: 0,
+              flexBasis: "auto",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",

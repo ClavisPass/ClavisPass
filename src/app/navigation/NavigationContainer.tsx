@@ -18,6 +18,8 @@ import {
   unsubscribeOpenAddValueRequest,
 } from "../../infrastructure/events/openAddValueBus";
 
+import ProfileMenu from "./ProfileMenu";
+
 const titlebarContentDragRoutes = new Set([
   "HomeStack",
   "Home",
@@ -88,6 +90,7 @@ function NavigationnContainer() {
       <TrayMenuBridge navigationRef={navigationRef} />
       <ProtectedRoute loginScreen={<LoginStack />}>
         <TabNavigator />
+        <ProfileMenu navigationRef={navigationRef} />
       </ProtectedRoute>
       <UpdateManager />
     </ReactNavigationContainer>

@@ -46,11 +46,11 @@ import { getPwnedCountForPassword } from "../features/analysis/utils/hibp";
 import getPasswordStrengthColor from "../features/analysis/utils/getPasswordStrengthColor";
 import getPasswordStrengthIcon from "../features/analysis/utils/getPasswordStrengthIcon";
 import { MODULE_ICON } from "../features/vault/model/ModuleIconsEnum";
-import { AppTabsParamList, ToolsStackParamList } from "../app/navigation/model/types";
+import { AppTabsParamList, SecurityStackParamList } from "../app/navigation/model/types";
 
 import { evaluatePasswordForDetail } from "../features/analysis/utils/riskModel";
 
-type AnalysisDetailScreenProps = NativeStackScreenProps<ToolsStackParamList, "AnalysisDetail">;
+type AnalysisDetailScreenProps = NativeStackScreenProps<SecurityStackParamList, "AnalysisDetail">;
 
 type CharacterAnalysis = {
   letters: number;
@@ -544,7 +544,7 @@ const AnalysisDetailScreen: React.FC<AnalysisDetailScreenProps> = ({ route, navi
         name: "HomeStack",
         params: {
           screen: "Edit",
-          params: { value: valueItem },
+          params: { value: valueItem, returnTo: "SecurityStack" },
         },
       })
     );

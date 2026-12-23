@@ -1,14 +1,12 @@
 import * as React from "react";
-import { View, StyleSheet, Animated, Easing, Platform } from "react-native";
+import { View, StyleSheet, Animated, Easing } from "react-native";
 import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import { Text } from "react-native-paper";
-import { Feather } from "@expo/vector-icons";
 import { useTheme } from "../providers/ThemeProvider";
-import { useAuth } from "../providers/AuthProvider";
 import { useOnline } from "../providers/OnlineProvider";
 import AnimatedPressable from "../../shared/components/AnimatedPressable";
 import { useTranslation } from "react-i18next";
-import { emitOpenAddValue } from "../../infrastructure/events/openAddValueBus";
+import { emitOpenProfileMenu } from "../../infrastructure/events/profileMenuBus";
 import { TITLEBAR_HEIGHT } from "../../shared/components/titlebarMetrics";
 import { useSetting } from "../providers/SettingsProvider";
 import { resolveWindowControlsSide } from "../../infrastructure/platform/windowControls";
@@ -17,20 +15,12 @@ const SIDEBAR_WIDTH = 88;
 export const sidebarWidth = SIDEBAR_WIDTH;
 const OFFLINE_BAR_HEIGHT = 24;
 
-function getActiveRouteName(state: any): string | undefined {
-  if (!state) return undefined;
-  const route = state.routes?.[state.index ?? 0];
-  if (!route) return undefined;
-  return route.state ? getActiveRouteName(route.state) : route.name;
-}
-
 export default function LeftSideTabBar({
   state,
   descriptors,
   navigation,
 }: BottomTabBarProps) {
   const { theme, darkmode } = useTheme();
-  const auth = useAuth();
   const { isOnline } = useOnline();
   const { t } = useTranslation();
   const offlineHeight = React.useRef(new Animated.Value(0)).current;
@@ -39,54 +29,32 @@ export default function LeftSideTabBar({
   const controlsLeft =
     resolveWindowControlsSide(windowControlsStyle) === "left";
 
-  const handleLogout = () => auth.logout();
-
-  const activeRouteName = getActiveRouteName(state as any);
-  const isInEditScreen =
-    activeRouteName === "Edit" || activeRouteName === "EditScreen";
-  const isAddDisabled = isInEditScreen;
   const reserveWindowControlsSpace = TITLEBAR_HEIGHT > 0 && controlsLeft;
-  const goAdd = () => {
-    if (isAddDisabled) return;
-    emitOpenAddValue();
-    navigation.navigate("HomeStack", {
-      screen: "Home",
-      params: { triggerAdd: Date.now() },
-    });
+
+  // The avatar tab (settings) sits at the bottom and opens the account menu.
+  const mainRoutes = React.useMemo(
+    () => state.routes.filter((route) => route.name !== "SettingsStack"),
+    [state.routes],
+  );
+  const profileRoute = React.useMemo(
+    () => state.routes.find((route) => route.name === "SettingsStack"),
+    [state.routes],
+  );
+  const profileRef = React.useRef<View>(null);
+
+  const openProfileMenu = () => {
+    const node = profileRef.current as any;
+    if (node?.measureInWindow) {
+      node.measureInWindow(
+        (x: number, y: number, width: number, height: number) =>
+          emitOpenProfileMenu({ x, y, width, height }),
+      );
+      return;
+    }
+    emitOpenProfileMenu();
   };
 
-  const orderedRoutes = React.useMemo(() => {
-    const r = [...state.routes];
-    const i = r.findIndex((rt) => rt.name === "AddTriggerStack");
-    if (i > 0) {
-      const [add] = r.splice(i, 1);
-      r.unshift(add);
-    }
-    return r;
-  }, [state.routes]);
-  const mainRoutes = React.useMemo(
-    () => orderedRoutes.filter((route) => route.name !== "LogoutStack"),
-    [orderedRoutes],
-  );
-  const logoutRoute = React.useMemo(
-    () => orderedRoutes.find((route) => route.name === "LogoutStack"),
-    [orderedRoutes],
-  );
-
   const focusedKey = state.routes[state.index]?.key;
-  const chipBackgroundColor = darkmode
-    ? "rgba(255, 255, 255, 0.075)"
-    : "rgba(120, 127, 246, 0.09)";
-  const chipBorderColor = darkmode
-    ? "rgba(120, 127, 246, 0.32)"
-    : "rgba(120, 127, 246, 0.28)";
-  const glassChipStyle =
-    Platform.OS === "web"
-      ? ({
-          backdropFilter: "blur(14px) saturate(1.08)",
-          WebkitBackdropFilter: "blur(14px) saturate(1.08)",
-        } as any)
-      : null;
   const activeNavBackgroundColor = darkmode
     ? theme.colors.secondaryContainer
     : "rgba(120, 127, 246, 0.11)";
@@ -137,59 +105,17 @@ export default function LeftSideTabBar({
       <View style={styles.routeGroup}>
         {mainRoutes.map((route) => {
           const isFocused = route.key === focusedKey;
-          const name = route.name;
-
           const { options } = descriptors[route.key];
           const label =
-            name === "AddTriggerStack"
-              ? ""
-              : (options.tabBarLabel ??
-                options.title ??
-                (route.name as string));
-
-          let iconEl: React.ReactNode = null;
-          if (name === "AddTriggerStack") {
-            iconEl = (
-              <View
-                style={[
-                  styles.addChip,
-                  {
-                    backgroundColor: chipBackgroundColor,
-                    borderColor: chipBorderColor,
-                    ...glassChipStyle,
-                  },
-                ]}
-              >
-                <Feather name="plus" size={24} color={theme.colors.primary} />
-              </View>
-            );
-          } else if (name === "LogoutStack") {
-            iconEl = (
-              <Feather
-                name="log-out"
-                size={26}
-                color={isFocused ? theme.colors.primary : inactiveContentColor}
-              />
-            );
-          } else {
-            iconEl =
-              options.tabBarIcon?.({
-                focused: isFocused,
-                color: isFocused ? theme.colors.primary : inactiveContentColor,
-                size: 26,
-              }) ?? null;
-          }
+            options.tabBarLabel ?? options.title ?? (route.name as string);
+          const iconEl =
+            options.tabBarIcon?.({
+              focused: isFocused,
+              color: isFocused ? theme.colors.primary : inactiveContentColor,
+              size: 26,
+            }) ?? null;
 
           const onPress = () => {
-            if (name === "LogoutStack") {
-              handleLogout();
-              return;
-            }
-            if (name === "AddTriggerStack") {
-              if (isAddDisabled) return;
-              goAdd();
-              return;
-            }
             const event = navigation.emit({
               type: "tabPress",
               target: route.key,
@@ -200,81 +126,10 @@ export default function LeftSideTabBar({
             }
           };
 
-          const bgActive =
-            name === "AddTriggerStack"
-              ? "transparent"
-              : isFocused
-                ? activeNavBackgroundColor
-                : "transparent";
-
-          if (name === "AddTriggerStack") {
-            return (
-              <View
-                key={route.key}
-                style={[
-                  styles.item,
-                  { opacity: isAddDisabled ? 0.45 : isOnline ? 1 : 0.85 },
-                ]}
-              >
-                <AnimatedPressable
-                  onPress={onPress}
-                  borderless={false}
-                  style={styles.addItem}
-                  disabled={isAddDisabled}
-                >
-                  {iconEl}
-                </AnimatedPressable>
-              </View>
-            );
-          }
-
           return (
             <AnimatedPressable
               key={route.key}
               onPress={onPress}
-              style={[
-                styles.item,
-                {
-                  backgroundColor: bgActive,
-                  opacity: isOnline ? 1 : 0.85,
-                },
-              ]}
-            >
-              <View style={styles.itemInner}>
-                {iconEl}
-                {label ? (
-                  <Text
-                    style={[
-                      styles.label,
-                      {
-                        color: isFocused
-                          ? activeLabelColor
-                          : inactiveContentColor,
-                      },
-                    ]}
-                    numberOfLines={1}
-                  >
-                    {t(`bar:${label}`)}
-                  </Text>
-                ) : null}
-              </View>
-            </AnimatedPressable>
-          );
-        })}
-      </View>
-      <View style={styles.bottomGroup}>
-        {logoutRoute ? (() => {
-          const isFocused = logoutRoute.key === focusedKey;
-          const { options } = descriptors[logoutRoute.key];
-          const label =
-            options.tabBarLabel ??
-            options.title ??
-            (logoutRoute.name as string);
-
-          return (
-            <AnimatedPressable
-              key={logoutRoute.key}
-              onPress={handleLogout}
               style={[
                 styles.item,
                 {
@@ -283,15 +138,10 @@ export default function LeftSideTabBar({
                     : "transparent",
                   opacity: isOnline ? 1 : 0.85,
                 },
-                styles.itemAction,
               ]}
             >
               <View style={styles.itemInner}>
-                <Feather
-                  name="log-out"
-                  size={26}
-                  color={isFocused ? theme.colors.primary : inactiveContentColor}
-                />
+                {iconEl}
                 <Text
                   style={[
                     styles.label,
@@ -307,6 +157,58 @@ export default function LeftSideTabBar({
                 </Text>
               </View>
             </AnimatedPressable>
+          );
+        })}
+      </View>
+      <View style={styles.bottomGroup}>
+        {profileRoute ? (() => {
+          const isFocused = profileRoute.key === focusedKey;
+          const { options } = descriptors[profileRoute.key];
+          const label =
+            options.tabBarLabel ??
+            options.title ??
+            (profileRoute.name as string);
+          const iconEl =
+            options.tabBarIcon?.({
+              focused: isFocused,
+              color: isFocused ? theme.colors.primary : inactiveContentColor,
+              size: 28,
+            }) ?? null;
+
+          return (
+            <View ref={profileRef} collapsable={false}>
+              <AnimatedPressable
+                key={profileRoute.key}
+                onPress={openProfileMenu}
+                style={[
+                  styles.item,
+                  {
+                    backgroundColor: isFocused
+                      ? activeNavBackgroundColor
+                      : "transparent",
+                    opacity: isOnline ? 1 : 0.85,
+                  },
+                  styles.itemAction,
+                ]}
+              >
+                <View style={styles.itemInner}>
+                  {iconEl}
+                  <Text
+                    style={[
+                      styles.label,
+                      {
+                        color: isFocused
+                          ? activeLabelColor
+                          : inactiveContentColor,
+                      },
+                    ]}
+                    numberOfLines={1}
+                  >
+                    {t(`bar:${label}`)}
+                  </Text>
+                </View>
+              </AnimatedPressable>
+            </View>
           );
         })() : null}
         <Animated.View
@@ -343,15 +245,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  addItem: {
-    width: 46,
-    height: 46,
-    borderRadius: 999,
-    overflow: "hidden",
-    alignItems: "center",
-    justifyContent: "center",
-    alignSelf: "center",
-  },
   routeGroup: {
     gap: 8,
   },
@@ -360,15 +253,6 @@ const styles = StyleSheet.create({
   },
   itemAction: {
     borderWidth: 0,
-  },
-  addChip: {
-    width: 46,
-    minWidth: 46,
-    height: 46,
-    borderRadius: 999,
-    borderWidth: StyleSheet.hairlineWidth,
-    alignItems: "center",
-    justifyContent: "center",
   },
   itemInner: {
     alignItems: "center",

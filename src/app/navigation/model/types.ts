@@ -3,6 +3,7 @@ import FolderType from "../../../features/vault/model/FolderType";
 import DigitalCardType from "../../../features/vault/model/DigitalCardType";
 import ValuesType from "../../../features/vault/model/ValuesType";
 import ModulesType from "../../../features/vault/model/ModulesType";
+import type { ReturnTab } from "../returnNavigation";
 import AnalysisRef from "../../../features/analysis/model/AnalysisRef";
 
 export type HomeStackParamList = {
@@ -12,6 +13,8 @@ export type HomeStackParamList = {
     favorite?: boolean;
     folder?: FolderType | null;
     searchstring?: string | null;
+    /** Tab to return to when leaving the screen. */
+    returnTo?: ReturnTab;
   };
   Reorder: {
     values: ValuesType[];
@@ -47,18 +50,27 @@ export type HomeStackParamList = {
     sourceUrl?: string | null;
     faviconUrl?: string | null;
     accentColor?: string | null;
+    returnTo?: ReturnTab;
   };
   AttachmentPreview: {
     previewId: string;
   };
 };
 
-export type ToolsStackParamList = {
-  Tools: undefined;
+export type SecurityStackParamList = {
+  Security: undefined;
   Analysis: undefined;
   AnalysisDetail: { ref: AnalysisRef };
   Identities: undefined;
   IdentityDetail: { identityId: string };
+};
+
+export type WalletStackParamList = {
+  Wallet: undefined;
+};
+
+export type ToolsStackParamList = {
+  Tools: undefined;
   PasswordGenerator: undefined;
   KeyGenerator: undefined;
   HashCalculator: undefined;
@@ -79,20 +91,13 @@ export type LoginStackParamList = {
   Scan: undefined;
 };
 
-export type LogoutStackParamList = {
-  Logout: undefined;
-};
-
-export type AddTriggerStackParamList = {
-  AddTrigger: undefined;
-};
-
 export type AppTabsParamList = {
   HomeStack: NavigatorScreenParams<HomeStackParamList>;
+  WalletStack: NavigatorScreenParams<WalletStackParamList>;
+  SecurityStack: NavigatorScreenParams<SecurityStackParamList>;
   ToolsStack: NavigatorScreenParams<ToolsStackParamList>;
-  AddTriggerStack: NavigatorScreenParams<AddTriggerStackParamList>;
+  /** The avatar tab: opens a menu, its stack holds the settings screens. */
   SettingsStack: NavigatorScreenParams<SettingsStackParamList>;
-  LogoutStack: NavigatorScreenParams<LogoutStackParamList>;
 };
 
 export type RootStackParamList = {

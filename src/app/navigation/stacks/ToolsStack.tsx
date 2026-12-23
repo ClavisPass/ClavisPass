@@ -7,10 +7,6 @@ import HashCalculatorScreen from "../../../screens/HashCalculatorScreen";
 import ConverterScreen from "../../../screens/ConverterScreen";
 import TotpTesterScreen from "../../../screens/TotpTesterScreen";
 import QrGeneratorScreen from "../../../screens/QrGeneratorScreen";
-import AnalysisScreen from "../../../screens/AnalysisScreen";
-import AnalysisDetailScreen from "../../../screens/AnalysisDetailScreen";
-import IdentitiesScreen from "../../../screens/IdentitiesScreen";
-import IdentityDetailScreen from "../../../screens/IdentityDetailScreen";
 import { ToolsStackParamList } from "../model/types";
 
 const Stack = createNativeStackNavigator<ToolsStackParamList>();
@@ -28,10 +24,6 @@ export default function ToolsStack() {
       <Stack.Screen name="Converter" component={ConverterScreen} />
       <Stack.Screen name="TotpTester" component={TotpTesterScreen} />
       <Stack.Screen name="QrGenerator" component={QrGeneratorScreen} />
-      <Stack.Screen name="Analysis" component={AnalysisScreen} />
-      <Stack.Screen name="AnalysisDetail" component={AnalysisDetailScreen} />
-      <Stack.Screen name="Identities" component={IdentitiesScreen} />
-      <Stack.Screen name="IdentityDetail" component={IdentityDetailScreen} />
     </Stack.Navigator>
   );
 }

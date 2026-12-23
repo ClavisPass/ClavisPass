@@ -9,6 +9,11 @@ export type TranslationSchema = {
     Identities: string;
     Settings: string;
     Logout: string;
+    Wallet: string;
+    Security: string;
+    Account: string;
+    LockVault: string;
+    Add: string;
   };
   tray: {
     show: string;
@@ -859,6 +864,12 @@ export type TranslationSchema = {
     strengthFair: string;
     strengthStrong: string;
     strengthVeryStrong: string;
+    walletTwoFactor: string;
+    walletCards: string;
+    walletSearch: string;
+    walletEmptyTwoFactor: string;
+    walletEmptyCards: string;
+    accountNotConnected: string;
     inputLabel: string;
     outputLabel: string;
     hashCalculator: string;

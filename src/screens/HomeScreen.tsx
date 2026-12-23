@@ -38,6 +38,7 @@ import Constants from "expo-constants";
 import HomeFilterMenu from "../features/vault/components/menus/HomeFilterMenu";
 import Blur from "../shared/components/Blur";
 import AppChip from "../shared/components/chips/AppChip";
+import AppIcon from "../shared/components/icons/AppIcon";
 import FolderFilter from "../features/vault/components/FolderFilter";
 import AnimatedContainer from "../shared/components/container/AnimatedContainer";
 import {
@@ -72,10 +73,7 @@ import FolderType from "../features/vault/model/FolderType";
 import ValuesType from "../features/vault/model/ValuesType";
 import { useTranslation } from "react-i18next";
 
-import TotpItem from "../features/vault/components/items/TotpItem";
 import ModulesEnum from "../features/vault/model/ModulesEnum";
-import CardItem from "../features/vault/components/items/CardItem";
-import DigitalCardModuleType from "../features/vault/model/modules/DigitalCardModuleType";
 import { useToken } from "../app/providers/CloudProvider";
 import { useOnline } from "../app/providers/OnlineProvider";
 import { logger } from "../infrastructure/logging/logger";
@@ -84,13 +82,10 @@ import { useSetting } from "../app/providers/SettingsProvider";
 import Sync from "../features/sync/components/Sync";
 import { useVault } from "../app/providers/VaultProvider";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
-import type { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
 import type {
-  AppTabsParamList,
   HomeStackParamList,
 } from "../app/navigation/model/types";
 import { decryptVaultContent } from "../infrastructure/crypto/decryptVaultContent";
-import { extractUrlFromEntry } from "../features/vault/utils/digitalCardTheme";
 import {
   areVaultDataEqual,
   mergeVaultData,
@@ -287,10 +282,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
   const [selectedFolder, setSelectedFolder] = useState<FolderType | null>(null);
   const { value: selectedFav, setValue: setSelectedFav } =
     useSetting("FAVORITE_FILTER");
-  const { value: selected2FA, setValue: setSelected2FA } =
-    useSetting("TWOFA_FILTER");
-  const { value: selectedCard, setValue: setSelectedCard } =
-    useSetting("CARD_FILTER");
   const { value: windowControlsStyle } = useSetting("WINDOW_CONTROLS_STYLE");
   const { value: dateFormat } = useSetting("DATE_FORMAT");
   const { value: timeFormat } = useSetting("TIME_FORMAT");
@@ -462,24 +453,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
     [setSelectedFav],
   );
 
-  const saveSelected2FAState = useCallback(
-    (twoFA: boolean) => {
-      setSearchQuery("");
-      if (twoFA) setSelectedModuleFilters([]);
-      setSelected2FA(twoFA);
-    },
-    [setSelected2FA],
-  );
-
-  const saveSelectedCardState = useCallback(
-    (card: boolean) => {
-      setSearchQuery("");
-      if (card) setSelectedModuleFilters([]);
-      setSelectedCard(card);
-    },
-    [setSelectedCard],
-  );
-
   const saveSelectedFolderState = useCallback((folder: FolderType | null) => {
     if (folder) setSelectedModuleFilters([]);
     setSelectedFolder(folder);
@@ -632,8 +605,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
 
       setSelectedFolder(null);
       setSelectedFav(false);
-      setSelected2FA(false);
-      setSelectedCard(false);
       setSearchQuery("");
 
       setModuleFilters((current) =>
@@ -645,7 +616,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
           : [...current, module],
       );
     },
-    [selectedModuleFilters, setSelectedCard, setSelected2FA, setSelectedFav],
+    [selectedModuleFilters, setSelectedFav],
   );
 
   const removeModuleFilter = useCallback((module: ModulesEnum) => {
@@ -776,39 +747,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
     [closeCompactSearchIfEmpty, navigation],
   );
 
-  const openCardDetailsScreen = useCallback(
-    (params: {
-      accentColor?: string | null;
-      faviconUrl?: string | null;
-      item: ValuesType;
-      sourceUrl?: string | null;
-      title: string;
-      type: HomeStackParamList["CardDetails"]["type"];
-      value: string;
-    }) => {
-      closeCompactSearchIfEmpty();
-      setHomeContentVisible(false);
-      const navigate = () => {
-        navigation.navigate("CardDetails", {
-          value: params.value,
-          title: params.title,
-          type: params.type,
-          sourceUrl: params.sourceUrl ?? extractUrlFromEntry(params.item),
-          faviconUrl: params.faviconUrl ?? null,
-          accentColor: params.accentColor ?? null,
-        });
-      };
-
-      if (Platform.OS === "web") {
-        requestAnimationFrame(navigate);
-        return;
-      }
-
-      navigate();
-    },
-    [closeCompactSearchIfEmpty, navigation],
-  );
-
   const vaultData = useMemo(() => {
     try {
       if (!vault.isUnlocked) return null;
@@ -818,37 +756,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
     }
   }, [vault.isUnlocked, vault.entries, vault.folders, vault.dirty]);
 
-  const hasCardEntries = useMemo(
-    () =>
-      (vaultData?.values ?? []).some((item) =>
-        item.modules.some(
-          (module) => module.module === ModulesEnum.DIGITAL_CARD,
-        ),
-      ),
-    [vaultData],
-  );
-
-  const hasTwoFactorEntries = useMemo(
-    () =>
-      (vaultData?.values ?? []).some((item) =>
-        item.modules.some((module) => module.module === ModulesEnum.TOTP),
-      ),
-    [vaultData],
-  );
-
-  useEffect(() => {
-    if (!vaultData) return;
-    if (selectedCard && !hasCardEntries) setSelectedCard(false);
-    if (selected2FA && !hasTwoFactorEntries) setSelected2FA(false);
-  }, [
-    hasCardEntries,
-    hasTwoFactorEntries,
-    selected2FA,
-    selectedCard,
-    setSelected2FA,
-    setSelectedCard,
-    vaultData,
-  ]);
 
   const filteredValues = useMemo(() => {
     const values = vaultData?.values ?? [];
@@ -961,26 +868,8 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
 
     if (searchQuery.trim() !== "") return filteredValues;
 
-    if (selectedCard) {
-      return orderPinnedFirst(
-        values.filter((item) =>
-          item.modules.some(
-            (module) => module.module === ModulesEnum.DIGITAL_CARD,
-          ),
-        ),
-      );
-    }
-
-    if (selected2FA) {
-      return orderPinnedFirst(
-        values.filter((item) =>
-          item.modules.some((module) => module.module === ModulesEnum.TOTP),
-        ),
-      );
-    }
-
     return filteredValues;
-  }, [filteredValues, searchQuery, selected2FA, selectedCard, vaultData]);
+  }, [filteredValues, searchQuery, vaultData]);
 
   const openReorderScreen = useCallback(() => {
     setHomeContentVisible(false);
@@ -1185,8 +1074,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
 
       setSelectedFolder(null);
       saveSelectedFavState(false);
-      saveSelected2FAState(false);
-      saveSelectedCardState(false);
       setModuleFilters([]);
       setSelectedModuleFilters([]);
     } catch (error) {
@@ -1206,8 +1093,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
     auth,
     ensureFreshAccessToken,
     provider,
-    saveSelected2FAState,
-    saveSelectedCardState,
     saveSelectedFavState,
     t,
     vault,
@@ -1273,15 +1158,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
     [homeListItemHorizontalInset, openEditScreen],
   );
 
-  const openAnalysisScreen = useCallback(() => {
-    closeCompactSearchIfEmpty();
-    setHomeContentVisible(false);
-    navigation.getParent<BottomTabNavigationProp<AppTabsParamList>>()?.navigate(
-      "ToolsStack",
-      { screen: "Analysis" },
-    );
-  }, [closeCompactSearchIfEmpty, navigation]);
-
   const actionChipStyle = {
     height: 30,
     borderRadius: 12,
@@ -1324,6 +1200,28 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
       <View style={actionChipShellStyle}>
         <AppChip
           compact
+          icon={({ size }) => (
+            <AppIcon name="plus" size={size} color={theme.colors.onPrimary} />
+          )}
+          onPress={openAddValueModal}
+          selectedColor={theme.colors.onPrimary}
+          style={{
+            ...actionChipStyle,
+            backgroundColor: theme.colors.primary,
+            borderColor: theme.colors.primary,
+          }}
+          textStyle={{
+            ...actionChipTextStyle,
+            color: theme.colors.onPrimary,
+            fontWeight: "600",
+          }}
+        >
+          {t("bar:Add")}
+        </AppChip>
+      </View>
+      <View style={actionChipShellStyle}>
+        <AppChip
+          compact
           icon="refresh"
           disabled={!isOnline || refreshing}
           onPress={refreshData}
@@ -1336,17 +1234,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
       <View style={actionChipShellStyle}>
         <AppChip
           compact
-          icon="activity"
-          onPress={openAnalysisScreen}
-          style={actionChipStyle}
-          textStyle={actionChipTextStyle}
-        >
-          {t("home:analysis")}
-        </AppChip>
-      </View>
-      <View style={actionChipShellStyle}>
-        <AppChip
-          compact
           icon="arrow-split-horizontal"
           disabled={reorderValues.length < 2}
           onPress={openReorderScreen}
@@ -1354,17 +1241,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
           textStyle={actionChipTextStyle}
         >
           {t("home:reorderChip")}
-        </AppChip>
-      </View>
-      <View style={actionChipShellStyle}>
-        <AppChip
-          compact
-          icon="folder-outline"
-          onPress={() => setFolderModalVisible(true)}
-          style={actionChipStyle}
-          textStyle={actionChipTextStyle}
-        >
-          {t("home:editFolders")}
         </AppChip>
       </View>
       <View ref={sortChipRef} collapsable={false} style={actionChipShellStyle}>
@@ -1577,113 +1453,10 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
       searchQuery.trim() === "" &&
       !selectedFav &&
       !selectedFolder &&
-      !selectedCard &&
-      !selected2FA &&
       selectedModuleFilters.length === 0;
 
     if (isFreshVault) return renderEmptyVault();
 
-    if (selectedCard && searchQuery === "") {
-      let cardEntries: any[] = [];
-      if (vaultData?.values) {
-        for (const item of vaultData.values) {
-          for (const mod of item.modules) {
-            const isCard = mod.module === ModulesEnum.DIGITAL_CARD;
-            const moduleType = mod as DigitalCardModuleType;
-            if (!isCard) continue;
-            cardEntries.push({
-              key: `${item.id}:${mod.id}`,
-              item: item,
-              value: moduleType.value,
-              type: moduleType.type,
-              title: item.title,
-              sourceUrl: extractUrlFromEntry(item),
-            });
-          }
-        }
-      }
-      return (
-        <PerfProfiler id="HomeScreen.CardList">
-          <FlashList
-            ref={setActiveListRef}
-            refreshControl={refreshControl}
-            contentContainerStyle={homeListContentContainerStyle}
-            scrollIndicatorInsets={homeScrollIndicatorInsets}
-            drawDistance={homeListDrawDistance}
-            data={cardEntries}
-            keyExtractor={(item) => item.key}
-            getItemType={(item) => item.type}
-            renderItem={({ item, index }) => (
-              <CardItem
-                title={item.title}
-                value={item.value}
-                type={item.type}
-                item={item.item}
-                sourceUrl={item.sourceUrl}
-                index={index}
-                denseSpacing
-                denseHorizontalInset={homeListItemHorizontalInset}
-                onPressEdit={() => {
-                  openEditScreen(item.item);
-                }}
-                onPress={({ accentColor, sourceUrl, faviconUrl }) => {
-                  openCardDetailsScreen({
-                    accentColor,
-                    faviconUrl,
-                    item: item.item,
-                    sourceUrl: sourceUrl ?? item.sourceUrl,
-                    title: item.title,
-                    type: item.type,
-                    value: item.value,
-                  });
-                }}
-              />
-            )}
-          />
-        </PerfProfiler>
-      );
-    }
-    if (selected2FA && searchQuery === "") {
-      let totpEntries: any[] = [];
-      if (vaultData?.values) {
-        for (const item of vaultData.values) {
-          for (const mod of item.modules) {
-            const isTOTP = mod.module === ModulesEnum.TOTP;
-            if (!isTOTP) continue;
-            totpEntries.push({
-              key: `${item.id}:${mod.id}`,
-              item: item,
-              value: mod.value as string,
-            });
-          }
-        }
-      }
-      return (
-        <PerfProfiler id="HomeScreen.TotpList">
-          <FlashList
-            ref={setActiveListRef}
-            refreshControl={refreshControl}
-            contentContainerStyle={homeListContentContainerStyle}
-            scrollIndicatorInsets={homeScrollIndicatorInsets}
-            drawDistance={homeListDrawDistance}
-            data={totpEntries}
-            keyExtractor={(item) => item.key}
-            renderItem={({ item, index }) => (
-              <TotpItem
-                value={item.value}
-                item={item.item}
-                index={index}
-                denseSpacing
-                denseHorizontalInset={homeListItemHorizontalInset}
-                onPress={() => {
-                  openEditScreen(item.item);
-                }}
-              />
-            )}
-          />
-        </PerfProfiler>
-      );
-    }
     const flashList = (
       <PerfProfiler id="HomeScreen.ValueList">
         <FlashList
@@ -1750,17 +1523,12 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
         setSelectedFav={saveSelectedFavState}
         selectedFolder={selectedFolder}
         setSelectedFolder={saveSelectedFolderState}
-        selected2FA={selected2FA}
-        setSelected2FA={saveSelected2FAState}
-        selectedCard={selectedCard}
-        setSelectedCard={saveSelectedCardState}
-        hasTwoFactorEntries={hasTwoFactorEntries}
-        hasCardEntries={hasCardEntries}
         moduleFilters={moduleFilters}
         selectedModuleFilters={selectedModuleFilters}
         toggleModuleFilter={toggleModuleFilter}
         removeModuleFilter={removeModuleFilter}
         openModuleFilterModal={openModuleFilterModal}
+        openFolderEditor={() => setFolderModalVisible(true)}
       />
     </PerfProfiler>
   );

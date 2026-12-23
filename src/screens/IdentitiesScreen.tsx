@@ -14,7 +14,7 @@ import { Icon, Text } from "react-native-paper";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useTranslation } from "react-i18next";
 
-import type { ToolsStackParamList } from "../app/navigation/model/types";
+import type { SecurityStackParamList } from "../app/navigation/model/types";
 import { useTheme } from "../app/providers/ThemeProvider";
 import { useVault } from "../app/providers/VaultProvider";
 import AnimatedContainer from "../shared/components/container/AnimatedContainer";
@@ -40,7 +40,7 @@ const identityCompactMetricOverlayHeight =
   identityMetricRowHeight * 2 + identityMetricOverlayGap;
 
 type IdentitiesScreenProps = NativeStackScreenProps<
-  ToolsStackParamList,
+  SecurityStackParamList,
   "Identities"
 >;
 
@@ -441,7 +441,7 @@ const IdentitiesScreen: React.FC<IdentitiesScreenProps> = ({ navigation }) => {
             navigation.goBack();
             return;
           }
-          navigation.navigate("Tools");
+          navigation.navigate("Security");
         }}
       />
 

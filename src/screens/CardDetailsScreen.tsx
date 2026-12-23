@@ -18,6 +18,7 @@ import {
   withAlpha,
 } from "../features/vault/utils/digitalCardTheme";
 import { Icon, Text } from "react-native-paper";
+import { returnToOriginTab } from "../app/navigation/returnNavigation";
 import { Image } from "expo-image";
 
 type CardDetailsScreenProps = NativeStackScreenProps<
@@ -73,6 +74,7 @@ const CardDetailsScreen: React.FC<CardDetailsScreenProps> = ({
 
   const goBack = () => {
     navigation.goBack();
+    returnToOriginTab(navigation, route.params?.returnTo);
   };
 
   const titleColor = theme.colors.onBackground;

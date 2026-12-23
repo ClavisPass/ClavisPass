@@ -1,23 +1,13 @@
 import React, { useEffect, useRef } from "react";
 import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import { Animated, Easing, Platform, View, StyleSheet } from "react-native";
-import { BottomNavigation, IconButton, Text } from "react-native-paper";
-import { Feather } from "@expo/vector-icons";
+import { BottomNavigation, Text } from "react-native-paper";
 import { useTheme } from "../providers/ThemeProvider";
-import { useAuth } from "../providers/AuthProvider";
 import { useOnline } from "../providers/OnlineProvider";
 import { useTranslation } from "react-i18next";
-import { emitOpenAddValue } from "../../infrastructure/events/openAddValueBus";
-
-function getActiveRouteName(state: any): string | undefined {
-  if (!state) return undefined;
-  const route = state.routes?.[state.index ?? 0];
-  if (!route) return undefined;
-  return route.state ? getActiveRouteName(route.state) : route.name;
-}
+import { emitOpenProfileMenu } from "../../infrastructure/events/profileMenuBus";
 
 const OFFLINE_BAR_HEIGHT = 16;
-const PLUS_TOP_ONLINE = 8;
 
 const CustomBottomTab = ({
   state,
@@ -25,16 +15,12 @@ const CustomBottomTab = ({
   navigation,
 }: BottomTabBarProps) => {
   const { theme } = useTheme();
-  const auth = useAuth();
   const { isOnline } = useOnline();
   const { t } = useTranslation();
 
   // Offline badge: height JS, opacity native (aber NICHT im gleichen View!)
   const offlineHeight = useRef(new Animated.Value(0)).current; // 0..16 (JS)
   const offlineOpacity = useRef(new Animated.Value(0)).current; // 0..1 (native)
-
-  // Plus button: translateY native
-  const plusTranslateY = useRef(new Animated.Value(0)).current; // 0..16 (native)
 
   useEffect(() => {
     const easing = Easing.bezier(0.2, 0.7, 0.3, 1);
@@ -53,65 +39,35 @@ const CustomBottomTab = ({
       useNativeDriver: true, // opacity => native
     }).start();
 
-    Animated.timing(plusTranslateY, {
-      toValue: isOnline ? 0 : OFFLINE_BAR_HEIGHT,
-      duration: 250,
-      easing,
-      useNativeDriver: true, // transform => native
-    }).start();
-  }, [isOnline, offlineHeight, offlineOpacity, plusTranslateY]);
-
-  const handleLogout = () => auth.logout();
-
-  const activeRouteName = getActiveRouteName(state as any);
-  const isInEditScreen =
-    activeRouteName === "Edit" || activeRouteName === "EditScreen";
+  }, [isOnline, offlineHeight, offlineOpacity]);
 
   const routes = state.routes.map((route, idx) => {
-    const isAdd = route.name === "AddTriggerStack";
-    const isLogout = route.name === "LogoutStack";
+    const isProfile = route.name === "SettingsStack";
     const isFocused = state.index === idx;
 
-    const label = isAdd
-      ? ""
-      : t(`bar:${descriptors[route.key].options.title ?? route.name}`);
+    const label = t(`bar:${descriptors[route.key].options.title ?? route.name}`);
 
     return {
       key: route.key,
       title: label,
-      focusedIcon: ({ color, size }: any) => {
-        if (isAdd) return null;
-
-        if (isLogout) {
-          return (
-            <Feather name="log-out" size={size} color={color} />
-          );
-        }
-
-        return descriptors[route.key].options.tabBarIcon?.({
+      focusedIcon: ({ color, size }: any) =>
+        descriptors[route.key].options.tabBarIcon?.({
           focused: isFocused,
           color,
           size,
-        });
-      },
+        }),
       onPress: () => {
-        if (isLogout) {
-          handleLogout();
-        } else if (isAdd) {
-          if (isInEditScreen) return;
-          emitOpenAddValue();
-          navigation.navigate("HomeStack", {
-            screen: "Home",
-            params: { triggerAdd: Date.now() },
-          });
-        } else {
-          const event = navigation.emit({
-            type: "tabPress",
-            target: route.key,
-            canPreventDefault: true,
-          });
-          if (!event.defaultPrevented) navigation.navigate(route.name);
+        // The avatar tab opens the account menu instead of navigating.
+        if (isProfile) {
+          emitOpenProfileMenu();
+          return;
         }
+        const event = navigation.emit({
+          type: "tabPress",
+          target: route.key,
+          canPreventDefault: true,
+        });
+        if (!event.defaultPrevented) navigation.navigate(route.name);
       },
     };
   });
@@ -173,45 +129,6 @@ const CustomBottomTab = ({
             </Text>
           ) : null}
         </Animated.View>
-      </Animated.View>
-
-      {/* Plus Button: base top + translateY (native) */}
-      <Animated.View
-        style={[
-          {
-            position: "absolute",
-            top: PLUS_TOP_ONLINE,
-            alignSelf: "center",
-            zIndex: 10,
-            backgroundColor: theme.colors.background,
-            borderRadius: 28,
-            transform: [{ translateY: plusTranslateY }],
-          },
-          {
-            shadowColor: "#000",
-            shadowOffset: { width: 0, height: -2 },
-            shadowOpacity: 0.15,
-            shadowRadius: 12,
-            elevation: 8,
-          },
-        ]}
-      >
-        <IconButton
-          icon="plus"
-          size={30}
-          mode="contained-tonal"
-          selected={true}
-          iconColor={theme.colors.primary}
-          disabled={isInEditScreen}
-          onPress={() => {
-            if (isInEditScreen) return;
-            emitOpenAddValue();
-            navigation.navigate("HomeStack", {
-              screen: "Home",
-              params: { triggerAdd: Date.now() },
-            });
-          }}
-        />
       </Animated.View>
 
       {/* Tab Bar */}

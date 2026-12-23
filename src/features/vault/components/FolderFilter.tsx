@@ -79,17 +79,12 @@ type Props = {
   setSelectedFav: (selectedFav: boolean) => void;
   selectedFolder: FolderType | null;
   setSelectedFolder: (selectedFolder: FolderType | null) => void;
-  selectedCard: boolean;
-  setSelectedCard: (selectedCard: boolean) => void;
-  hasCardEntries: boolean;
-  selected2FA: boolean;
-  setSelected2FA: (selected2FA: boolean) => void;
-  hasTwoFactorEntries: boolean;
   moduleFilters: ModulesEnum[];
   selectedModuleFilters: ModulesEnum[];
   toggleModuleFilter: (module: ModulesEnum) => void;
   removeModuleFilter: (module: ModulesEnum) => void;
   openModuleFilterModal: () => void;
+  openFolderEditor?: () => void;
   disabled?: boolean;
 };
 
@@ -346,8 +341,6 @@ function FolderFilter(props: Props) {
               props.disabled
                 ? undefined
                 : () => {
-                    props.setSelected2FA(false);
-                    props.setSelectedCard(false);
                     if (!selected) {
                       props.setSelectedFolder(item);
                     } else {
@@ -401,8 +394,6 @@ function FolderFilter(props: Props) {
                     props.disabled
                       ? undefined
                       : () => {
-                          props.setSelected2FA(false);
-                          props.setSelectedCard(false);
                           if (props.selectedFolder != item) {
                             props.setSelectedFolder(item);
                           } else {
@@ -417,48 +408,6 @@ function FolderFilter(props: Props) {
             )}
             ListHeaderComponent={
               <>
-                {props.hasTwoFactorEntries ? (
-                  <>
-                    <MenuItem
-                      leadingIcon={"two-factor-authentication"}
-                      selected={props.selected2FA}
-                      rounded
-                      onPress={
-                        props.disabled
-                          ? undefined
-                          : () => {
-                              props.setSelected2FA(!props.selected2FA);
-                              props.setSelectedCard(false);
-                              props.setSelectedFav(false);
-                              props.setSelectedFolder(null);
-                            }
-                      }
-                    >
-                      {t("home:twofa")}
-                    </MenuItem>
-                  </>
-                ) : null}
-                {props.hasCardEntries ? (
-                  <>
-                    <MenuItem
-                      leadingIcon={"credit-card-multiple-outline"}
-                      selected={props.selectedCard}
-                      rounded
-                      onPress={
-                        props.disabled
-                          ? undefined
-                          : () => {
-                              props.setSelectedCard(!props.selectedCard);
-                              props.setSelected2FA(false);
-                              props.setSelectedFav(false);
-                              props.setSelectedFolder(null);
-                            }
-                      }
-                    >
-                      {t("home:card")}
-                    </MenuItem>
-                  </>
-                ) : null}
                 <MenuItem
                   leadingIcon={"star-outline"}
                   selected={props.selectedFav}
@@ -468,8 +417,6 @@ function FolderFilter(props: Props) {
                       ? undefined
                       : () => {
                           props.setSelectedFav(!props.selectedFav);
-                          props.setSelected2FA(false);
-                          props.setSelectedCard(false);
                         }
                   }
                 >
@@ -490,6 +437,17 @@ function FolderFilter(props: Props) {
                 >
                   {t("home:moduleFilterTitle")}
                 </MenuItem>
+                {props.openFolderEditor ? (
+                  <MenuItem
+                    leadingIcon={"folder-outline"}
+                    rounded
+                    onPress={
+                      props.disabled ? undefined : props.openFolderEditor
+                    }
+                  >
+                    {t("home:editFolders")}
+                  </MenuItem>
+                ) : null}
               </>
             }
           />
@@ -559,62 +517,6 @@ function FolderFilter(props: Props) {
               onScroll={handleHorizontalScroll}
               ListHeaderComponent={
                 <View style={{ display: "flex", flexDirection: "row" }}>
-                  {props.hasTwoFactorEntries ? (
-                    <View style={mobileChipShellStyle}>
-                      <AppChip
-                        icon="two-factor-authentication"
-                        iconOnly
-                        iconOnlyColor={theme.colors.primary}
-                        selected={props.selected2FA}
-                        showSelectedOverlay={true}
-                        onPress={
-                          props.disabled
-                            ? undefined
-                            : () => {
-                                props.setSelected2FA(!props.selected2FA);
-                                props.setSelectedCard(false);
-                                props.setSelectedFav(false);
-                                props.setSelectedFolder(null);
-                              }
-                        }
-                        style={[
-                          styles.chip,
-                          props.selected2FA
-                            ? getMobileSelectedChipStyle(theme.colors.primary)
-                            : null,
-                        ]}
-                        textStyle={styles.chipText}
-                      />
-                    </View>
-                  ) : null}
-                  {props.hasCardEntries ? (
-                    <View style={mobileChipShellStyle}>
-                      <AppChip
-                        icon="credit-card-multiple-outline"
-                        iconOnly
-                        iconOnlyColor={theme.colors.primary}
-                        selected={props.selectedCard}
-                        showSelectedOverlay={true}
-                        onPress={
-                          props.disabled
-                            ? undefined
-                            : () => {
-                                props.setSelectedCard(!props.selectedCard);
-                                props.setSelected2FA(false);
-                                props.setSelectedFav(false);
-                                props.setSelectedFolder(null);
-                              }
-                        }
-                        style={[
-                          styles.chip,
-                          props.selectedCard
-                            ? getMobileSelectedChipStyle(theme.colors.primary)
-                            : null,
-                        ]}
-                        textStyle={styles.chipText}
-                      />
-                    </View>
-                  ) : null}
                   <View style={mobileChipShellStyle}>
                     <AppChip
                       icon="star-outline"
@@ -627,8 +529,6 @@ function FolderFilter(props: Props) {
                           ? undefined
                           : () => {
                               props.setSelectedFav(!props.selectedFav);
-                              props.setSelected2FA(false);
-                              props.setSelectedCard(false);
                             }
                       }
                       style={[
@@ -698,6 +598,20 @@ function FolderFilter(props: Props) {
                       {t("home:moduleFilterTitle")}
                     </AppChip>
                   </View>
+                  {props.openFolderEditor ? (
+                    <View style={mobileChipShellStyle}>
+                      <AppChip
+                        icon="folder-outline"
+                        onPress={
+                          props.disabled ? undefined : props.openFolderEditor
+                        }
+                        style={styles.chip}
+                        textStyle={styles.chipText}
+                      >
+                        {t("home:editFolders")}
+                      </AppChip>
+                    </View>
+                  ) : null}
                 </View>
               }
             />

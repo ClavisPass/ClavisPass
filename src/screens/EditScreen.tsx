@@ -82,6 +82,8 @@ import {
 } from "../features/vault/utils/vcardExport";
 import { getItemSurfaceStyle, getScreenContentStyle } from "../shared/ui/glass";
 
+import { returnToOriginTab } from "../app/navigation/returnNavigation";
+
 type EditScreenProps = NativeStackScreenProps<HomeStackParamList, "Edit">;
 
 const styles = StyleSheet.create({
@@ -422,6 +424,7 @@ const EditScreen: React.FC<EditScreenProps> = ({ route, navigation }) => {
     setDiscardChangesVisible(false);
     allowNextBeforeRemoveRef.current = true;
     navigation.goBack();
+    returnToOriginTab(navigation, route.params?.returnTo);
   };
 
   const addModule = (module: ModulesEnum) => {
