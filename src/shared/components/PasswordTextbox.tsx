@@ -32,10 +32,26 @@ function PasswordTextbox(props: Props) {
     return props.textInputRef ? props.textInputRef : textInputRef;
   };
 
+  // The input may not be mounted/laid out (enter animations) or the window may not
+  // have focus yet when `autofocus` flips, so retry briefly and also on window focus.
   useEffect(() => {
-    if (getTextInputRef().current && props.autofocus) {
-      getTextInputRef().current.focus();
-    }
+    if (!props.autofocus) return;
+
+    const focusInput = () => {
+      const input = getTextInputRef().current;
+      if (input && !input.isFocused?.()) input.focus?.();
+    };
+
+    focusInput();
+    const timers = [50, 150, 400, 800].map((ms) => setTimeout(focusInput, ms));
+    const canListen =
+      Platform.OS === "web" && typeof window !== "undefined";
+    if (canListen) window.addEventListener("focus", focusInput);
+
+    return () => {
+      timers.forEach(clearTimeout);
+      if (canListen) window.removeEventListener("focus", focusInput);
+    };
   }, [props.autofocus]);
 
   const handleKeyPress = (e: any) => {
