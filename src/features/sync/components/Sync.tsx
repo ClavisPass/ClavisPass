@@ -137,7 +137,7 @@ const Sync = (props: Props) => {
 
     let tokenToUse = accessToken ?? "";
     if (provider !== "device") {
-      tokenToUse = accessToken ?? (await ensureFreshAccessToken()) ?? "";
+      tokenToUse = (await ensureFreshAccessToken()) ?? "";
       if (!tokenToUse) {
         throw new Error("[Sync] Missing access token");
       }

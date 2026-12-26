@@ -74,7 +74,7 @@ type Props = {
 function Login(props: Props) {
   const auth = useAuth();
   const vault = useVault();
-  const { provider, accessToken, ensureFreshAccessToken } = useToken();
+  const { provider, ensureFreshAccessToken, refreshAccessTokenNow } = useToken();
   const { theme } = useTheme();
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
@@ -162,8 +162,8 @@ function Login(props: Props) {
 
   const resolveAccessToken = useCallback(async (): Promise<string> => {
     if (!provider || provider === "device") return "";
-    return accessToken ?? (await ensureFreshAccessToken()) ?? "";
-  }, [provider, accessToken, ensureFreshAccessToken]);
+    return (await ensureFreshAccessToken()) ?? "";
+  }, [provider, ensureFreshAccessToken]);
 
   const writeVaultJson = useCallback(
     async (
@@ -266,11 +266,30 @@ function Login(props: Props) {
         return;
       }
 
-      const res = await fetchRemoteVaultFile({
+      let res = await fetchRemoteVaultFile({
         provider,
         accessToken: tokenToUse,
         remotePath: "clavispass.lock",
       });
+
+      // A 401 means the access token is stale (e.g. the app stayed open overnight and
+      // the refresh timer never ran). Force a refresh and retry once instead of
+      // reusing the same dead token on every manual retry.
+      if (
+        res.status === "error" &&
+        provider !== "device" &&
+        provider !== "localFile" &&
+        /\b401\b/.test(res.message ?? "")
+      ) {
+        const freshToken = await refreshAccessTokenNow();
+        if (freshToken) {
+          res = await fetchRemoteVaultFile({
+            provider,
+            accessToken: freshToken,
+            remotePath: "clavispass.lock",
+          });
+        }
+      }
 
       if (res.status === "not_found") {
         if (provider === "clavispassHub") {
@@ -344,7 +363,13 @@ function Login(props: Props) {
       setFetchError("Unexpected error while loading vault.");
       setLoading(false);
     }
-  }, [provider, resolveAccessToken, t, loginWithMasterPassword]);
+  }, [
+    provider,
+    resolveAccessToken,
+    refreshAccessTokenNow,
+    t,
+    loginWithMasterPassword,
+  ]);
 
   useEffect(() => {
     authenticate();

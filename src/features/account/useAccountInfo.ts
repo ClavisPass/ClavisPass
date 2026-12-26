@@ -50,7 +50,7 @@ export function useAccountInfo() {
     let cancelled = false;
     (async () => {
       try {
-        const token = accessToken ?? (await ensureFreshAccessToken());
+        const token = (await ensureFreshAccessToken());
         if (!token || cancelled) return;
         await fetchUserInfo(token, provider, (result) => {
           if (cancelled || !result) return;

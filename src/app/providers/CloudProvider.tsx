@@ -59,6 +59,12 @@ interface TokenContextValue {
   ensureFreshAccessToken: () => Promise<string | null>;
 
   /**
+   * Erzwingt einen Refresh, egal was wir über die Laufzeit des Access-Tokens
+   * glauben (z.B. nach einem 401).
+   */
+  refreshAccessTokenNow: () => Promise<string | null>;
+
+  /**
    * Optional (z.B. für UI):
    * Zeitpunkt, wann das Access-Token abläuft (Unix-Timestamp ms).
    */
@@ -297,6 +303,28 @@ export const CloudProvider = ({ children }: Props) => {
     return () => clearTimeout(id);
   }, [accessTokenExpiresAt, refreshToken, provider, performTokenRefresh]);
 
+  // Timers are throttled/suspended while the machine sleeps or the app is in the
+  // background, so a token can expire without the timer above ever firing.
+  // Check again whenever the app becomes active.
+  useEffect(() => {
+    if (typeof document === "undefined" || typeof window === "undefined") return;
+    if (!refreshToken || !provider || !accessTokenExpiresAt) return;
+
+    const checkExpiry = () => {
+      if (document.visibilityState === "hidden") return;
+      if (accessTokenExpiresAt <= Date.now()) {
+        performTokenRefresh();
+      }
+    };
+
+    document.addEventListener("visibilitychange", checkExpiry);
+    window.addEventListener("focus", checkExpiry);
+    return () => {
+      document.removeEventListener("visibilitychange", checkExpiry);
+      window.removeEventListener("focus", checkExpiry);
+    };
+  }, [accessTokenExpiresAt, refreshToken, provider, performTokenRefresh]);
+
   useEffect(() => {
     loadStoredAuth();
   }, [loadStoredAuth]);
@@ -309,6 +337,7 @@ export const CloudProvider = ({ children }: Props) => {
     setSession,
     clearSession,
     ensureFreshAccessToken,
+    refreshAccessTokenNow: performTokenRefresh,
     accessTokenExpiresAt,
     isInitializing,
   };

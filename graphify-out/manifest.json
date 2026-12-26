@@ -636,10 +636,10 @@
     "semantic_hash": "1c68a7422f329a790cee1ffcd34671ff"
   },
   "src/app/providers/CloudProvider.tsx": {
-    "mtime": 1784740135.1873133,
-    "seen": 1791564566.803268,
-    "ast_hash": "dc85a377889e1a9739bc961bcc64b815",
-    "semantic_hash": "dc85a377889e1a9739bc961bcc64b815"
+    "mtime": 1798297133.6492667,
+    "seen": 1798297208.2338455,
+    "ast_hash": "86954f8be694c1e2190bb4264b4ff31a",
+    "semantic_hash": ""
   },
   "src/app/providers/ContentProtectionProvider.tsx": {
     "mtime": 1775502774.9197392,
@@ -780,9 +780,9 @@
     "semantic_hash": "b18c005154696b758d73359a31d7bcfd"
   },
   "src/features/auth/components/Login.tsx": {
-    "mtime": 1794261444.7627852,
-    "seen": 1794261498.4391317,
-    "ast_hash": "0fb004124ead8741c772659419426dce",
+    "mtime": 1798297156.2445555,
+    "seen": 1798297208.2338455,
+    "ast_hash": "f27351137e5841bdc2ffc5087e26d713",
     "semantic_hash": ""
   },
   "src/features/auth/model/ScreenLockLogoutController.ts": {
@@ -1020,9 +1020,9 @@
     "semantic_hash": "a555b7b3b0a6af4b0bc85333f44eb3ff"
   },
   "src/features/settings/components/modals/ChangeMasterPasswordModal.tsx": {
-    "mtime": 1794220713.6798239,
-    "seen": 1794220817.632496,
-    "ast_hash": "844a33923134dcaf0776b4b6e19e0c8f",
+    "mtime": 1798297133.6693287,
+    "seen": 1798297208.2338455,
+    "ast_hash": "d2b67c461fad003fbf0b83dc2f362ad5",
     "semantic_hash": ""
   },
   "src/features/settings/components/modals/TokenQRCodeModal.render.test.tsx": {
@@ -1134,9 +1134,9 @@
     "semantic_hash": "88940b67af8e7a0e36b496cde4f7c982"
   },
   "src/features/sync/components/Sync.tsx": {
-    "mtime": 1794220713.680346,
-    "seen": 1794220817.632496,
-    "ast_hash": "9b264dfb70c3477fa593da1d3a7c1351",
+    "mtime": 1798297156.236346,
+    "seen": 1798297208.2338455,
+    "ast_hash": "0f2766d4373c9200d23f20d1f4b8567d",
     "semantic_hash": ""
   },
   "src/features/sync/components/UserInformation.tsx": {
@@ -2634,9 +2634,9 @@
     "semantic_hash": "dd101aa0eeed11140a110b2c987d8c66"
   },
   "src/shared/components/PasswordTextbox.tsx": {
-    "mtime": 1794261444.7451284,
-    "seen": 1794261498.4391317,
-    "ast_hash": "d71affcf456ede9314d79962cedfa932",
+    "mtime": 1798296864.3378806,
+    "seen": 1798297208.2338455,
+    "ast_hash": "ff58e80951f780b4b43ab0fba40dcc6b",
     "semantic_hash": ""
   },
   "src/shared/components/SearchHeader.tsx": {
@@ -3894,9 +3894,9 @@
     "semantic_hash": ""
   },
   "src/features/settings/components/RecoveryKeySettingsItem.tsx": {
-    "mtime": 1794220713.6782866,
-    "seen": 1794220817.632496,
-    "ast_hash": "99f122021cd1df67a96cb49ef99edaff",
+    "mtime": 1798297133.6748443,
+    "seen": 1798297208.2338455,
+    "ast_hash": "7f014e582264d290225197611a2122e6",
     "semantic_hash": ""
   },
   "src/infrastructure/crypto/vault/VaultV3Schema.ts": {
@@ -4152,9 +4152,9 @@
     "semantic_hash": ""
   },
   "src/features/account/useAccountInfo.ts": {
-    "mtime": 1798069509.0617106,
-    "seen": 1798069933.2829378,
-    "ast_hash": "5f115c48ec27265cab64d2c3248b9e06",
+    "mtime": 1798297133.6843517,
+    "seen": 1798297208.2338455,
+    "ast_hash": "a67de5e802ad873baa4ba806310faa9d",
     "semantic_hash": ""
   },
   "src/features/tools/components/OverviewList.tsx": {

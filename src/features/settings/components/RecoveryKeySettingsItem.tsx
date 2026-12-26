@@ -44,7 +44,7 @@ export default function RecoveryKeySettingsItem() {
     };
     await runVaultOperation(async () => {
       if (!isCurrent()) throw new Error("Vault session changed");
-      const token = provider === "device" ? "" : accessToken ?? (await ensureFreshAccessToken());
+      const token = provider === "device" ? "" : (await ensureFreshAccessToken());
       if (token === null) throw new Error("Missing provider credentials");
       const target = { provider, accessToken: token, remotePath: "clavispass.lock" };
       const saved = await fetchRemoteVaultFile(target);

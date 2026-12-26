@@ -132,7 +132,7 @@ function ChangeMasterPasswordModal(props: Props) {
       let tokenToUse: string | null = null;
 
       if (provider !== "device") {
-        tokenToUse = accessToken ?? (await ensureFreshAccessToken());
+        tokenToUse = (await ensureFreshAccessToken());
         if (!tokenToUse) throw new Error("No access token available");
       }
 
