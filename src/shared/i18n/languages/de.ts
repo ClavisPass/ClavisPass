@@ -7,7 +7,7 @@ const de: TranslationSchema = {
     Tools: "Toolbox",
     Identities: "Identitäten",
     Settings: "Einstellungen",
-    Wallet: "Wallet",
+    Wallet: "Schnellzugriff",
     Security: "Sicherheit",
     Account: "Konto",
     LockVault: "Vault sperren",

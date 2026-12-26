@@ -44,20 +44,47 @@ function HorizontalCardStrip({ children }: { children: React.ReactNode }) {
     if (Platform.OS !== "web") return;
     const node = (ref.current as any)?.getScrollableNode?.() as HTMLElement | undefined;
     if (!node) return;
+
+    // Ease towards a target offset instead of jumping per wheel notch.
+    let target = node.scrollLeft;
+    let frame: number | null = null;
+
+    const step = () => {
+      const max = node.scrollWidth - node.clientWidth;
+      target = Math.min(Math.max(0, target), max);
+      const distance = target - node.scrollLeft;
+      if (Math.abs(distance) < 0.5) {
+        node.scrollLeft = target;
+        frame = null;
+        return;
+      }
+      node.scrollLeft += distance * 0.2;
+      frame = window.requestAnimationFrame(step);
+    };
+
+    const scrollTo = (next: number) => {
+      target = next;
+      if (frame === null) frame = window.requestAnimationFrame(step);
+    };
+
     const onWheel = (event: WheelEvent) => {
       const { deltaX, deltaY, deltaMode, shiftKey } = event;
       if (node.scrollWidth <= node.clientWidth) return;
-      if (shiftKey || Math.abs(deltaX) > Math.abs(deltaY)) {
-        event.preventDefault();
-        node.scrollLeft += shiftKey ? deltaY || deltaX : deltaX;
-        return;
-      }
+      const raw = shiftKey || Math.abs(deltaX) > Math.abs(deltaY)
+        ? shiftKey ? deltaY || deltaX : deltaX
+        : deltaY;
       const unit = deltaMode === 1 ? 16 : deltaMode === 2 ? node.clientWidth : 1;
-      node.scrollLeft += deltaY * unit;
       event.preventDefault();
+      // Keep the target in sync when the user dragged/scrolled by other means.
+      if (frame === null) target = node.scrollLeft;
+      scrollTo(target + raw * unit);
     };
+
     node.addEventListener("wheel", onWheel, { passive: false });
-    return () => node.removeEventListener("wheel", onWheel);
+    return () => {
+      node.removeEventListener("wheel", onWheel);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -65,6 +92,8 @@ function HorizontalCardStrip({ children }: { children: React.ReactNode }) {
       ref={ref}
       horizontal
       showsHorizontalScrollIndicator={false}
+      snapToInterval={Platform.OS === "web" ? undefined : CARD_WIDTH + 8}
+      decelerationRate="fast"
       contentContainerStyle={{ gap: 8 }}
     >
       {children}

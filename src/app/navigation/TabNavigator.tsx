@@ -60,7 +60,7 @@ export default function TabNavigator() {
           tabBarLabel: "Wallet",
           title: "Wallet",
           tabBarIcon: ({ color, size }) => (
-            <Feather name="credit-card" size={size} color={color} />
+            <Feather name="grid" size={size} color={color} />
           ),
         }}
       />
