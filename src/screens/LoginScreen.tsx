@@ -81,8 +81,8 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
   const { value: windowControlsStyle } = useSetting("WINDOW_CONTROLS_STYLE");
   const controlsLeft =
     resolveWindowControlsSide(windowControlsStyle) === "left";
-  const isWideLoginLayout = width >= 600;
-  const showSplitLayout = width >= 720;
+  const isWideLoginLayout = width > 600;
+  const showSplitLayout = width > 600;
   const glassChromeStyle = getGlassChromeStyle(darkmode);
   const screenContentStyle = getScreenContentStyle(theme);
 

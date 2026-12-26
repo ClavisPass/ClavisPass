@@ -72,39 +72,30 @@ function TokenQRCodeModal(props: Props) {
 
   return (
     <Modal visible={props.visible} onDismiss={hideModal}>
-      <ModalSurface width={320}>
+      <ModalSurface width={288} padded={false}>
         <View
           style={{
             width: "100%",
-            gap: 14,
+            padding: 8,
+            gap: 8,
             alignItems: "center",
           }}
         >
-          <View
+          <Text
+            variant="bodyMedium"
             style={{
-              width: "100%",
-              gap: 6,
-              alignItems: "center",
+              color: theme.colors.onSurfaceVariant,
+              textAlign: "center",
+              marginHorizontal: 8,
             }}
           >
-            <Text variant="titleLarge" style={{ color: theme.colors.primary }}>
-              {t("settings:showqrcode")}
-            </Text>
-            <Text
-              variant="bodyMedium"
-              style={{
-                color: theme.colors.onSurfaceVariant,
-                textAlign: "center",
-              }}
-            >
-              {t("settings:scanqrcode")}
-            </Text>
-          </View>
+            {t("settings:scanqrcode")}
+          </Text>
 
           <View
             style={{
               backgroundColor: "white",
-              padding: 18,
+              padding: 16,
               borderRadius: 12,
               borderWidth: StyleSheet.hairlineWidth,
               borderColor: theme.colors.outlineVariant,

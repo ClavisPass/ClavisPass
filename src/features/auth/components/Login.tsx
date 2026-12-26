@@ -78,7 +78,7 @@ function Login(props: Props) {
   const { theme } = useTheme();
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
-  const isWideLayout = width >= 600;
+  const isWideLayout = width > 600;
 
   const [vaultFileContent, setVaultFileContent] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);

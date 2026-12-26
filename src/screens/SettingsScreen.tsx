@@ -114,6 +114,7 @@ import BrandIcon from "../shared/components/icons/BrandIcon";
 import {
   TITLEBAR_CONTROLS_WIDTH,
   TITLEBAR_HEIGHT,
+  getWideSearchCenterFlex,
 } from "../shared/components/titlebarMetrics";
 import { resolveWindowControlsSide } from "../infrastructure/platform/windowControls";
 import SearchInput from "../shared/components/SearchInput";
@@ -422,6 +423,11 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
   const controlsLeft =
     resolveWindowControlsSide(windowControlsStyle) === "left";
   const wideSearchWidth = Math.min(340, Math.max(200, width * 0.32));
+  const wideHeaderFlex = getWideSearchCenterFlex(
+    Platform.OS === "web" && TITLEBAR_HEIGHT > 0 && !controlsLeft ? 104 : 0,
+    width,
+    wideSearchWidth,
+  );
   const importModalMaxHeight = Math.max(280, Math.min(460, height - 112));
   const importListMaxHeight = Math.max(180, importModalMaxHeight - 98);
   const normalizedSettingsSearchQuery = normalizeSettingsSearch(searchQuery);
@@ -1271,7 +1277,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
                 display: "flex",
                 flexDirection: "row",
                 alignItems: "center",
-                flex: 1,
+                flex: wideHeaderFlex.left,
                 minWidth: 0,
                 position: "relative",
                 zIndex: 5,
@@ -1349,7 +1355,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
             enabled={isFocused}
             style={[
               {
-                flex: 1,
+                flex: wideHeaderFlex.right,
                 alignSelf: "stretch",
                 minHeight: 34,
               },

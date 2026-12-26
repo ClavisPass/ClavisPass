@@ -388,7 +388,7 @@ const en: TranslationSchema = {
     scanqrcode: "Scan QR Code",
     scanqrcodeSubtitle: "Connect from another device.",
     showqrcode: "Show QR Code",
-    showqrcodeSubtitle: "Show QR code for another device.",
+    showqrcodeSubtitle: "Sign in quickly on other devices.",
     manageDevices: "Manage Devices",
     manageDevicesSubtitle: "Saved and synced devices.",
     encryption: "Encryption",

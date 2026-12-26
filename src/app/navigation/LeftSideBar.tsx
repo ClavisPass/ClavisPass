@@ -7,11 +7,13 @@ import { useOnline } from "../providers/OnlineProvider";
 import AnimatedPressable from "../../shared/components/AnimatedPressable";
 import { useTranslation } from "react-i18next";
 import { emitOpenProfileMenu } from "../../infrastructure/events/profileMenuBus";
-import { TITLEBAR_HEIGHT } from "../../shared/components/titlebarMetrics";
+import {
+  SIDEBAR_WIDTH,
+  TITLEBAR_HEIGHT,
+} from "../../shared/components/titlebarMetrics";
 import { useSetting } from "../providers/SettingsProvider";
 import { resolveWindowControlsSide } from "../../infrastructure/platform/windowControls";
 
-const SIDEBAR_WIDTH = 88;
 export const sidebarWidth = SIDEBAR_WIDTH;
 const OFFLINE_BAR_HEIGHT = 24;
 

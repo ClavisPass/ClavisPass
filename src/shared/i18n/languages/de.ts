@@ -394,7 +394,7 @@ const de: TranslationSchema = {
     clearSyncDevicesAction: "Geräte leeren",
     scanqrcode: "QR-Code scannen",
     scanqrcodeSubtitle: "Schnell und sicher auf anderen Geräten anmelden.",
-    showqrcodeSubtitle: "QR-Code für andere Geräte anzeigen.",
+    showqrcodeSubtitle: "Schnell auf anderen Geräten anmelden.",
     showqrcode: "QR-Code anzeigen",
     manageDevices: "Geräte verwalten",
     encryption: "Verschlüsselung",

@@ -55,6 +55,7 @@ import {
 import {
   TITLEBAR_CONTROLS_WIDTH,
   TITLEBAR_HEIGHT,
+  getWideSearchCenterFlex,
 } from "../shared/components/titlebarMetrics";
 import { resolveWindowControlsSide } from "../infrastructure/platform/windowControls";
 import FolderModal from "../features/vault/components/modals/FolderModal";
@@ -513,6 +514,11 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
   const controlsLeft =
     resolveWindowControlsSide(windowControlsStyle) === "left";
   const wideSearchWidth = Math.min(340, Math.max(200, width * 0.32));
+  const wideHeaderFlex = getWideSearchCenterFlex(
+    Platform.OS === "web" && TITLEBAR_HEIGHT > 0 && !controlsLeft ? 104 : 0,
+    width,
+    wideSearchWidth,
+  );
 
   useEffect(() => {
     if (Platform.OS !== "web" || typeof document === "undefined") return;
@@ -1650,7 +1656,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
                       display: "flex",
                       flexDirection: "row",
                       alignItems: "center",
-                      flex: 1,
+                      flex: wideHeaderFlex.left,
                       minWidth: 0,
                       position: "relative",
                       zIndex: 5,
@@ -1717,7 +1723,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ route, navigation }) => {
                   enabled={isFocused}
                   style={[
                     {
-                      flex: 1,
+                      flex: wideHeaderFlex.right,
                       alignSelf: "stretch",
                       minHeight: 34,
                     },

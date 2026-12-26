@@ -19,7 +19,11 @@ import Animated, {
 
 import { useTheme } from "../../app/providers/ThemeProvider";
 import { useSetting } from "../../app/providers/SettingsProvider";
-import { TITLEBAR_CONTROLS_WIDTH, TITLEBAR_HEIGHT } from "./titlebarMetrics";
+import {
+  getWideSearchCenterFlex,
+  TITLEBAR_CONTROLS_WIDTH,
+  TITLEBAR_HEIGHT,
+} from "./titlebarMetrics";
 import { resolveWindowControlsSide } from "../../infrastructure/platform/windowControls";
 import SearchInput from "./SearchInput";
 import { getGlassChromeStyle } from "../ui/glass";
@@ -121,6 +125,12 @@ export default function SearchHeader({
     resolveWindowControlsSide(windowControlsStyle) === "left";
   const wideSearchWidth = Math.min(340, Math.max(200, width * 0.32));
   const glassChromeStyle = getGlassChromeStyle(darkmode);
+
+  const wideFlex = getWideSearchCenterFlex(
+    Platform.OS === "web" && TITLEBAR_HEIGHT > 0 && !controlsLeft ? 104 : 0,
+    width,
+    wideSearchWidth,
+  );
 
   useEffect(() => {
     if (!isCompactHeader) {
@@ -353,7 +363,7 @@ export default function SearchHeader({
                 display: "flex",
                 flexDirection: "row",
                 alignItems: "center",
-                flex: 1,
+                flex: wideFlex.left,
                 minWidth: 0,
                 position: "relative",
                 zIndex: 5,
@@ -450,7 +460,7 @@ export default function SearchHeader({
             enabled={isFocused}
             style={[
               {
-                flex: 1,
+                flex: wideFlex.right,
                 alignSelf: "stretch",
                 minHeight: 34,
               },

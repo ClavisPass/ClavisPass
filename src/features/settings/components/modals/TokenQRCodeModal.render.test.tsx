@@ -16,7 +16,6 @@ describe("TokenQRCodeModal rendering", () => {
       <TokenQRCodeModal visible setVisible={vi.fn()} />,
     );
 
-    expect(textContent(renderer)).toContain("settings:showqrcode");
     expect(textContent(renderer)).toContain("settings:scanqrcode");
     expect(textContent(renderer)).toContain("Dropbox");
   });

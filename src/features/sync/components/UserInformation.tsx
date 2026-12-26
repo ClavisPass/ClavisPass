@@ -376,7 +376,7 @@ function UserInformation(props: Props) {
             onDismiss={() => setProviderModalVisible(false)}
           >
             <ModalSurface width={340} padded={false}>
-              <View style={{ overflow: "hidden", borderRadius: 12 }}>
+              <View style={{ overflow: "hidden", borderRadius: 12, margin: 8 }}>
                 {Platform.OS === "web" ? (
                   <>
                     <LocalFileLoginButton />
