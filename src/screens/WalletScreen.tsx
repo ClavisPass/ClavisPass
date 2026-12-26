@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Platform, ScrollView, View } from "react-native";
-import { Text } from "react-native-paper";
+import { Button, Text } from "react-native-paper";
 import { FlashList } from "@shopify/flash-list";
 import { CommonActions, useNavigation } from "@react-navigation/native";
 import type { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
@@ -20,6 +20,7 @@ import { orderPinnedFirst } from "../features/vault/utils/pinnedEntries";
 import { SCROLLBAR_CONTENT_GAP, getScreenContentStyle } from "../shared/ui/glass";
 import { useTheme } from "../app/providers/ThemeProvider";
 import { useVault } from "../app/providers/VaultProvider";
+import AppIcon from "../shared/components/icons/AppIcon";
 import type { AppTabsParamList } from "../app/navigation/model/types";
 
 type TotpEntry = { key: string; item: ValuesType; value: string };
@@ -205,16 +206,16 @@ function WalletScreen() {
     paddingBottom: 16,
   };
 
-  const empty = (message: string) => (
-    <View style={{ padding: 16, alignItems: "center" }}>
-      <Text
-        variant="bodyMedium"
-        style={{ color: theme.colors.onSurfaceVariant, textAlign: "center" }}
-      >
-        {message}
-      </Text>
-    </View>
-  );
+  const openAddEntry = useCallback(() => {
+    tabNav.dispatch(
+      CommonActions.navigate({
+        name: "HomeStack",
+        params: { screen: "Home", params: { triggerAdd: Date.now() } },
+      }),
+    );
+  }, [tabNav]);
+
+  const hasAnyEntries = totpEntries.length > 0 || cardEntries.length > 0;
 
   const sectionTitle = (label: string, count: number) => (
     <Text
@@ -248,6 +249,39 @@ function WalletScreen() {
           ...screenContentStyle,
         }}
       >
+        {!hasAnyEntries ? (
+          <View
+            style={{
+              flex: 1,
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 16,
+              gap: 16,
+            }}
+          >
+            <Text
+              variant="bodyMedium"
+              style={{
+                color: theme.colors.onSurfaceVariant,
+                textAlign: "center",
+                maxWidth: 360,
+              }}
+            >
+              {query ? t("tools:walletNoResults") : t("tools:walletEmptyAll")}
+            </Text>
+            {!query ? (
+              <Button
+                mode="contained"
+                icon={({ size }) => (
+                  <AppIcon name="plus" size={size} color={theme.colors.onPrimary} />
+                )}
+                onPress={openAddEntry}
+              >
+                {t("tools:walletAddEntry")}
+              </Button>
+            ) : null}
+          </View>
+        ) : (
         <FlashList
           data={totpEntries}
           keyExtractor={(entry) => entry.key}
@@ -279,10 +313,11 @@ function WalletScreen() {
                   </HorizontalCardStrip>
                 </View>
               ) : null}
-              {sectionTitle(t("tools:walletTwoFactor"), totpEntries.length)}
+              {totpEntries.length > 0
+                ? sectionTitle(t("tools:walletTwoFactor"), totpEntries.length)
+                : null}
             </View>
           }
-          ListEmptyComponent={empty(t("tools:walletEmptyTwoFactor"))}
           renderItem={({ item, index }) => (
             <TotpItem
               value={item.value}
@@ -294,6 +329,7 @@ function WalletScreen() {
             />
           )}
         />
+        )}
       </View>
     </AnimatedContainer>
   );

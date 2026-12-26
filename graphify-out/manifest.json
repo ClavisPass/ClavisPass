@@ -2886,9 +2886,9 @@
     "semantic_hash": "f8ba37e05d95b36f88857664ece74d7d"
   },
   "src/shared/i18n/TranslationSchema.ts": {
-    "mtime": 1798069509.0709438,
-    "seen": 1798069933.2839377,
-    "ast_hash": "1f5fe4761acb6ceb7a701db44ddd1822",
+    "mtime": 1798320319.8712323,
+    "seen": 1798320393.6361785,
+    "ast_hash": "0183f81d67fca1b59f23c52e91186203",
     "semantic_hash": ""
   },
   "src/shared/i18n/index.ts": {
@@ -2898,15 +2898,15 @@
     "semantic_hash": ""
   },
   "src/shared/i18n/languages/de.ts": {
-    "mtime": 1798297388.9951706,
-    "seen": 1798304576.827686,
-    "ast_hash": "e2a50a2a70e4a093c4b4e99da3b46292",
+    "mtime": 1798320319.8722343,
+    "seen": 1798320393.6361785,
+    "ast_hash": "a1e6a973eeb02eb1d6bc46a305fd4830",
     "semantic_hash": ""
   },
   "src/shared/i18n/languages/en.ts": {
-    "mtime": 1798297389.4558568,
-    "seen": 1798304576.827686,
-    "ast_hash": "0960e9bf89a348824426556630a41658",
+    "mtime": 1798320319.8732326,
+    "seen": 1798320393.6361785,
+    "ast_hash": "84bbce1ef01a912182f7223dd76b5c37",
     "semantic_hash": ""
   },
   "src/shared/i18n/types.ts": {
@@ -4176,9 +4176,9 @@
     "semantic_hash": ""
   },
   "src/screens/WalletScreen.tsx": {
-    "mtime": 1798299163.489687,
-    "seen": 1798304576.827686,
-    "ast_hash": "351aa9b9a8989167f92883453658c15f",
+    "mtime": 1798320358.489557,
+    "seen": 1798320393.6361785,
+    "ast_hash": "badf0d5b313749fffa5ad2f7852499cd",
     "semantic_hash": ""
   }
 }

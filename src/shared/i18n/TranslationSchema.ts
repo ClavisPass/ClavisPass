@@ -869,6 +869,9 @@ export type TranslationSchema = {
     walletSearch: string;
     walletEmptyTwoFactor: string;
     walletEmptyCards: string;
+    walletEmptyAll: string;
+    walletAddEntry: string;
+    walletNoResults: string;
     accountNotConnected: string;
     inputLabel: string;
     outputLabel: string;
