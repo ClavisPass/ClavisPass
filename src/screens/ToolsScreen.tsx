@@ -18,6 +18,12 @@ function ToolsScreen({ navigation }: ToolsScreenProps) {
       description: t("tools:passwordGeneratorDescription"),
     },
     {
+      key: "QrGenerator" as const,
+      icon: "qrcode",
+      title: t("tools:qrGenerator"),
+      description: t("tools:qrGeneratorDescription"),
+    },
+    {
       key: "KeyGenerator" as const,
       icon: "key-outline",
       title: t("tools:keyGenerator"),
@@ -40,12 +46,6 @@ function ToolsScreen({ navigation }: ToolsScreenProps) {
       icon: "timer-outline",
       title: t("tools:totpTester"),
       description: t("tools:totpTesterDescription"),
-    },
-    {
-      key: "QrGenerator" as const,
-      icon: "qrcode",
-      title: t("tools:qrGenerator"),
-      description: t("tools:qrGeneratorDescription"),
     },
   ];
 

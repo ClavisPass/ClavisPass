@@ -60,7 +60,15 @@ export async function getPwnedCountForPassword(
     );
   }
 
-  return requestCache.get(sha1)!;
+  const pending = requestCache.get(sha1)!;
+  // Failed lookups (offline, rate limit) must not stay cached, otherwise a retry
+  // would keep returning "unknown".
+  void pending.then((count) => {
+    if (count === null && requestCache.get(sha1) === pending) {
+      requestCache.delete(sha1);
+    }
+  });
+  return pending;
 }
 
 export async function getPwnedCountsForPasswords(

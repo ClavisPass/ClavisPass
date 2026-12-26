@@ -61,6 +61,7 @@ import ModulesEnum from "../features/vault/model/ModulesEnum";
 import WifiModuleType from "../features/vault/model/modules/WifiModuleType";
 import { SecurityStackParamList } from "../app/navigation/model/types";
 import { FiltersNarrow } from "../features/analysis/components/Filter";
+import { filterValuesWithNonEmptySecrets } from "../features/analysis/utils/filterSecretValues";
 
 type AnalysisScreenProps = NativeStackScreenProps<
   SecurityStackParamList,
@@ -80,31 +81,6 @@ type FilterItem = { key: string; title: string };
 type Severity = "Critical" | "High" | "Medium" | "Low" | "OK";
 
 const GAP = 8;
-
-function filterValuesWithNonEmptySecrets(values: any[]) {
-  const out: any[] = [];
-
-  for (const v of values ?? []) {
-    if (!v?.modules || !Array.isArray(v.modules)) continue;
-
-    const keptModules = v.modules.filter((m: any) => {
-      const isPwd = m?.module === ModulesEnum.PASSWORD;
-      const isWifi = m?.module === ModulesEnum.WIFI;
-      if (!isPwd && !isWifi) return false;
-
-      const secret = isPwd
-        ? String((m as any)?.value ?? "")
-        : String(((m as WifiModuleType)?.value ?? ""));
-
-      return secret.trim().length > 0;
-    });
-
-    if (keptModules.length === 0) continue;
-    out.push({ ...v, modules: keptModules });
-  }
-
-  return out;
-}
 
 function getItemRisk(it: any) {
   const flags = it?.flags ?? {};
@@ -177,7 +153,10 @@ function riskProgress(weight: number) {
   return Math.min(1, Math.max(0, weight / 100));
 }
 
-const AnalysisScreen: React.FC<AnalysisScreenProps> = ({ navigation }) => {
+const AnalysisScreen: React.FC<AnalysisScreenProps> = ({
+  navigation,
+  route,
+}) => {
   const vault = useVault();
   const { getMaster } = useAuthMaster();
   const { isCloudOnline } = useOnline();
@@ -197,9 +176,24 @@ const AnalysisScreen: React.FC<AnalysisScreenProps> = ({ navigation }) => {
 
   const [cache, setCache] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState<AnalysisTab>("quality");
-  const [qualityBucket, setQualityBucket] = useState<QualityBucket>("all");
-  const [riskBucket, setRiskBucket] = useState<RiskBucket>("itemsToFix");
+  const [activeTab, setActiveTab] = useState<AnalysisTab>(
+    route.params?.tab ?? "quality",
+  );
+  const [qualityBucket, setQualityBucket] = useState<QualityBucket>(
+    route.params?.qualityBucket ?? "all",
+  );
+  const [riskBucket, setRiskBucket] = useState<RiskBucket>(
+    route.params?.riskBucket ?? "itemsToFix",
+  );
+
+  // Dashboard shortcuts can re-target a screen that is already mounted.
+  useEffect(() => {
+    const params = route.params;
+    if (!params) return;
+    if (params.tab) setActiveTab(params.tab);
+    if (params.qualityBucket) setQualityBucket(params.qualityBucket);
+    if (params.riskBucket) setRiskBucket(params.riskBucket);
+  }, [route.params]);
   const [searchQuery, setSearchQuery] = useState("");
   const [appliedQuery, setAppliedQuery] = useState("");
   const [filterHeight, setFilterHeight] = useState(32);

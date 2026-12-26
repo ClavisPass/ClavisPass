@@ -59,7 +59,19 @@ export type HomeStackParamList = {
 
 export type SecurityStackParamList = {
   Security: undefined;
-  Analysis: undefined;
+  Analysis:
+    | {
+        tab?: "quality" | "risk";
+        riskBucket?:
+          | "all"
+          | "itemsToFix"
+          | "compromised"
+          | "reused"
+          | "weak"
+          | "similar";
+        qualityBucket?: "all" | "strong" | "medium" | "weak";
+      }
+    | undefined;
   AnalysisDetail: { ref: AnalysisRef };
   Identities: undefined;
   IdentityDetail: { identityId: string };

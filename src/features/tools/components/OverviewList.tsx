@@ -44,6 +44,9 @@ function OverviewList<K extends string>({ title, entries, onOpen }: Props<K>) {
       >
         <ScrollView
           contentContainerStyle={{
+            // SettingsItem hat marginVertical 4; der erste Eintrag soll
+            // genau 8px unter dem Header starten (Container-Padding).
+            marginTop: -4,
             paddingBottom: 16,
             paddingRight: 8,
             maxWidth: width > 900 ? 720 : undefined,

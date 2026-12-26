@@ -872,6 +872,18 @@ export type TranslationSchema = {
     walletEmptyAll: string;
     walletAddEntry: string;
     walletNoResults: string;
+    security_excellent: string;
+    security_good: string;
+    security_fair: string;
+    security_poor: string;
+    securityAllGood: string;
+    securityNeedsAttention: string;
+    securityEmpty: string;
+    securityFixTitle: string;
+    securityLeakCheckRun: string;
+    securityLeakCheckHint: string;
+    securityLeakCheckFailed: string;
+    securityMore: string;
     accountNotConnected: string;
     inputLabel: string;
     outputLabel: string;
