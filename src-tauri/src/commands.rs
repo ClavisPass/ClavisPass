@@ -183,6 +183,8 @@ use windows::Win32::Foundation::{HANDLE, HWND};
 use windows::Win32::System::DataExchange::{
     CloseClipboard,
     EmptyClipboard,
+    GetClipboardData,
+    IsClipboardFormatAvailable,
     OpenClipboard,
     SetClipboardData,
 };
@@ -695,6 +697,50 @@ pub async fn reset_window_size(app: AppHandle) -> Result<(), String> {
     win.center().map_err(|e| e.to_string())?;
 
     Ok(())
+}
+
+/// Reads the clipboard text natively. Using `navigator.clipboard.readText()` in the
+/// WebView makes Edge WebView2 show a "wants to view clipboard" permission prompt.
+/// Returns `None` when the clipboard holds no text.
+#[tauri::command]
+pub async fn read_clipboard_text() -> Result<Option<String>, String> {
+    #[cfg(target_os = "windows")]
+    {
+        use windows::Win32::Foundation::HGLOBAL;
+
+        unsafe {
+            if IsClipboardFormatAvailable(CF_UNICODETEXT_FORMAT).is_err() {
+                return Ok(None);
+            }
+
+            OpenClipboard(None).map_err(|e| e.to_string())?;
+
+            let result = (|| -> Result<Option<String>, String> {
+                let handle = GetClipboardData(CF_UNICODETEXT_FORMAT).map_err(|e| e.to_string())?;
+                let memory = HGLOBAL(handle.0);
+                let ptr = GlobalLock(memory) as *const u16;
+                if ptr.is_null() {
+                    return Ok(None);
+                }
+
+                let mut len = 0usize;
+                while *ptr.add(len) != 0 {
+                    len += 1;
+                }
+                let text = String::from_utf16_lossy(std::slice::from_raw_parts(ptr, len));
+                let _ = GlobalUnlock(memory);
+                Ok(Some(text))
+            })();
+
+            let _ = CloseClipboard();
+            return result;
+        }
+    }
+
+    #[cfg(not(target_os = "windows"))]
+    {
+        Err("Clipboard read command not implemented for this platform".to_string())
+    }
 }
 
 #[tauri::command]

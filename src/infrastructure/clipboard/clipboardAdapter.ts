@@ -54,8 +54,22 @@ export async function setClipboardText(value: string) {
   return Clipboard.setStringAsync(value);
 }
 
+async function tryTauriReadText(): Promise<string | null | undefined> {
+  try {
+    const { invoke } = await import("@tauri-apps/api/core");
+    return await invoke<string | null>("read_clipboard_text");
+  } catch {
+    return undefined;
+  }
+}
+
 export async function getClipboardText(): Promise<string | null> {
   if (isTauriEnvironment()) {
+    // Native read: navigator.clipboard.readText() triggers a WebView2 permission prompt.
+    const nativeValue = await tryTauriReadText();
+    if (nativeValue !== undefined) {
+      return nativeValue;
+    }
     const navigatorValue = await tryNavigatorReadText();
     if (navigatorValue !== null) {
       return navigatorValue;
