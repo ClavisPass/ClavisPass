@@ -21,7 +21,10 @@ import {
 } from "../../utils/entropyUi";
 import { MODULE_ICON } from "../../model/ModuleIconsEnum";
 import ModulesEnum from "../../model/ModulesEnum";
-import AppChip from "../../../../shared/components/chips/AppChip";
+import AppChip, {
+  ACTION_CHIP_STYLE,
+  ACTION_CHIP_TEXT_STYLE,
+} from "../../../../shared/components/chips/AppChip";
 
 const styles = StyleSheet.create({
   strengthContainer: {
@@ -58,10 +61,9 @@ const styles = StyleSheet.create({
     width: 40,
     marginLeft: 8,
   },
-  generatorChip: {
-    minHeight: 30,
-  },
+  generatorChip: ACTION_CHIP_STYLE,
   generatorChipText: {
+    ...ACTION_CHIP_TEXT_STYLE,
     flexShrink: 1,
   },
 });

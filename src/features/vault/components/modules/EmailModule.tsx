@@ -25,7 +25,10 @@ import AnimatedPressable from "../../../../shared/components/AnimatedPressable";
 import { useTranslation } from "react-i18next";
 import { useVault } from "../../../../app/providers/VaultProvider";
 import { MODULE_ICON } from "../../model/ModuleIconsEnum";
-import AppChip from "../../../../shared/components/chips/AppChip";
+import AppChip, {
+  ACTION_CHIP_STYLE,
+  ACTION_CHIP_TEXT_STYLE,
+} from "../../../../shared/components/chips/AppChip";
 import GeneratorModal from "../modals/GeneratorModal";
 import EmailAliasPanel from "../../../tools/components/EmailAliasPanel";
 
@@ -360,8 +363,8 @@ function EmailModule(props: EmailModuleType & Props) {
             Keyboard.dismiss();
             setGeneratorVisible(true);
           }}
-          style={{ minHeight: 30 }}
-          textStyle={{ color: theme.colors.onSurfaceVariant }}
+          style={ACTION_CHIP_STYLE}
+          textStyle={[ACTION_CHIP_TEXT_STYLE, { color: theme.colors.onSurfaceVariant }]}
         >
           {t("common:generateEmailAlias")}
         </AppChip>

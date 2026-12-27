@@ -10,7 +10,10 @@ import identifyKeyType from "../../utils/regex/identifyKeyType";
 import { useTranslation } from "react-i18next";
 import ModulesEnum from "../../model/ModulesEnum";
 import { MODULE_ICON } from "../../model/ModuleIconsEnum";
-import AppChip from "../../../../shared/components/chips/AppChip";
+import AppChip, {
+  ACTION_CHIP_STYLE,
+  ACTION_CHIP_TEXT_STYLE,
+} from "../../../../shared/components/chips/AppChip";
 import KeyGeneratorModal from "../modals/KeyGeneratorModal";
 
 function KeyModule(props: KeyModuleType & Props) {
@@ -77,8 +80,11 @@ function KeyModule(props: KeyModuleType & Props) {
             Keyboard.dismiss();
             setGeneratorVisible(true);
           }}
-          style={{ minHeight: 30 }}
-          textStyle={{ flexShrink: 1, color: theme.colors.onSurfaceVariant }}
+          style={ACTION_CHIP_STYLE}
+          textStyle={[
+            ACTION_CHIP_TEXT_STYLE,
+            { flexShrink: 1, color: theme.colors.onSurfaceVariant },
+          ]}
         >
           {t("tools:keyGenerator")}
         </AppChip>

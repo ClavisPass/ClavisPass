@@ -11,7 +11,10 @@ import { useTheme } from "../../../../app/providers/ThemeProvider";
 import { useTranslation } from "react-i18next";
 import { MODULE_ICON } from "../../model/ModuleIconsEnum";
 import ModulesEnum from "../../model/ModulesEnum";
-import AppChip from "../../../../shared/components/chips/AppChip";
+import AppChip, {
+  ACTION_CHIP_STYLE,
+  ACTION_CHIP_TEXT_STYLE,
+} from "../../../../shared/components/chips/AppChip";
 import GeneratorModal from "../modals/GeneratorModal";
 import UsernameGeneratorPanel from "../../../tools/components/UsernameGeneratorPanel";
 
@@ -70,8 +73,8 @@ function UsernameModule(props: UsernameModuleType & Props) {
             Keyboard.dismiss();
             setGeneratorVisible(true);
           }}
-          style={{ minHeight: 30 }}
-          textStyle={{ color: theme.colors.onSurfaceVariant }}
+          style={ACTION_CHIP_STYLE}
+          textStyle={[ACTION_CHIP_TEXT_STYLE, { color: theme.colors.onSurfaceVariant }]}
         >
           {t("common:generateUsername")}
         </AppChip>

@@ -1,7 +1,10 @@
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 
-import AppChip from "../../../../shared/components/chips/AppChip";
+import AppChip, {
+  ACTION_CHIP_STYLE,
+  ACTION_CHIP_TEXT_STYLE,
+} from "../../../../shared/components/chips/AppChip";
 import { useTheme } from "../../../../app/providers/ThemeProvider";
 
 type Props = {
@@ -22,8 +25,8 @@ function UseGeneratedButton({ onPress, disabled }: Props) {
         icon="check"
         onPress={onPress}
         disabled={disabled}
-        style={{ minHeight: 30 }}
-        textStyle={{ color: theme.colors.primary }}
+        style={ACTION_CHIP_STYLE}
+        textStyle={[ACTION_CHIP_TEXT_STYLE, { color: theme.colors.primary }]}
       >
         {t("common:use")}
       </AppChip>

@@ -67,7 +67,10 @@ import AdaptiveMenu, {
   AdaptiveMenuItem,
 } from "../shared/components/menus/AdaptiveMenu";
 import AppTooltip from "../shared/components/tooltips/AppTooltip";
-import AppChip from "../shared/components/chips/AppChip";
+import AppChip, {
+  ACTION_CHIP_STYLE,
+  ACTION_CHIP_TEXT_STYLE,
+} from "../shared/components/chips/AppChip";
 import AppIcon from "../shared/components/icons/AppIcon";
 import PerfProfiler from "../shared/performance/PerfProfiler";
 import AnimatedPressable from "../shared/components/AnimatedPressable";
@@ -916,15 +919,8 @@ const EditScreen: React.FC<EditScreenProps> = ({ route, navigation }) => {
     };
   }, [actionChipViewportWidth, actionChipWidths, editToolbarActions]);
 
-  const actionChipStyle = {
-    height: 30,
-    borderRadius: 12,
-  };
-
-  const actionChipTextStyle = {
-    fontSize: 12,
-    lineHeight: 16,
-  };
+  const actionChipStyle = ACTION_CHIP_STYLE;
+  const actionChipTextStyle = ACTION_CHIP_TEXT_STYLE;
 
   const openOverflowMenu = () => {
     if (Platform.OS !== "web") {

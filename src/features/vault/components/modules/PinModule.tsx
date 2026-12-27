@@ -10,7 +10,10 @@ import { MODULE_ICON } from "../../model/ModuleIconsEnum";
 import ModuleContainer from "../ModuleContainer";
 import CopyToClipboard from "../../../../shared/components/buttons/CopyToClipboard";
 import { useTheme } from "../../../../app/providers/ThemeProvider";
-import AppChip from "../../../../shared/components/chips/AppChip";
+import AppChip, {
+  ACTION_CHIP_STYLE,
+  ACTION_CHIP_TEXT_STYLE,
+} from "../../../../shared/components/chips/AppChip";
 import GeneratorModal from "../modals/GeneratorModal";
 import PinGeneratorPanel from "../../../tools/components/PinGeneratorPanel";
 import { useExclusiveSecretReveal } from "../../../../shared/hooks/useExclusiveSecretReveal";
@@ -89,8 +92,8 @@ function PinModule(props: PinModuleType & Props) {
             Keyboard.dismiss();
             setGeneratorVisible(true);
           }}
-          style={{ minHeight: 30 }}
-          textStyle={{ color: theme.colors.onSurfaceVariant }}
+          style={ACTION_CHIP_STYLE}
+          textStyle={[ACTION_CHIP_TEXT_STYLE, { color: theme.colors.onSurfaceVariant }]}
         >
           {t("common:generatePin")}
         </AppChip>

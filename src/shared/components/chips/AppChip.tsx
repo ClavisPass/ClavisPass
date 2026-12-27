@@ -40,6 +40,17 @@ const styles = StyleSheet.create({
   },
 });
 
+/** Size of the compact action chips (edit screen toolbar, generator chips). */
+export const ACTION_CHIP_STYLE = {
+  height: 30,
+  borderRadius: 12,
+} as const;
+
+export const ACTION_CHIP_TEXT_STYLE = {
+  fontSize: 12,
+  lineHeight: 16,
+} as const;
+
 function normalizeIcon(icon: IconSource): IconSource {
   if (typeof icon !== "string") return icon;
 

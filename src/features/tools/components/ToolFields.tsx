@@ -3,7 +3,10 @@ import { Platform, View } from "react-native";
 import { Button, Switch, Text, TextInput } from "react-native-paper";
 
 import CopyToClipboard from "../../../shared/components/buttons/CopyToClipboard";
-import AppChip from "../../../shared/components/chips/AppChip";
+import AppChip, {
+  ACTION_CHIP_STYLE,
+  ACTION_CHIP_TEXT_STYLE,
+} from "../../../shared/components/chips/AppChip";
 import { useTheme } from "../../../app/providers/ThemeProvider";
 
 const monospace =
@@ -238,7 +241,8 @@ export function ToolButton({
           icon={icon}
           onPress={onPress}
           disabled={disabled || loading}
-          style={{ minHeight: 30 }}
+          style={ACTION_CHIP_STYLE}
+          textStyle={ACTION_CHIP_TEXT_STYLE}
         >
           {children}
         </AppChip>
