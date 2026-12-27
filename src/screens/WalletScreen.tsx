@@ -2,7 +2,11 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Platform, ScrollView, View } from "react-native";
 import { Button, Text } from "react-native-paper";
 import { FlashList } from "@shopify/flash-list";
-import { CommonActions, useNavigation } from "@react-navigation/native";
+import {
+  CommonActions,
+  useNavigation,
+  useScrollToTop,
+} from "@react-navigation/native";
 import type { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
 import { useTranslation } from "react-i18next";
 
@@ -108,6 +112,13 @@ function WalletScreen() {
   const vault = useVault();
   const tabNav = useNavigation<BottomTabNavigationProp<AppTabsParamList>>();
   const [searchQuery, setSearchQuery] = useState("");
+  const listRef = useRef<any>(null);
+  useScrollToTop(
+    useRef({
+      scrollToTop: () =>
+        listRef.current?.scrollToOffset?.({ offset: 0, animated: true }),
+    }),
+  );
   const [dismissCompactSearchSignal, setDismissCompactSearchSignal] =
     useState(0);
   const dismissCompactSearchIfEmpty = useCallback(() => {
@@ -291,6 +302,7 @@ function WalletScreen() {
           </View>
         ) : (
         <FlashList
+          ref={listRef}
           data={totpEntries}
           keyExtractor={(entry) => entry.key}
           contentContainerStyle={listContentStyle}

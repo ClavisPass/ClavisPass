@@ -1,6 +1,7 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useRef } from "react";
 import { ScrollView, View, useWindowDimensions } from "react-native";
 import { ActivityIndicator, Text } from "react-native-paper";
+import { useScrollToTop } from "@react-navigation/native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useTranslation } from "react-i18next";
 
@@ -32,6 +33,8 @@ const GAP = 8;
 const SECTION_GAP = 8;
 
 function SecurityScreen({ navigation }: SecurityScreenProps) {
+  const scrollRef = useRef<ScrollView>(null);
+  useScrollToTop(scrollRef);
   const { t } = useTranslation();
   const { theme, darkmode } = useTheme();
   const { width } = useWindowDimensions();
@@ -210,6 +213,7 @@ function SecurityScreen({ navigation }: SecurityScreenProps) {
         }}
       >
         <ScrollView
+          ref={scrollRef}
           contentContainerStyle={{
             paddingBottom: 16,
             paddingRight: 8,

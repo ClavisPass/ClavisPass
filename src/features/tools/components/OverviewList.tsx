@@ -1,4 +1,5 @@
-import React, { ReactNode, useCallback, useState } from "react";
+import React, { ReactNode, useCallback, useRef, useState } from "react";
+import { useScrollToTop } from "@react-navigation/native";
 import { ScrollView, View, useWindowDimensions } from "react-native";
 import { NestableScrollContainer } from "react-native-draggable-flatlist";
 
@@ -54,6 +55,12 @@ function OverviewList<K extends string>({
 }: Props<K>) {
   const { theme, darkmode } = useTheme();
   const { width } = useWindowDimensions();
+  const scrollRef = useRef<any>(null);
+  useScrollToTop(
+    useRef({
+      scrollToTop: () => scrollRef.current?.scrollTo?.({ y: 0, animated: true }),
+    }),
+  );
   const [dismissSignal, setDismissSignal] = useState(0);
   const dismissSearchIfEmpty = useCallback(() => {
     setDismissSignal((current) => current + 1);
@@ -94,6 +101,7 @@ function OverviewList<K extends string>({
         }}
       >
         <Scroll
+          ref={scrollRef}
           contentContainerStyle={{
             // SettingsItem hat marginVertical 4; der erste Eintrag soll
             // genau 8px unter dem Header starten (Container-Padding).
