@@ -26,6 +26,8 @@ export const TOOL_KEYS = [
 export type ToolKey = (typeof TOOL_KEYS)[number];
 
 export type ToolDefinition = {
+  /** Extra search terms (normalized, lowercase, no umlauts) in German and English. */
+  keywords: string[];
   /** Icon name of the overview entry. */
   icon: string;
   /** Translation key in the `tools` namespace; the description is `<key>Description`. */
@@ -33,23 +35,23 @@ export type ToolDefinition = {
 };
 
 export const TOOL_DEFINITIONS: Record<ToolKey, ToolDefinition> = {
-  PasswordGenerator: { icon: "key-variant", i18nKey: "passwordGenerator" },
-  QrGenerator: { icon: "qrcode", i18nKey: "qrGenerator" },
-  KeyGenerator: { icon: "key-outline", i18nKey: "keyGenerator" },
-  HashCalculator: { icon: "pound", i18nKey: "hashCalculator" },
-  Converter: { icon: "swap-horizontal", i18nKey: "converter" },
-  TotpTester: { icon: "timer-outline", i18nKey: "totpTester" },
-  PasswordStrength: { icon: "shield-search", i18nKey: "passwordStrength" },
-  LeakCheck: { icon: "database-search-outline", i18nKey: "leakCheck" },
-  PolicyChecker: { icon: "clipboard-check-outline", i18nKey: "policyChecker" },
-  TextEncrypt: { icon: "lock-outline", i18nKey: "textEncrypt" },
-  TotpSecretGenerator: { icon: "cellphone-key", i18nKey: "totpSecretGenerator" },
-  PinGenerator: { icon: "dialpad", i18nKey: "pinGenerator" },
-  RandomGenerator: { icon: "dice-multiple-outline", i18nKey: "randomGenerator" },
-  UsernameGenerator: { icon: "account-outline", i18nKey: "usernameGenerator" },
-  EmailAlias: { icon: "at", i18nKey: "emailAlias" },
-  JwtDecoder: { icon: "code-json", i18nKey: "jwtDecoder" },
-  FileHash: { icon: "file-check-outline", i18nKey: "fileHash" },
+  PasswordGenerator: { keywords: ["passwort", "password", "generator", "zufall", "random", "passphrase"], icon: "key-variant", i18nKey: "passwordGenerator" },
+  QrGenerator: { keywords: ["qr", "code", "wlan", "wifi", "link"], icon: "qrcode", i18nKey: "qrGenerator" },
+  KeyGenerator: { keywords: ["key", "schluessel", "api", "token", "secret", "hex", "base64", "uuid"], icon: "key-outline", i18nKey: "keyGenerator" },
+  HashCalculator: { keywords: ["hash", "sha", "md5", "hmac", "pruefsumme", "checksum"], icon: "pound", i18nKey: "hashCalculator" },
+  Converter: { keywords: ["base64", "hex", "url", "kodieren", "dekodieren", "encode", "decode"], icon: "swap-horizontal", i18nKey: "converter" },
+  TotpTester: { keywords: ["totp", "otp", "2fa", "authenticator", "code", "zwei", "faktor"], icon: "timer-outline", i18nKey: "totpTester" },
+  PasswordStrength: { keywords: ["staerke", "strength", "entropie", "knacken", "crack", "bewerten"], icon: "shield-search", i18nKey: "passwordStrength" },
+  LeakCheck: { keywords: ["leak", "geleakt", "breach", "pwned", "hibp", "datenleck"], icon: "database-search-outline", i18nKey: "leakCheck" },
+  PolicyChecker: { keywords: ["richtlinie", "policy", "regeln", "vorgabe", "laenge"], icon: "clipboard-check-outline", i18nKey: "policyChecker" },
+  TextEncrypt: { keywords: ["verschluesseln", "entschluesseln", "encrypt", "decrypt", "notiz", "text"], icon: "lock-outline", i18nKey: "textEncrypt" },
+  TotpSecretGenerator: { keywords: ["totp", "secret", "otp", "2fa", "authenticator", "qr"], icon: "cellphone-key", i18nKey: "totpSecretGenerator" },
+  PinGenerator: { keywords: ["pin", "zahlencode", "code", "ziffern"], icon: "dialpad", i18nKey: "pinGenerator" },
+  RandomGenerator: { keywords: ["zufall", "random", "uuid", "guid", "zahl", "wuerfel"], icon: "dice-multiple-outline", i18nKey: "randomGenerator" },
+  UsernameGenerator: { keywords: ["benutzername", "username", "nutzername", "name"], icon: "account-outline", i18nKey: "usernameGenerator" },
+  EmailAlias: { keywords: ["email", "mail", "alias", "adresse", "plus"], icon: "at", i18nKey: "emailAlias" },
+  JwtDecoder: { keywords: ["jwt", "token", "json", "web", "decode"], icon: "code-json", i18nKey: "jwtDecoder" },
+  FileHash: { keywords: ["datei", "file", "hash", "pruefsumme", "checksum", "sha"], icon: "file-check-outline", i18nKey: "fileHash" },
 };
 
 /** Tools shown until the user customizes the toolbox. */

@@ -1184,6 +1184,8 @@ const de: TranslationSchema = {
     regenerateNew: "Neu erzeugen",
     toolsSearchHint: "Tools durchsuchen",
     toolsNoResults: "Keine Treffer.",
+    toolsActive: "In der Toolbox",
+    toolsAdd: "Zur Toolbox hinzufügen",
   },
 };
 

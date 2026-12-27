@@ -1096,6 +1096,8 @@ export type TranslationSchema = {
     regenerateNew: string;
     toolsSearchHint: string;
     toolsNoResults: string;
+    toolsActive: string;
+    toolsAdd: string;
   };
 };
 export const DEFAULT_NS = "common" as const;

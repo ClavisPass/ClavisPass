@@ -1165,6 +1165,8 @@ const en: TranslationSchema = {
     regenerateNew: "Generate new",
     toolsSearchHint: "Search tools",
     toolsNoResults: "No results.",
+    toolsActive: "In your toolbox",
+    toolsAdd: "Add to toolbox",
   },
 };
 
