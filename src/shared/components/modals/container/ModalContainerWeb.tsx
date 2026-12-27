@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useEffect, useRef } from "react";
 import { Pressable, View } from "react-native";
 import { Portal } from "react-native-paper";
 import Animated, {
@@ -9,6 +9,8 @@ import Animated, {
 } from "react-native-reanimated";
 import { useTheme } from "../../../../app/providers/ThemeProvider";
 import React from "react";
+import { useShortcut } from "../../../keyboard/useShortcut";
+import { useDialogFocus } from "../../../keyboard/useDialogFocus";
 
 type Props = {
   children: ReactNode;
@@ -20,6 +22,17 @@ type Props = {
 function ModalContainerWeb(props: Props) {
   const { theme } = useTheme();
   const opacity = useSharedValue(0);
+
+  const dialogRef = useRef<any>(null);
+  useDialogFocus(props.visible, dialogRef);
+  useShortcut("Escape", {
+    priority: 100,
+    allowInInput: true,
+    labelKey: "shortcuts:close",
+    group: "dialog",
+    enabled: () => props.visible,
+    handler: () => props.onDismiss(),
+  });
 
   const animatedOpacity = useAnimatedStyle(() => ({
     opacity: opacity.value,
@@ -70,6 +83,7 @@ function ModalContainerWeb(props: Props) {
           onPress={props.onDismiss}
         />
         <View
+          ref={dialogRef}
           style={{
             overflow: "hidden",
             backgroundColor: theme.colors?.background,

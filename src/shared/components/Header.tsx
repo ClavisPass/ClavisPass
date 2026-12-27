@@ -102,6 +102,7 @@ function Header(props: Props) {
           {props.onPress ? (
             <WindowNoDragRegion>
               <IconButton
+                {...({ dataSet: { kbdSkip: "1" } } as any)}
                 {...(Platform.OS === "web"
                   ? ({ className: "clavispass-cursor-pointer" } as any)
                   : null)}

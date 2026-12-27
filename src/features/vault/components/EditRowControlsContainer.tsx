@@ -210,6 +210,7 @@ export function EditRowControlsContainer({
           {Platform.OS === "web" ? (
             <div
               {...(webDragHandleProps ?? {})}
+              data-kbd-skip="1"
               onMouseEnter={(event) => {
                 setDragHovered(true);
                 webDragHandleProps?.onMouseEnter?.(event);
@@ -261,12 +262,16 @@ export function EditRowControlsContainer({
         </View>
       ) : null}
 
-      <View style={[{ flex: 1, paddingRight: topRightInset }, contentStyle]}>
+      <View
+        {...({ dataSet: { kbdModule: id } } as any)}
+        style={[{ flex: 1, paddingRight: topRightInset }, contentStyle]}
+      >
         {children}
       </View>
 
       {onDelete ? (
         <View
+          {...({ dataSet: { kbdAction: "remove", kbdSkip: "1" } } as any)}
           pointerEvents="box-none"
           style={{
             position: "absolute",

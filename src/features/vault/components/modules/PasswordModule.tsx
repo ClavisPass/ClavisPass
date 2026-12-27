@@ -153,6 +153,7 @@ function PasswordModule(props: PasswordModuleType & Props) {
             <View style={styles.strengthActions}>
               <AppChip
                 compact
+                kbdAction="generate"
                 onPress={() => {
                   Keyboard.dismiss();
                   setVisible(true);

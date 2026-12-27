@@ -131,6 +131,9 @@ export default function LeftSideTabBar({
           return (
             <AnimatedPressable
               key={route.key}
+              // Roving tab stop: only the active item is reachable with Tab,
+              // the others via Alt+1..4.
+              {...(isFocused ? null : ({ dataSet: { kbdSkip: "1" } } as any))}
               onPress={onPress}
               style={[
                 styles.item,
@@ -181,6 +184,7 @@ export default function LeftSideTabBar({
             <View ref={profileRef} collapsable={false}>
               <AnimatedPressable
                 key={profileRoute.key}
+                {...({ dataSet: { kbdSkip: "1" } } as any)}
                 onPress={openProfileMenu}
                 style={[
                   styles.item,

@@ -133,6 +133,7 @@ function CardItem(props: Props) {
           }}
         >
           <AnimatedPressable
+            {...({ dataSet: { kbdListItem: "1", kbdSkip: "1" } } as any)}
             key={props.key}
             style={[
               styles.header,

@@ -359,6 +359,7 @@ function EmailModule(props: EmailModuleType & Props) {
       <View style={{ flexDirection: "row" }}>
         <AppChip
           compact
+          kbdAction="generate"
           onPress={() => {
             Keyboard.dismiss();
             setGeneratorVisible(true);

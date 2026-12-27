@@ -20,6 +20,7 @@ export const resources = {
     modules: en.modules,
     moduleTemplates: en.moduleTemplates,
     tools: en.tools,
+    shortcuts: en.shortcuts,
   },
   de: {
     [DEFAULT_NS]: de.common,
@@ -36,6 +37,7 @@ export const resources = {
     modules: de.modules,
     moduleTemplates: de.moduleTemplates,
     tools: de.tools,
+    shortcuts: de.shortcuts,
   },
 } as const;
 
@@ -60,6 +62,7 @@ export async function initI18n(initialLng: keyof typeof resources) {
       "modules",
       "moduleTemplates",
       "tools",
+      "shortcuts",
     ],
     defaultNS: DEFAULT_NS,
     interpolation: { escapeValue: false },

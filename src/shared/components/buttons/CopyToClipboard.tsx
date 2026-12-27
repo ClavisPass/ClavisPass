@@ -82,6 +82,7 @@ function CopyToClipboard({
 
   return (
     <View
+      {...({ dataSet: { kbdAction: "copy" } } as any)}
       style={{
         width: buttonSize,
         height: buttonSize,

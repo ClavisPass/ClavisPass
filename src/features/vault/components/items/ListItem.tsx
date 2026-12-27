@@ -697,6 +697,7 @@ function ListItem(props: Props) {
           setDragHandlePressed(false);
           webDragHandleProps.onMouseLeave?.(event);
         }}
+        data-kbd-skip="1"
         onMouseDown={(event) => {
           setDragHandlePressed(true);
           webDragHandleProps.onMouseDown?.(event);
@@ -831,6 +832,7 @@ function ListItem(props: Props) {
       {dragDivider}
       <View style={styles.rippleClip}>
         <AnimatedPressable
+          {...({ dataSet: { kbdListItem: "1", kbdSkip: "1" } } as any)}
           key={props.key}
           disabled={props.pressDisabled}
           rippleColor={props.pressDisabled ? "transparent" : undefined}

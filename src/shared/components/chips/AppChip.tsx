@@ -12,6 +12,8 @@ type Props = Omit<React.ComponentProps<typeof Chip>, "children"> & {
   iconOnlySize?: number;
   /** Compact action size shared by the edit toolbar and the generators. */
   action?: boolean;
+  /** Marks the chip as a keyboard action target (see shared/keyboard). */
+  kbdAction?: "generate" | "copy" | "remove";
 };
 type IconSource = Props["icon"];
 
@@ -104,6 +106,7 @@ function AppChip({
   iconOnlyColor,
   iconOnlySize = 18,
   action,
+  kbdAction,
   selected,
   disabled,
   onPress,
@@ -118,6 +121,14 @@ function AppChip({
     style = [ACTION_CHIP_STYLE, style as any];
     textStyle = [ACTION_CHIP_TEXT_STYLE, textStyle as any];
     props = { ...props, compact: true };
+  }
+  const kbdDataSet = {
+    ...((props as any).dataSet ?? null),
+    ...(action || kbdAction ? { kbdSkip: "1" } : null),
+    ...(kbdAction ? { kbdAction } : null),
+  };
+  if (Object.keys(kbdDataSet).length > 0) {
+    props = { ...props, dataSet: kbdDataSet } as typeof props;
   }
 
   if (iconOnly && icon) {

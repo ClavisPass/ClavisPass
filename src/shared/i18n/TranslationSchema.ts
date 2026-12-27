@@ -845,6 +845,33 @@ export type TranslationSchema = {
     bankAccount: string;
     empty: string;
   };
+  shortcuts: {
+    title: string;
+    help: string;
+    close: string;
+    group_global: string;
+    group_edit: string;
+    group_list: string;
+    group_dialog: string;
+    save: string;
+    back: string;
+    copyField: string;
+    generate: string;
+    regenerate: string;
+    moveUp: string;
+    moveDown: string;
+    remove: string;
+    nextModule: string;
+    prevModule: string;
+    search: string;
+    listNext: string;
+    listPrev: string;
+    tab1: string;
+    tab2: string;
+    tab3: string;
+    tab4: string;
+    newEntry: string;
+  };
   tools: {
     title: string;
     passwordGenerator: string;

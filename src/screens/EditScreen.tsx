@@ -86,6 +86,11 @@ import {
 import { getItemSurfaceStyle, getScreenContentStyle } from "../shared/ui/glass";
 
 import { returnToOriginTab } from "../app/navigation/returnNavigation";
+import { useShortcut } from "../shared/keyboard/useShortcut";
+import {
+  clickNearestAction,
+  getFocusedModuleElement,
+} from "../shared/keyboard/domActions";
 
 type EditScreenProps = NativeStackScreenProps<HomeStackParamList, "Edit">;
 
@@ -376,6 +381,70 @@ const EditScreen: React.FC<EditScreenProps> = ({ route, navigation }) => {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [canRedo, canUndo, redo, undo]);
+
+  const moveFocusedModule = (direction: 1 | -1) => {
+    const moduleId = getFocusedModuleElement()?.dataset.kbdModule;
+    if (!moduleId) return false;
+    const index = value.modules.findIndex((item) => item.id === moduleId);
+    const target = index + direction;
+    if (index < 0 || target < 0 || target >= value.modules.length) return false;
+
+    const modules = [...value.modules];
+    [modules[index], modules[target]] = [modules[target], modules[index]];
+    reorderModules(modules as ModulesType);
+
+    // The row may remount: put the cursor back into the moved module.
+    setTimeout(() => {
+      const el = document.querySelector<HTMLElement>(
+        `[data-kbd-module="${moduleId}"] input, [data-kbd-module="${moduleId}"] textarea`,
+      );
+      el?.focus();
+    }, 60);
+    return true;
+  };
+
+  useShortcut("Ctrl+S", {
+    labelKey: "shortcuts:save",
+    group: "edit",
+    handler: () => {
+      if (!canUndo || value.title === "") return false;
+      saveValue();
+    },
+  });
+  useShortcut("Escape", {
+    allowInInput: true,
+    labelKey: "shortcuts:back",
+    group: "edit",
+    handler: () => {
+      if (canUndo) setDiscardChangesVisible(true);
+      else goBack();
+    },
+  });
+  useShortcut("Alt+C", {
+    labelKey: "shortcuts:copyField",
+    group: "edit",
+    handler: () => clickNearestAction("copy"),
+  });
+  useShortcut("Ctrl+G", {
+    labelKey: "shortcuts:generate",
+    group: "edit",
+    handler: () => clickNearestAction("generate"),
+  });
+  useShortcut("Alt+ArrowUp", {
+    labelKey: "shortcuts:moveUp",
+    group: "edit",
+    handler: () => moveFocusedModule(-1),
+  });
+  useShortcut("Alt+ArrowDown", {
+    labelKey: "shortcuts:moveDown",
+    group: "edit",
+    handler: () => moveFocusedModule(1),
+  });
+  useShortcut("Ctrl+Shift+Backspace", {
+    labelKey: "shortcuts:remove",
+    group: "edit",
+    handler: () => clickNearestAction("remove"),
+  });
 
   const showFastAccess = () => {
     if (
@@ -943,6 +1012,7 @@ const EditScreen: React.FC<EditScreenProps> = ({ route, navigation }) => {
     return (
       <AppChip
         key={action.key}
+        {...({ dataSet: { kbdSkip: "1" } } as any)}
         compact
         disabled={action.disabled}
         icon={
@@ -1000,6 +1070,7 @@ const EditScreen: React.FC<EditScreenProps> = ({ route, navigation }) => {
           renderActionChip(action, { measureOnly: true }),
         )}
         <AppChip
+          {...({ dataSet: { kbdSkip: "1" } } as any)}
           compact
           icon="dots-horizontal"
           onLayout={(event) => {
@@ -1015,6 +1086,7 @@ const EditScreen: React.FC<EditScreenProps> = ({ route, navigation }) => {
         </AppChip>
       </View>
       <View
+        {...({ dataSet: { kbdSkip: "1" } } as any)}
         style={{
           alignItems: "center",
           flexDirection: "row",
@@ -1027,6 +1099,7 @@ const EditScreen: React.FC<EditScreenProps> = ({ route, navigation }) => {
         {editOverflowItems.length > 0 ? (
           <View ref={moreChipRef} collapsable={false}>
             <AppChip
+              {...({ dataSet: { kbdSkip: "1" } } as any)}
               compact
               icon="dots-horizontal"
               onPress={openOverflowMenu}
@@ -1384,6 +1457,7 @@ const EditScreen: React.FC<EditScreenProps> = ({ route, navigation }) => {
         {renderEditActionChips()}
         {renderFadedModulesList()}
         <View
+          {...({ dataSet: { kbdSkip: "1" } } as any)}
           pointerEvents="box-none"
           style={[styles.editControlsOverlay, { top: editActionChipsHeight }]}
         >

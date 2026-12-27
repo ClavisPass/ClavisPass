@@ -23,6 +23,7 @@ import * as Popover from "@radix-ui/react-popover";
 
 import { useTheme } from "../../../app/providers/ThemeProvider";
 import AnimatedPressable from "../AnimatedPressable";
+import { useShortcut } from "../../keyboard/useShortcut";
 
 export type AdaptiveDropdownOption = {
   label: string;
@@ -147,6 +148,15 @@ export default function AdaptiveDropdown({
     ),
     [],
   );
+
+  useShortcut("Escape", {
+    priority: 110,
+    allowInInput: true,
+    labelKey: "shortcuts:close",
+    group: "dialog",
+    enabled: () => openWeb,
+    handler: () => setOpenWeb(false),
+  });
 
   useEffect(() => {
     if (Platform.OS !== "web" || !openWeb) return;

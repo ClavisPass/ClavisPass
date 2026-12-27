@@ -71,6 +71,7 @@ function TotpItem(props: Props) {
     >
       <Animated.View style={styles.rippleClip}>
         <AnimatedPressable
+          {...({ dataSet: { kbdListItem: "1", kbdSkip: "1" } } as any)}
           key={props.key}
           style={styles.ripple}
           onPress={props.onPress}

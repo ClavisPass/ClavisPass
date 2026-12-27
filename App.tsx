@@ -11,6 +11,7 @@ import { View } from "react-native";
 import CustomTitlebar from "./src/shared/components/CustomTitlebar";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import GlobalShortcuts from "./src/shared/components/shortcuts/GlobalShortcuts";
+import KeyboardManager from "./src/shared/keyboard/KeyboardManager";
 import { ThemeProvider } from "./src/app/providers/ThemeProvider";
 import { CloudProvider } from "./src/app/providers/CloudProvider";
 import { OnlineProvider } from "./src/app/providers/OnlineProvider";
@@ -305,6 +306,7 @@ function AppShell() {
                 }}
               >
                 <GlobalShortcuts />
+                <KeyboardManager />
                 <CustomTitlebar />
                 <AmbientBackground />
                 <NavigationContainer />

@@ -76,6 +76,7 @@ function KeyModule(props: KeyModuleType & Props) {
       >
         <AppChip
           compact
+          kbdAction="generate"
           onPress={() => {
             Keyboard.dismiss();
             setGeneratorVisible(true);

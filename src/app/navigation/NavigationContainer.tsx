@@ -22,6 +22,8 @@ import {
 
 import ProfileMenu from "./ProfileMenu";
 import { findStackBackTarget } from "./backNavigation";
+import { useShortcut } from "../../shared/keyboard/useShortcut";
+import { emitOpenAddValueRequest } from "../../infrastructure/events/openAddValueBus";
 
 const titlebarContentDragRoutes = new Set([
   "HomeStack",
@@ -82,6 +84,50 @@ function NavigationnContainer() {
     subscribeOpenAddValueRequest(openAddValue);
     return () => unsubscribeOpenAddValueRequest(openAddValue);
   }, [navigationRef]);
+
+  const goToTab = React.useCallback(
+    (name: keyof AppTabsParamList) => {
+      if (!navigationRef.isReady()) return false;
+      const routeNames = navigationRef.getRootState()?.routeNames as
+        | string[]
+        | undefined;
+      if (!routeNames?.includes(name)) return false;
+      navigationRef.navigate(name as never);
+    },
+    [navigationRef],
+  );
+  useShortcut("Alt+1", {
+    labelKey: "shortcuts:tab1",
+    group: "global",
+    handler: () => goToTab("HomeStack"),
+  });
+  useShortcut("Alt+2", {
+    labelKey: "shortcuts:tab2",
+    group: "global",
+    handler: () => goToTab("WalletStack"),
+  });
+  useShortcut("Alt+3", {
+    labelKey: "shortcuts:tab3",
+    group: "global",
+    handler: () => goToTab("SecurityStack"),
+  });
+  useShortcut("Alt+4", {
+    labelKey: "shortcuts:tab4",
+    group: "global",
+    handler: () => goToTab("ToolsStack"),
+  });
+  useShortcut("Alt+N", {
+    labelKey: "shortcuts:newEntry",
+    group: "global",
+    handler: () => {
+      if (!navigationRef.isReady()) return false;
+      const routeNames = navigationRef.getRootState()?.routeNames as
+        | string[]
+        | undefined;
+      if (!routeNames?.includes("HomeStack")) return false;
+      emitOpenAddValueRequest();
+    },
+  });
 
   // Android back: pop the inner stack first, switch tabs only afterwards.
   React.useEffect(() => {

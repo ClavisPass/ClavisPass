@@ -145,6 +145,7 @@ function SettingsItem(props: Props) {
     >
       {props.onPress ? (
         <AnimatedPressable
+          {...({ dataSet: { kbdListItem: "1", kbdSkip: "1" } } as any)}
           onPress={props.onPress}
           style={{
             cursor: "pointer",
