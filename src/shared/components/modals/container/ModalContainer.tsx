@@ -71,10 +71,11 @@ const ModalContainer = ({
           onPress={onDismiss}
           style={[styles.backdrop, { backgroundColor: backdropColor }]}
         />
+        {/* The keyboard inset is applied manually below (padding + max height).
+            KeyboardAvoidingView on top of it shifted the modal twice, pushing
+            it partly off the top of the screen. */}
         <KeyboardAvoidingView
-          enabled={avoidKeyboard}
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
-          keyboardVerticalOffset={24}
+          enabled={false}
           pointerEvents="box-none"
           style={[
             styles.contentLayer,
