@@ -28,6 +28,8 @@ export type EditRowControlsContainerProps = {
   topRightInset?: number;
   swipeActionRightInset?: number;
   swipeActionBottomInset?: number;
+  /** Tooltip of the delete button; defaults to "remove module". */
+  deleteTooltip?: string;
 };
 
 const DRAG_RAIL_WIDTH = 29;
@@ -82,6 +84,7 @@ export function EditRowControlsContainer({
   topRightInset = 0,
   swipeActionRightInset = 0,
   swipeActionBottomInset = 0,
+  deleteTooltip,
 }: EditRowControlsContainerProps) {
   const { t } = useTranslation();
   const { theme, darkmode } = useTheme();
@@ -278,7 +281,7 @@ export function EditRowControlsContainer({
           }}
         >
           <TooltipIconButton
-            tooltip={t("common:removeModule")}
+            tooltip={deleteTooltip ?? t("common:removeModule")}
             style={{ margin: 0, width: 24, height: 24 }}
             selected
             mode="contained-tonal"

@@ -1179,11 +1179,11 @@ const de: TranslationSchema = {
     toolsAvailable: "Weitere Tools",
     toolsAllAdded: "Alle Tools sind aktiv.",
     toolsEmpty: "Keine Tools aktiv. Füge unten welche hinzu.",
-    toolsMoveUp: "Nach oben",
-    toolsMoveDown: "Nach unten",
     toolsRemove: "Ausblenden",
     toolsReset: "Zurücksetzen",
     regenerateNew: "Neu erzeugen",
+    toolsSearchHint: "Tools durchsuchen",
+    toolsNoResults: "Keine Treffer.",
   },
 };
 

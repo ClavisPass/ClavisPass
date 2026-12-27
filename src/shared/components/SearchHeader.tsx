@@ -99,6 +99,8 @@ type SearchHeaderProps = {
   resetLabel?: string;
   marginBottom?: number;
   dismissCompactSearchSignal?: number;
+  /** Buttons at the right edge of the header (e.g. a customize toggle). */
+  rightActions?: React.ReactNode;
 };
 
 export default function SearchHeader({
@@ -111,6 +113,7 @@ export default function SearchHeader({
   resetLabel = "Reset",
   marginBottom = 0,
   dismissCompactSearchSignal = 0,
+  rightActions,
 }: SearchHeaderProps) {
   const { theme, darkmode } = useTheme();
   const { width } = useWindowDimensions();
@@ -435,7 +438,10 @@ export default function SearchHeader({
 
         {isCompactHeader ? (
           !searchHeaderVisible ? (
-            <WindowNoDragRegion>
+            <WindowNoDragRegion
+              style={{ flexDirection: "row", alignItems: "center" }}
+            >
+              {rightActions}
               <IconButton
                 accessibilityLabel={placeholder}
                 icon="magnify"
@@ -455,7 +461,8 @@ export default function SearchHeader({
             </WindowNoDragRegion>
           ) : null
         ) : (
-          <WindowDragRegion
+          <>
+            <WindowDragRegion
             id={`${idPrefix}-header-right-drag-region`}
             enabled={isFocused}
             style={[
@@ -466,6 +473,25 @@ export default function SearchHeader({
               },
             ]}
           />
+          {rightActions ? (
+            <WindowNoDragRegion
+              style={{
+                position: "absolute",
+                right:
+                  Platform.OS === "web" && TITLEBAR_HEIGHT > 0 && !controlsLeft
+                    ? 104
+                    : 0,
+                top: 0,
+                bottom: 0,
+                flexDirection: "row",
+                alignItems: "center",
+                zIndex: 5,
+              }}
+            >
+              {rightActions}
+            </WindowNoDragRegion>
+          ) : null}
+          </>
         )}
       </View>
     </View>

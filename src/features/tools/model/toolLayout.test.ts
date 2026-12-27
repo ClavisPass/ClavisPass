@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import {
   addTool,
   getAvailableTools,
-  moveTool,
   normalizeEnabledTools,
   removeTool,
 } from "./toolLayout";
@@ -23,17 +22,9 @@ describe("toolLayout", () => {
     expect(available).toHaveLength(TOOL_KEYS.length - 1);
   });
 
-  it("adds, removes and moves tools", () => {
+  it("adds and removes tools", () => {
     expect(addTool(["Converter"], "TotpTester")).toEqual(["Converter", "TotpTester"]);
     expect(addTool(["Converter"], "Converter")).toEqual(["Converter"]);
     expect(removeTool(["Converter", "TotpTester"], "Converter")).toEqual(["TotpTester"]);
-    expect(moveTool(["Converter", "TotpTester"], "TotpTester", -1)).toEqual([
-      "TotpTester",
-      "Converter",
-    ]);
-    expect(moveTool(["Converter", "TotpTester"], "Converter", -1)).toEqual([
-      "Converter",
-      "TotpTester",
-    ]);
   });
 });

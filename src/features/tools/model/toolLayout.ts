@@ -20,20 +20,6 @@ export function removeTool(enabled: readonly ToolKey[], key: ToolKey): ToolKey[]
   return enabled.filter((entry) => entry !== key);
 }
 
-/** Moves a tool one step up (-1) or down (+1). Out of range moves are ignored. */
-export function moveTool(
-  enabled: readonly ToolKey[],
-  key: ToolKey,
-  direction: -1 | 1,
-): ToolKey[] {
-  const from = enabled.indexOf(key);
-  const to = from + direction;
-  if (from < 0 || to < 0 || to >= enabled.length) return [...enabled];
-  const next = [...enabled];
-  [next[from], next[to]] = [next[to], next[from]];
-  return next;
-}
-
 export function getDefaultEnabledTools(): ToolKey[] {
   return [...DEFAULT_ENABLED_TOOLS];
 }

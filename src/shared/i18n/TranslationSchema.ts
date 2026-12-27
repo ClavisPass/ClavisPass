@@ -1091,11 +1091,11 @@ export type TranslationSchema = {
     toolsAvailable: string;
     toolsAllAdded: string;
     toolsEmpty: string;
-    toolsMoveUp: string;
-    toolsMoveDown: string;
     toolsRemove: string;
     toolsReset: string;
     regenerateNew: string;
+    toolsSearchHint: string;
+    toolsNoResults: string;
   };
 };
 export const DEFAULT_NS = "common" as const;

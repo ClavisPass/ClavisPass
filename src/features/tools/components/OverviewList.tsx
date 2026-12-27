@@ -1,9 +1,11 @@
 import React, { ReactNode } from "react";
 import { ScrollView, View, useWindowDimensions } from "react-native";
+import { NestableScrollContainer } from "react-native-draggable-flatlist";
 
 import AnimatedContainer from "../../../shared/components/container/AnimatedContainer";
 import FocusAwareStatusBar from "../../../shared/components/FocusAwareStatusBar";
 import Header from "../../../shared/components/Header";
+import SearchHeader from "../../../shared/components/SearchHeader";
 import SettingsItem from "../../settings/components/SettingsItem";
 import { getScreenContentStyle } from "../../../shared/ui/glass";
 import { useTheme } from "../../../app/providers/ThemeProvider";
@@ -27,6 +29,15 @@ type Props<K extends string> = {
   onOpen: (key: K) => void;
   /** Actions in the header, right aligned. */
   headerRight?: ReactNode;
+  /** Shows a search field in the header. */
+  search?: {
+    value: string;
+    onChange: (value: string) => void;
+    placeholder: string;
+    resetLabel: string;
+  };
+  /** Use a scroll container that nested draggable lists can live in (native). */
+  nestable?: boolean;
   /** Rendered below the entries inside the scroll area. */
   children?: ReactNode;
 };
@@ -37,10 +48,15 @@ function OverviewList<K extends string>({
   entries,
   onOpen,
   headerRight,
+  search,
+  nestable,
   children,
 }: Props<K>) {
   const { theme, darkmode } = useTheme();
   const { width } = useWindowDimensions();
+  const Scroll: React.ComponentType<any> = nestable
+    ? NestableScrollContainer
+    : ScrollView;
 
   return (
     <AnimatedContainer>
@@ -49,7 +65,19 @@ function OverviewList<K extends string>({
         style={darkmode ? "light" : "dark"}
         translucent
       />
-      <Header title={title}>{headerRight}</Header>
+      {search ? (
+        <SearchHeader
+          idPrefix="tools"
+          title={title}
+          placeholder={search.placeholder}
+          value={search.value}
+          onChangeText={search.onChange}
+          resetLabel={search.resetLabel}
+          rightActions={headerRight}
+        />
+      ) : (
+        <Header title={title}>{headerRight}</Header>
+      )}
       <View
         style={{
           flex: 1,
@@ -58,7 +86,7 @@ function OverviewList<K extends string>({
           ...getScreenContentStyle(theme),
         }}
       >
-        <ScrollView
+        <Scroll
           contentContainerStyle={{
             // SettingsItem hat marginVertical 4; der erste Eintrag soll
             // genau 8px unter dem Header starten (Container-Padding).
@@ -81,7 +109,7 @@ function OverviewList<K extends string>({
             </SettingsItem>
           ))}
           {children}
-        </ScrollView>
+        </Scroll>
       </View>
     </AnimatedContainer>
   );
