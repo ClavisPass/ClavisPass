@@ -356,7 +356,7 @@ function EmailModule(props: EmailModuleType & Props) {
             </View>
           </View>
         </View>
-      <View style={{ flexDirection: "row", paddingTop: 8 }}>
+      <View style={{ flexDirection: "row" }}>
         <AppChip
           compact
           onPress={() => {

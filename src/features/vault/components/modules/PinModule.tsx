@@ -85,7 +85,7 @@ function PinModule(props: PinModuleType & Props) {
         </View>
         <CopyToClipboard value={value} kind="pin" />
       </View>
-      <View style={{ flexDirection: "row", paddingTop: 8 }}>
+      <View style={{ flexDirection: "row" }}>
         <AppChip
           compact
           onPress={() => {

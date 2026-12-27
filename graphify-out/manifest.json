@@ -1440,9 +1440,9 @@
     "semantic_hash": "2ca358c88c2a0eb2f702f50a07690466"
   },
   "src/features/vault/components/modules/EmailModule.tsx": {
-    "mtime": 1798331447.917056,
-    "seen": 1798331603.4375486,
-    "ast_hash": "839e36a04b99b5dceb92de2d0ba9ab72",
+    "mtime": 1798331691.8055658,
+    "seen": 1798331727.2108464,
+    "ast_hash": "807dba5af694d675c77ce76e5f35e2d7",
     "semantic_hash": ""
   },
   "src/features/vault/components/modules/ExpiryModule.tsx": {
@@ -1518,9 +1518,9 @@
     "semantic_hash": ""
   },
   "src/features/vault/components/modules/PinModule.tsx": {
-    "mtime": 1798331447.915553,
-    "seen": 1798331603.4375486,
-    "ast_hash": "819453a47e75af8211c6d5ef3da773b4",
+    "mtime": 1798331691.7717204,
+    "seen": 1798331727.2108464,
+    "ast_hash": "6c9d449efc11fd807abbd71a86c56149",
     "semantic_hash": ""
   },
   "src/features/vault/components/modules/RecoveryCodesModule.tsx": {
@@ -1560,9 +1560,9 @@
     "semantic_hash": "3e6a539e6a61488c973b38e90724c4ca"
   },
   "src/features/vault/components/modules/UsernameModule.tsx": {
-    "mtime": 1798331447.915553,
-    "seen": 1798331603.4375486,
-    "ast_hash": "0a6160505c1c04ad0fc3fcef0b2d737a",
+    "mtime": 1798331691.7900295,
+    "seen": 1798331727.2108464,
+    "ast_hash": "bc55cd2dc67abb66c3fd92aca0fb4532",
     "semantic_hash": ""
   },
   "src/features/vault/components/modules/WifiModule.tsx": {
