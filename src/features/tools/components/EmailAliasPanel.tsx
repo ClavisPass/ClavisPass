@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 
-import { ToolButton, ToolHint, ToolInput, ToolOutput } from "./ToolFields";
+import { ToolHint, ToolInput, ToolOutput } from "./ToolFields";
 import { buildPlusAddress, generateAliasTag } from "../utils/alias";
 
 type Props = {
@@ -47,15 +47,9 @@ function EmailAliasPanel({ initialEmail = "", onChange }: Props) {
         label={t("tools:aliasPlus")}
         value={value}
         error={email && !alias.ok ? t("tools:aliasInvalidEmail") : null}
+        onRegenerate={() => setTag(generateAliasTag(label))}
+        regenerateDisabled={!alias.ok}
       />
-      <ToolButton
-        mode="contained-tonal"
-        icon="refresh"
-        onPress={() => setTag(generateAliasTag(label))}
-        disabled={!alias.ok}
-      >
-        {t("tools:regenerateNew")}
-      </ToolButton>
       <ToolHint>{t("tools:aliasHint")}</ToolHint>
     </View>
   );

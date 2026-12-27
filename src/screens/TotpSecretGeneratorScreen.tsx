@@ -46,6 +46,7 @@ function TotpSecretGeneratorScreen({ navigation }: Props) {
         label={t("tools:totpSecretSecret")}
         value={formatSecretInBlocks(secret)}
         sensitive
+        onRegenerate={() => setSecret(generateTotpSecret())}
       />
       <ToolOutput label={t("tools:totpSecretUri")} value={uri} multiline sensitive />
       <View style={{ alignItems: "center", paddingVertical: 8 }}>
@@ -61,13 +62,6 @@ function TotpSecretGeneratorScreen({ navigation }: Props) {
           <QRCode size={176} style={{ height: "auto", width: "auto" }} value={uri} />
         </View>
       </View>
-      <ToolButton
-        mode="contained-tonal"
-        icon="refresh"
-        onPress={() => setSecret(generateTotpSecret())}
-      >
-        {t("tools:regenerateNew")}
-      </ToolButton>
       <ToolHint>{t("tools:totpSecretHint")}</ToolHint>
     </ToolScreen>
   );

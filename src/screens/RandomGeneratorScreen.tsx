@@ -36,7 +36,12 @@ function RandomGeneratorScreen({ navigation }: Props) {
       title={t("tools:randomGenerator")}
       onBack={() => navigation.goBack()}
     >
-      <ToolOutput label={t("tools:randomUuid")} value={uuids.join("\n")} multiline />
+      <ToolOutput
+        label={t("tools:randomUuid")}
+        value={uuids.join("\n")}
+        multiline
+        onRegenerate={() => setUuids(generateUuids(Number(count)))}
+      />
       <ToolChipRow
         label={t("tools:randomUuidCount")}
         selected={count}
@@ -46,13 +51,6 @@ function RandomGeneratorScreen({ navigation }: Props) {
         }}
         options={COUNTS.map((value) => ({ value, label: value }))}
       />
-      <ToolButton
-        mode="contained-tonal"
-        icon="refresh"
-        onPress={() => setUuids(generateUuids(Number(count)))}
-      >
-        {t("tools:regenerateNew")}
-      </ToolButton>
 
       <ToolInput label={t("tools:randomMin")} value={min} onChangeText={setMin} keyboardType="numeric" />
       <ToolInput label={t("tools:randomMax")} value={max} onChangeText={setMax} keyboardType="numeric" />

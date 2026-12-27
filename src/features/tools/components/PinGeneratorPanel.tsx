@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 
-import { ToolButton, ToolChipRow, ToolHint, ToolOutput, ToolSwitchRow } from "./ToolFields";
+import { ToolChipRow, ToolHint, ToolOutput, ToolSwitchRow } from "./ToolFields";
 import {
   DEFAULT_PIN_LENGTH,
   MAX_PIN_LENGTH,
@@ -37,7 +37,12 @@ function PinGeneratorPanel({ onChange }: Props) {
 
   return (
     <View style={{ gap: 8 }}>
-      <ToolOutput label={t("tools:pinResult")} value={pin} sensitive />
+      <ToolOutput
+        label={t("tools:pinResult")}
+        value={pin}
+        sensitive
+        onRegenerate={() => regenerate()}
+      />
       <ToolChipRow
         label={t("tools:length")}
         selected={length}
@@ -55,9 +60,6 @@ function PinGeneratorPanel({ onChange }: Props) {
           regenerate(length, value);
         }}
       />
-      <ToolButton mode="contained-tonal" icon="refresh" onPress={() => regenerate()}>
-        {t("tools:regenerateNew")}
-      </ToolButton>
       <ToolHint>{t("tools:pinHint")}</ToolHint>
     </View>
   );

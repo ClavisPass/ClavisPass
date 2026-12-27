@@ -1,6 +1,7 @@
 import React from "react";
 import { Platform, View } from "react-native";
-import { Button, Switch, Text, TextInput } from "react-native-paper";
+import { Button, IconButton, Switch, Text, TextInput } from "react-native-paper";
+import { useTranslation } from "react-i18next";
 
 import CopyToClipboard from "../../../shared/components/buttons/CopyToClipboard";
 import AppChip, {
@@ -73,11 +74,24 @@ type OutputProps = {
   error?: string | null;
   kind?: React.ComponentProps<typeof CopyToClipboard>["kind"];
   sensitive?: boolean;
+  /** Shows a regenerate button next to the copy button. */
+  onRegenerate?: () => void;
+  regenerateDisabled?: boolean;
 };
 
 /** Read-only result field with a copy button inside the field. */
-export function ToolOutput({ label, value, multiline, error, kind, sensitive }: OutputProps) {
+export function ToolOutput({
+  label,
+  value,
+  multiline,
+  error,
+  kind,
+  sensitive,
+  onRegenerate,
+  regenerateDisabled,
+}: OutputProps) {
   const { globalStyles, theme } = useTheme();
+  const { t } = useTranslation();
   return (
     <View style={{ gap: 4 }}>
       <Text
@@ -99,11 +113,31 @@ export function ToolOutput({ label, value, multiline, error, kind, sensitive }: 
           outlineStyle={[globalStyles.outlineStyle]}
           style={[
             globalStyles.textInputStyle,
-            { minWidth: 0, paddingRight: 44, ...monospace },
+            { minWidth: 0, paddingRight: onRegenerate ? 84 : 44, ...monospace },
             multiline ? { height: undefined, minHeight: 96, paddingTop: 8 } : null,
           ]}
         />
-        <View style={{ position: "absolute", right: 4, top: multiline ? 4 : undefined }}>
+        <View
+          style={{
+            position: "absolute",
+            right: 4,
+            top: multiline ? 4 : undefined,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 4,
+          }}
+        >
+          {onRegenerate ? (
+            <IconButton
+              iconColor={theme.colors.primary}
+              icon="autorenew"
+              size={20}
+              disabled={regenerateDisabled}
+              style={{ margin: 0, borderRadius: 12 }}
+              accessibilityLabel={t("tools:regenerateNew")}
+              onPress={onRegenerate}
+            />
+          ) : null}
           <CopyToClipboard
             value={error ? "" : value}
             disabled={!!error || !value}

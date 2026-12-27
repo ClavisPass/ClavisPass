@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 
-import { ToolButton, ToolChipRow, ToolOutput } from "./ToolFields";
+import { ToolChipRow, ToolOutput } from "./ToolFields";
 import { UsernameStyle, generateUsername } from "../utils/alias";
 
 type Props = {
@@ -22,7 +22,11 @@ function UsernameGeneratorPanel({ onChange }: Props) {
 
   return (
     <View style={{ gap: 8 }}>
-      <ToolOutput label={t("tools:aliasUsername")} value={username} />
+      <ToolOutput
+        label={t("tools:aliasUsername")}
+        value={username}
+        onRegenerate={() => setUsername(generateUsername(style))}
+      />
       <ToolChipRow
         selected={style}
         onSelect={(value) => {
@@ -34,13 +38,6 @@ function UsernameGeneratorPanel({ onChange }: Props) {
           { value: "random", label: t("tools:aliasStyleRandom") },
         ]}
       />
-      <ToolButton
-        mode="contained-tonal"
-        icon="refresh"
-        onPress={() => setUsername(generateUsername(style))}
-      >
-        {t("tools:regenerateNew")}
-      </ToolButton>
     </View>
   );
 }
