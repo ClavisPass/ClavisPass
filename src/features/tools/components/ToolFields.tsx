@@ -211,7 +211,10 @@ export function ToolSwitchRow({
   );
 }
 
-/** Full width action button. */
+/**
+ * Action button. `contained` is the full width primary action; `contained-tonal`
+ * is a small chip for secondary actions like "generate new".
+ */
 export function ToolButton({
   children,
   onPress,
@@ -227,6 +230,21 @@ export function ToolButton({
   disabled?: boolean;
   mode?: "contained" | "contained-tonal" | "outlined" | "text";
 }) {
+  if (mode === "contained-tonal") {
+    return (
+      <View style={{ flexDirection: "row" }}>
+        <AppChip
+          compact
+          icon={icon}
+          onPress={onPress}
+          disabled={disabled || loading}
+          style={{ minHeight: 30 }}
+        >
+          {children}
+        </AppChip>
+      </View>
+    );
+  }
   return (
     <Button
       mode={mode}

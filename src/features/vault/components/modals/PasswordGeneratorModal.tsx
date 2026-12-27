@@ -1,12 +1,10 @@
 import { useState } from "react";
-import { Keyboard, ScrollView, View, useWindowDimensions } from "react-native";
-import { useTranslation } from "react-i18next";
+import { Keyboard, ScrollView, useWindowDimensions } from "react-native";
 
 import PasswordGeneratorPanel from "../PasswordGeneratorPanel";
 import Modal from "../../../../shared/components/modals/Modal";
 import ModalSurface from "../../../../shared/components/modals/ModalSurface";
-import { useTheme } from "../../../../app/providers/ThemeProvider";
-import Button from "../../../../shared/components/buttons/Button";
+import UseGeneratedButton from "./UseGeneratedButton";
 
 type Props = {
   visible: boolean;
@@ -22,8 +20,6 @@ const CONTENT_PADDING = 16; // padding inside the ScrollView content
 const FOOTER_HEIGHT = 60;
 
 function PasswordGeneratorModal(props: Props) {
-  const { theme } = useTheme();
-  const { t } = useTranslation();
   const { height: windowHeight } = useWindowDimensions();
   const [password, setPassword] = useState("");
 
@@ -40,18 +36,13 @@ function PasswordGeneratorModal(props: Props) {
       <ModalSurface
         width={340}
         footer={
-          <View style={{ padding: 8, alignItems: "center" }}>
-            <Button
-              maxWidth={300}
-              text={t("common:use")}
-              onPress={() => {
-                Keyboard.dismiss();
-                props.changePassword(password);
-                hideModal();
-              }}
-              color={theme.colors.primary}
-            />
-          </View>
+          <UseGeneratedButton
+            onPress={() => {
+              Keyboard.dismiss();
+              props.changePassword(password);
+              hideModal();
+            }}
+          />
         }
         separatedHeader
         padded={false}

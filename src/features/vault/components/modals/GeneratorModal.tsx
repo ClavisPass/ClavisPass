@@ -1,11 +1,9 @@
 import { ReactNode } from "react";
-import { Keyboard, ScrollView, View, useWindowDimensions } from "react-native";
-import { useTranslation } from "react-i18next";
+import { Keyboard, ScrollView, useWindowDimensions } from "react-native";
 
 import Modal from "../../../../shared/components/modals/Modal";
 import ModalSurface from "../../../../shared/components/modals/ModalSurface";
-import Button from "../../../../shared/components/buttons/Button";
-import { useTheme } from "../../../../app/providers/ThemeProvider";
+import UseGeneratedButton from "./UseGeneratedButton";
 
 type Props = {
   visible: boolean;
@@ -24,8 +22,6 @@ const FOOTER_HEIGHT = 60;
 
 /** Frame for the small generators (PIN, username, email alias) inside the vault modules. */
 function GeneratorModal({ visible, setVisible, onUse, useDisabled, children }: Props) {
-  const { theme } = useTheme();
-  const { t } = useTranslation();
   const { height: windowHeight } = useWindowDimensions();
 
   const hideModal = () => setVisible(false);
@@ -41,19 +37,14 @@ function GeneratorModal({ visible, setVisible, onUse, useDisabled, children }: P
       <ModalSurface
         width={340}
         footer={
-          <View style={{ padding: 8, alignItems: "center" }}>
-            <Button
-              maxWidth={300}
-              text={t("common:use")}
-              disabled={useDisabled}
-              onPress={() => {
-                Keyboard.dismiss();
-                onUse();
-                hideModal();
-              }}
-              color={theme.colors.primary}
-            />
-          </View>
+          <UseGeneratedButton
+            disabled={useDisabled}
+            onPress={() => {
+              Keyboard.dismiss();
+              onUse();
+              hideModal();
+            }}
+          />
         }
         separatedHeader
         padded={false}
