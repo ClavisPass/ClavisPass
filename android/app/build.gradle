@@ -110,8 +110,8 @@ android {
         applicationId androidApplicationId
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 11
-        versionName "1.9.10"
+        versionCode 12
+        versionName "1.9.11"
         resValue "string", "app_name", appDisplayName
         manifestPlaceholders = [
             appAuthScheme: appDeepLinkScheme,
