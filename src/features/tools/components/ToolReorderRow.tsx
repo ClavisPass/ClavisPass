@@ -70,7 +70,7 @@ function ToolReorderRow({ item, onDragStart, onHide }: Props) {
           icon="eye-off-outline"
           size={20}
           iconColor={theme.colors.primary}
-          style={{ margin: 0, borderRadius: 12 }}
+          style={{ margin: 0 }}
           onPress={() => onHide(item.key)}
         />
       </View>

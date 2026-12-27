@@ -221,7 +221,7 @@ function PasswordGeneratorPanel({ renderFooter, onPasswordChange }: Props) {
             iconColor={theme.colors.primary}
             icon="autorenew"
             size={20}
-            style={{ margin: 0, borderRadius: 12 }}
+            style={{ margin: 0 }}
             accessibilityLabel={t("tools:regenerate")}
             onPress={regenerate}
           />

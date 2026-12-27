@@ -133,7 +133,7 @@ export function ToolOutput({
               icon="autorenew"
               size={20}
               disabled={regenerateDisabled}
-              style={{ margin: 0, borderRadius: 12 }}
+              style={{ margin: 0 }}
               accessibilityLabel={t("tools:regenerateNew")}
               onPress={onRegenerate}
             />
@@ -144,7 +144,6 @@ export function ToolOutput({
             kind={kind}
             sensitive={sensitive}
             margin={0}
-            borderRadius={12}
           />
         </View>
       </View>

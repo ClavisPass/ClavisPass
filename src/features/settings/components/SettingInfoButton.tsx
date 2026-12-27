@@ -76,7 +76,7 @@ function SettingInfoButton({ title, body, bullets, compact }: Props) {
         size={compact ? 15 : 20}
         iconColor={theme.colors.primary}
         onPress={openInfo}
-        style={compact ? styles.compactButton : { margin: 0, borderRadius: 12 }}
+        style={compact ? styles.compactButton : { margin: 0 }}
       />
       <Modal visible={visible} onDismiss={() => setVisible(false)}>
         <View style={styles.modal}>

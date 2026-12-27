@@ -112,7 +112,7 @@ function ToolsScreen({ navigation }: ToolsScreenProps) {
         <IconButton
           icon={editing ? "check" : "tune-variant"}
           size={20}
-          style={{ margin: 0, borderRadius: 12 }}
+          style={{ margin: 0 }}
           iconColor={theme.colors.primary}
           accessibilityLabel={editing ? t("tools:toolsCustomizeDone") : t("tools:toolsCustomize")}
           onPress={() => setEditing((current) => !current)}
@@ -150,7 +150,7 @@ function ToolsScreen({ navigation }: ToolsScreenProps) {
                       icon="plus"
                       size={20}
                       iconColor={theme.colors.primary}
-                      style={{ margin: 0, borderRadius: 12 }}
+                      style={{ margin: 0 }}
                       onPress={() => setStoredTools(addTool(enabled, item.key))}
                     />
                   }
