@@ -75,6 +75,7 @@ function ConverterScreen({ navigation }: Props) {
       />
       <View style={{ flexDirection: "row", paddingHorizontal: 8 }}>
         <AppChip
+          action
           icon="swap-horizontal"
           disabled={!result.ok || !output}
           onPress={() => {

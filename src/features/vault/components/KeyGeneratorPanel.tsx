@@ -186,6 +186,7 @@ function KeyGeneratorPanel({ onKeyChange }: Props) {
       >
         {KEY_FORMATS.map((format) => (
           <AppChip
+            action
             key={format}
             selected={options.format === format}
             onPress={() => update({ format })}

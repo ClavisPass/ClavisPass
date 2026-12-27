@@ -1,7 +1,7 @@
 # Graph Report - ClavisPass  (2026-12-27)
 
 ## Corpus Check
-- 677 files · ~395,206 words
+- 677 files · ~395,253 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 36 file(s) not represented in the graph (top: .xml 11, (none) 8, .properties 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4c9bcabf`
+- Built from commit: `fa82e990`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

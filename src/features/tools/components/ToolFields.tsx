@@ -151,6 +151,7 @@ export function ToolChipRow<T extends string>({
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, paddingHorizontal: 8 }}>
         {options.map((option) => (
           <AppChip
+            action
             key={option.value}
             selected={selected === option.value}
             onPress={() => onSelect(option.value)}

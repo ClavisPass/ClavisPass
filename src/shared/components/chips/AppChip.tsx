@@ -10,6 +10,8 @@ type Props = Omit<React.ComponentProps<typeof Chip>, "children"> & {
   iconOnly?: boolean;
   iconOnlyColor?: string;
   iconOnlySize?: number;
+  /** Compact action size shared by the edit toolbar and the generators. */
+  action?: boolean;
 };
 type IconSource = Props["icon"];
 
@@ -101,6 +103,7 @@ function AppChip({
   iconOnly,
   iconOnlyColor,
   iconOnlySize = 18,
+  action,
   selected,
   disabled,
   onPress,
@@ -111,6 +114,11 @@ function AppChip({
 }: Props) {
   const { darkmode, theme } = useTheme();
   const chipLabelColor = theme.colors.onSurfaceVariant;
+  if (action) {
+    style = [ACTION_CHIP_STYLE, style as any];
+    textStyle = [ACTION_CHIP_TEXT_STYLE, textStyle as any];
+    props = { ...props, compact: true };
+  }
 
   if (iconOnly && icon) {
     const iconColor = iconOnlyColor ?? chipLabelColor;

@@ -7362,7 +7362,7 @@
       "file_type": "code",
       "norm_label": "iconsource",
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L14"
+      "source_location": "L16"
     },
     {
       "id": "src_shared_components_chips_appchip_props",
@@ -10757,7 +10757,7 @@
       "file_type": "code",
       "norm_label": "toolbutton()",
       "source_file": "src/features/tools/components/ToolFields.tsx",
-      "source_location": "L221"
+      "source_location": "L222"
     },
     {
       "id": "src_features_tools_components_toolfields_toolchiprow",
@@ -10781,7 +10781,7 @@
       "file_type": "code",
       "norm_label": "toolhint()",
       "source_file": "src/features/tools/components/ToolFields.tsx",
-      "source_location": "L167"
+      "source_location": "L168"
     },
     {
       "id": "src_features_tools_components_toolfields_toolinput",
@@ -11045,7 +11045,7 @@
       "file_type": "code",
       "norm_label": "toolswitchrow()",
       "source_file": "src/features/tools/components/ToolFields.tsx",
-      "source_location": "L189"
+      "source_location": "L190"
     },
     {
       "id": "src_features_tools_utils_passwordpolicy_checkpolicy",
@@ -21965,7 +21965,7 @@
       "file_type": "code",
       "norm_label": "appchip()",
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L97"
+      "source_location": "L99"
     },
     {
       "id": "src_shared_components_chips_appchip_getappchipsurfacestyle",
@@ -21977,7 +21977,7 @@
       "file_type": "code",
       "norm_label": "getappchipsurfacestyle()",
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L62"
+      "source_location": "L64"
     },
     {
       "id": "src_shared_components_chips_appchip_normalizeicon",
@@ -21989,7 +21989,7 @@
       "file_type": "code",
       "norm_label": "normalizeicon()",
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L54"
+      "source_location": "L56"
     },
     {
       "id": "src_shared_components_icons_appicon_appicon",
@@ -34122,7 +34122,7 @@
       "file_type": "code",
       "norm_label": "action_chip_style",
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L44"
+      "source_location": "L46"
     },
     {
       "id": "src_shared_components_chips_appchip_action_chip_text_style",
@@ -34133,7 +34133,7 @@
       "file_type": "code",
       "norm_label": "action_chip_text_style",
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L49"
+      "source_location": "L51"
     },
     {
       "id": "ref_expo_linking",
@@ -47887,7 +47887,7 @@
       "file_type": "code",
       "norm_label": "styles",
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L16"
+      "source_location": "L18"
     },
     {
       "id": "src_shared_components_icons_appicon",
@@ -62484,7 +62484,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/features/tools/components/ToolFields.tsx",
-      "source_location": "L239",
+      "source_location": "L240",
       "weight": 1.0
     },
     {
@@ -62520,7 +62520,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/features/tools/components/ToolFields.tsx",
-      "source_location": "L174",
+      "source_location": "L175",
       "weight": 1.0
     },
     {
@@ -63780,7 +63780,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/features/vault/components/KeyGeneratorPanel.tsx",
-      "source_location": "L259",
+      "source_location": "L260",
       "weight": 1.0
     },
     {
@@ -67488,7 +67488,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/features/vault/components/PasswordGeneratorPanel.tsx",
-      "source_location": "L226",
+      "source_location": "L228",
       "weight": 1.0
     },
     {
@@ -67500,7 +67500,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/features/vault/components/PasswordGeneratorPanel.tsx",
-      "source_location": "L312",
+      "source_location": "L314",
       "weight": 1.0
     },
     {
@@ -67512,7 +67512,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/features/vault/components/PasswordGeneratorPanel.tsx",
-      "source_location": "L327",
+      "source_location": "L329",
       "weight": 1.0
     },
     {
@@ -67524,7 +67524,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/features/vault/components/PasswordGeneratorPanel.tsx",
-      "source_location": "L421",
+      "source_location": "L425",
       "weight": 1.0
     },
     {
@@ -78528,7 +78528,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L112",
+      "source_location": "L115",
       "weight": 1.0
     },
     {
@@ -78540,7 +78540,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L122",
+      "source_location": "L130",
       "weight": 1.0
     },
     {
@@ -78552,7 +78552,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L141",
+      "source_location": "L149",
       "weight": 1.0
     },
     {
@@ -78564,7 +78564,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L169",
+      "source_location": "L177",
       "weight": 1.0
     },
     {
@@ -78576,7 +78576,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L58",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -180722,7 +180722,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/features/tools/components/ToolFields.tsx",
-      "source_location": "L167",
+      "source_location": "L168",
       "weight": 1.0
     },
     {
@@ -180733,7 +180733,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/features/tools/components/ToolFields.tsx",
-      "source_location": "L189",
+      "source_location": "L190",
       "weight": 1.0
     },
     {
@@ -180744,7 +180744,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/features/tools/components/ToolFields.tsx",
-      "source_location": "L221",
+      "source_location": "L222",
       "weight": 1.0
     },
     {
@@ -193185,7 +193185,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L14",
+      "source_location": "L16",
       "weight": 1.0
     },
     {
@@ -193196,7 +193196,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L16",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -193207,7 +193207,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L44",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -193218,7 +193218,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L49",
+      "source_location": "L51",
       "weight": 1.0
     },
     {
@@ -193229,7 +193229,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L54",
+      "source_location": "L56",
       "weight": 1.0
     },
     {
@@ -193240,7 +193240,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L62",
+      "source_location": "L64",
       "weight": 1.0
     },
     {
@@ -193262,7 +193262,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/shared/components/chips/AppChip.tsx",
-      "source_location": "L97",
+      "source_location": "L99",
       "weight": 1.0
     },
     {
@@ -203553,5 +203553,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "4c9bcabf288178ae2cd76da8aa0eb547e2c25725"
+  "built_at_commit": "fa82e99060dcb555123d22dcec8401398b3f3694"
 }

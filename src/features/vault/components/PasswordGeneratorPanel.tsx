@@ -175,12 +175,14 @@ function PasswordGeneratorPanel({ renderFooter, onPasswordChange }: Props) {
         }}
       >
         <AppChip
+          action
           selected={mode === "characters"}
           onPress={() => setMode("characters")}
         >
           {t("tools:modeCharacters")}
         </AppChip>
         <AppChip
+          action
           selected={mode === "passphrase"}
           onPress={() => setMode("passphrase")}
         >
@@ -338,12 +340,14 @@ function PasswordGeneratorPanel({ renderFooter, onPasswordChange }: Props) {
             </View>
             <View style={{ flexDirection: "row", gap: 8 }}>
               <AppChip
+                action
                 selected={options.symbolSet === "safe"}
                 onPress={() => update({ symbolSet: "safe" })}
               >
                 {t("tools:symbolsSafe")}
               </AppChip>
               <AppChip
+                action
                 selected={options.symbolSet === "extended"}
                 onPress={() => update({ symbolSet: "extended" })}
               >
@@ -449,6 +453,7 @@ function PasswordGeneratorPanel({ renderFooter, onPasswordChange }: Props) {
         >
           {PASSPHRASE_SEPARATORS.map((separator) => (
             <AppChip
+              action
               key={separator || "none"}
               selected={passphraseOptions.separator === separator}
               onPress={() => updatePassphrase({ separator })}
