@@ -4,7 +4,10 @@ import { Divider } from "react-native-paper";
 
 import AdaptiveMenu from "../../../../shared/components/menus/AdaptiveMenu";
 import { MenuItem } from "../../../../shared/components/menus/MenuItem";
-import AppChip from "../../../../shared/components/chips/AppChip";
+import AppChip, {
+  ACTION_CHIP_STYLE,
+  ACTION_CHIP_TEXT_STYLE,
+} from "../../../../shared/components/chips/AppChip";
 
 export type NoteSelectorOption<T extends string> = {
   label: string;
@@ -54,10 +57,11 @@ function NoteSelector<T extends string>({
   return (
     <View ref={triggerRef} collapsable={false} style={styles.selectorWrap}>
       <AppChip
-        mode="flat"
+        compact
         icon={selected?.icon}
         onPress={open}
-        style={styles.selectorChip}
+        style={[ACTION_CHIP_STYLE, styles.selectorChip]}
+        textStyle={ACTION_CHIP_TEXT_STYLE}
       >
         {selected?.label}
       </AppChip>
@@ -101,7 +105,6 @@ const styles = StyleSheet.create({
   },
   selectorChip: {
     margin: 0,
-    borderRadius: 12,
   },
 });
 

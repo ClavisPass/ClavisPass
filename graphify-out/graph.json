@@ -576,7 +576,7 @@
       "file_type": "code",
       "norm_label": "noteselectoroption",
       "source_file": "src/features/vault/components/modules/NoteSelector.tsx",
-      "source_location": "L9"
+      "source_location": "L12"
     },
     {
       "id": "src_features_vault_components_modules_noteselector_props",
@@ -589,7 +589,7 @@
       "file_type": "code",
       "norm_label": "props",
       "source_file": "src/features/vault/components/modules/NoteSelector.tsx",
-      "source_location": "L15"
+      "source_location": "L18"
     },
     {
       "id": "src_infrastructure_platform_androidspecific_props",
@@ -8837,7 +8837,7 @@
       "file_type": "code",
       "norm_label": "noteselector()",
       "source_file": "src/features/vault/components/modules/NoteSelector.tsx",
-      "source_location": "L21"
+      "source_location": "L24"
     },
     {
       "id": "src_infrastructure_platform_androidspecific_androidspecific",
@@ -26238,7 +26238,7 @@
       "file_type": "code",
       "norm_label": "styles",
       "source_file": "src/features/vault/components/modules/NoteSelector.tsx",
-      "source_location": "L97"
+      "source_location": "L101"
     },
     {
       "id": "src_infrastructure_platform_androidspecific",
@@ -66600,7 +66600,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/features/vault/components/modules/NoteSelector.tsx",
-      "source_location": "L56",
+      "source_location": "L59",
       "weight": 1.0
     },
     {
@@ -66612,7 +66612,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/features/vault/components/modules/NoteSelector.tsx",
-      "source_location": "L64",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -66624,7 +66624,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/features/vault/components/modules/NoteSelector.tsx",
-      "source_location": "L77",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -102967,6 +102967,30 @@
       "context": "import",
       "source_file": "src/features/vault/components/modules/NoteSelector.tsx",
       "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_features_vault_components_modules_noteselector",
+      "target": "src_shared_components_chips_appchip_action_chip_style",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/features/vault/components/modules/NoteSelector.tsx",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "src_features_vault_components_modules_noteselector",
+      "target": "src_shared_components_chips_appchip_action_chip_text_style",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/features/vault/components/modules/NoteSelector.tsx",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -183838,24 +183862,13 @@
     },
     {
       "source": "src_features_vault_components_modules_noteselector",
-      "target": "src_features_vault_components_modules_noteselector_props",
+      "target": "src_features_vault_components_modules_noteselector_styles",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/features/vault/components/modules/NoteSelector.tsx",
-      "source_location": "L15",
-      "weight": 1.0
-    },
-    {
-      "source": "src_features_vault_components_modules_noteselector",
-      "target": "src_features_vault_components_modules_noteselector_noteselector",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/features/vault/components/modules/NoteSelector.tsx",
-      "source_location": "L21",
+      "source_location": "L101",
       "weight": 1.0
     },
     {
@@ -183866,18 +183879,29 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/features/vault/components/modules/NoteSelector.tsx",
-      "source_location": "L9",
+      "source_location": "L12",
       "weight": 1.0
     },
     {
       "source": "src_features_vault_components_modules_noteselector",
-      "target": "src_features_vault_components_modules_noteselector_styles",
+      "target": "src_features_vault_components_modules_noteselector_props",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/features/vault/components/modules/NoteSelector.tsx",
-      "source_location": "L97",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "src_features_vault_components_modules_noteselector",
+      "target": "src_features_vault_components_modules_noteselector_noteselector",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/features/vault/components/modules/NoteSelector.tsx",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -203529,5 +203553,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "28d8c5b11e93e7f002bb846473a329c8f6a302f2"
+  "built_at_commit": "4c9bcabf288178ae2cd76da8aa0eb547e2c25725"
 }
