@@ -600,9 +600,9 @@
     "semantic_hash": ""
   },
   "src/app/navigation/model/types.ts": {
-    "mtime": 1798329257.1364899,
-    "seen": 1798329411.006085,
-    "ast_hash": "a163be7e3a16541e30ad2a58dff0885d",
+    "mtime": 1798330403.210883,
+    "seen": 1798330471.166395,
+    "ast_hash": "ef81cc4494cda438d220f2c56cfe16a9",
     "semantic_hash": ""
   },
   "src/app/navigation/stacks/HomeStack.tsx": {
@@ -1440,10 +1440,10 @@
     "semantic_hash": "2ca358c88c2a0eb2f702f50a07690466"
   },
   "src/features/vault/components/modules/EmailModule.tsx": {
-    "mtime": 1789764036.3735456,
-    "seen": 1791564566.803268,
-    "ast_hash": "394d0018137e379ed6594443e7973f79",
-    "semantic_hash": "394d0018137e379ed6594443e7973f79"
+    "mtime": 1798330416.7753096,
+    "seen": 1798330471.166395,
+    "ast_hash": "f8c0cb411750174da6c8917f4408603a",
+    "semantic_hash": ""
   },
   "src/features/vault/components/modules/ExpiryModule.tsx": {
     "mtime": 1788986771.0681634,
@@ -1518,10 +1518,10 @@
     "semantic_hash": ""
   },
   "src/features/vault/components/modules/PinModule.tsx": {
-    "mtime": 1789421053.3074687,
-    "seen": 1791564566.803268,
-    "ast_hash": "c64ad22a693ec5d4c41b9b15e137be19",
-    "semantic_hash": "c64ad22a693ec5d4c41b9b15e137be19"
+    "mtime": 1798330416.7643318,
+    "seen": 1798330471.166395,
+    "ast_hash": "c32ef403a9a40d3b11220bc188ad403b",
+    "semantic_hash": ""
   },
   "src/features/vault/components/modules/RecoveryCodesModule.tsx": {
     "mtime": 1791837931.9909382,
@@ -1560,10 +1560,10 @@
     "semantic_hash": "3e6a539e6a61488c973b38e90724c4ca"
   },
   "src/features/vault/components/modules/UsernameModule.tsx": {
-    "mtime": 1789420998.4381666,
-    "seen": 1791564566.803268,
-    "ast_hash": "e2579c17a62e35fc7ad91da931b2bc16",
-    "semantic_hash": "e2579c17a62e35fc7ad91da931b2bc16"
+    "mtime": 1798330416.7743077,
+    "seen": 1798330471.166395,
+    "ast_hash": "992e250c68d58cdd80a2b1e6b6e2db3f",
+    "semantic_hash": ""
   },
   "src/features/vault/components/modules/WifiModule.tsx": {
     "mtime": 1791837568.934597,
@@ -1968,10 +1968,10 @@
     "semantic_hash": "07168df6405b08b2b8703418d0217350"
   },
   "src/features/vault/utils/regex/validateEmail.ts": {
-    "mtime": 1754318890.105312,
-    "seen": 1791564566.803268,
-    "ast_hash": "78dce5f0bfc4068a0150b2363b326d85",
-    "semantic_hash": "78dce5f0bfc4068a0150b2363b326d85"
+    "mtime": 1798330583.8675115,
+    "seen": 1798330640.2634463,
+    "ast_hash": "2cebd4a2e813dcb552aa1b71591a3787",
+    "semantic_hash": ""
   },
   "src/features/vault/utils/totp.ts": {
     "mtime": 1759597808.1705954,
@@ -2886,9 +2886,9 @@
     "semantic_hash": "f8ba37e05d95b36f88857664ece74d7d"
   },
   "src/shared/i18n/TranslationSchema.ts": {
-    "mtime": 1798329835.6881068,
-    "seen": 1798329924.6016295,
-    "ast_hash": "5ba3f824fcf0a97409272f6a96eab796",
+    "mtime": 1798330403.211883,
+    "seen": 1798330471.166395,
+    "ast_hash": "5a657152ef3884734f7f493521959b2d",
     "semantic_hash": ""
   },
   "src/shared/i18n/index.ts": {
@@ -2898,15 +2898,15 @@
     "semantic_hash": ""
   },
   "src/shared/i18n/languages/de.ts": {
-    "mtime": 1798329835.6891472,
-    "seen": 1798329924.6016295,
-    "ast_hash": "93fe6c08e1a4b4a4340b5d9e9fefd213",
+    "mtime": 1798330403.2128837,
+    "seen": 1798330471.166395,
+    "ast_hash": "638e301b3b9f5532798014c40ec19bd0",
     "semantic_hash": ""
   },
   "src/shared/i18n/languages/en.ts": {
-    "mtime": 1798329835.689675,
-    "seen": 1798329924.6016295,
-    "ast_hash": "92f353f98fd1fc4da95f2be58fb83244",
+    "mtime": 1798330403.213884,
+    "seen": 1798330471.166395,
+    "ast_hash": "dfd29001aa7c9847b9aa5fd5b9b25551",
     "semantic_hash": ""
   },
   "src/shared/i18n/types.ts": {
@@ -3960,9 +3960,9 @@
     "semantic_hash": ""
   },
   "src/app/navigation/stacks/ToolsStack.tsx": {
-    "mtime": 1798329257.13549,
-    "seen": 1798329411.006085,
-    "ast_hash": "c499abf4b2669356d7a1307db1b478c3",
+    "mtime": 1798330403.210883,
+    "seen": 1798330471.166395,
+    "ast_hash": "9f6cb45c091299af8eccd9973e939b6b",
     "semantic_hash": ""
   },
   "src/features/vault/components/PasswordGeneratorPanel.tsx": {
@@ -4236,9 +4236,9 @@
     "semantic_hash": ""
   },
   "src/features/tools/model/toolRegistry.ts": {
-    "mtime": 1798329069.727145,
-    "seen": 1798329411.006085,
-    "ast_hash": "73362e5dacd484eddb394c0b2967f07b",
+    "mtime": 1798330403.2098823,
+    "seen": 1798330471.166395,
+    "ast_hash": "05c872e7374d6189facdec06233d3b96",
     "semantic_hash": ""
   },
   "src/features/tools/utils/alias.test.ts": {
@@ -4337,12 +4337,6 @@
     "ast_hash": "6ac73976caf467450ee7acfec3ec2483",
     "semantic_hash": ""
   },
-  "src/screens/AliasGeneratorScreen.tsx": {
-    "mtime": 1798329835.6912453,
-    "seen": 1798329924.6016295,
-    "ast_hash": "37db9f066ac96cb2798c05c0f80f5fc2",
-    "semantic_hash": ""
-  },
   "src/screens/FileHashScreen.tsx": {
     "mtime": 1798329250.5017853,
     "seen": 1798329411.006085,
@@ -4368,9 +4362,9 @@
     "semantic_hash": ""
   },
   "src/screens/PinGeneratorScreen.tsx": {
-    "mtime": 1798329835.690721,
-    "seen": 1798329924.6016295,
-    "ast_hash": "1ab8fd834c0de20ed6c78d5469a66649",
+    "mtime": 1798330402.8109164,
+    "seen": 1798330471.166395,
+    "ast_hash": "fbabcded93c95f7df1138c2a8504401c",
     "semantic_hash": ""
   },
   "src/screens/PolicyCheckerScreen.tsx": {
@@ -4395,6 +4389,48 @@
     "mtime": 1798329835.690199,
     "seen": 1798329924.6016295,
     "ast_hash": "98997713a5f6608d5d18e13d842387ba",
+    "semantic_hash": ""
+  },
+  "src/features/tools/components/EmailAliasPanel.tsx": {
+    "mtime": 1798330402.536396,
+    "seen": 1798330471.166395,
+    "ast_hash": "f2ee2e006fdf2f0ab700faf92a2d6b93",
+    "semantic_hash": ""
+  },
+  "src/features/tools/components/PinGeneratorPanel.tsx": {
+    "mtime": 1798330402.0608945,
+    "seen": 1798330471.166395,
+    "ast_hash": "27d9ff05ec04861dce28245ede22c273",
+    "semantic_hash": ""
+  },
+  "src/features/tools/components/UsernameGeneratorPanel.tsx": {
+    "mtime": 1798330402.1050181,
+    "seen": 1798330471.166395,
+    "ast_hash": "6ac4f3917ec74fe25c8e9806caa0f7de",
+    "semantic_hash": ""
+  },
+  "src/features/vault/components/modals/GeneratorModal.tsx": {
+    "mtime": 1798330402.5839531,
+    "seen": 1798330471.166395,
+    "ast_hash": "77d5b5ed018944f7cf37ea8b90f7108b",
+    "semantic_hash": ""
+  },
+  "src/screens/EmailAliasScreen.tsx": {
+    "mtime": 1798330402.9308405,
+    "seen": 1798330471.166395,
+    "ast_hash": "e41c0106156097ed4069722debec93ce",
+    "semantic_hash": ""
+  },
+  "src/screens/UsernameGeneratorScreen.tsx": {
+    "mtime": 1798330402.872355,
+    "seen": 1798330471.166395,
+    "ast_hash": "2c9c5efd383bd87620eebebe675ab905",
+    "semantic_hash": ""
+  },
+  "src/features/vault/utils/regex/validateEmail.test.ts": {
+    "mtime": 1798330583.9216785,
+    "seen": 1798330640.2634463,
+    "ast_hash": "b4adff5a924c294ec3c0931cd80b8744",
     "semantic_hash": ""
   }
 }

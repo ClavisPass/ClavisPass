@@ -10,6 +10,9 @@ import { MODULE_ICON } from "../../model/ModuleIconsEnum";
 import ModuleContainer from "../ModuleContainer";
 import CopyToClipboard from "../../../../shared/components/buttons/CopyToClipboard";
 import { useTheme } from "../../../../app/providers/ThemeProvider";
+import AppChip from "../../../../shared/components/chips/AppChip";
+import GeneratorModal from "../modals/GeneratorModal";
+import PinGeneratorPanel from "../../../tools/components/PinGeneratorPanel";
 import { useExclusiveSecretReveal } from "../../../../shared/hooks/useExclusiveSecretReveal";
 
 function PinModule(props: PinModuleType & Props) {
@@ -17,6 +20,8 @@ function PinModule(props: PinModuleType & Props) {
   const { t } = useTranslation();
   const { globalStyles, theme } = useTheme();
   const [value, setValue] = useState(props.value);
+  const [generatorVisible, setGeneratorVisible] = useState(false);
+  const [generated, setGenerated] = useState("");
   const reveal = useExclusiveSecretReveal(`vault:${props.id}:pin`);
   const secureTextEntry = !reveal.isRevealed;
 
@@ -77,6 +82,29 @@ function PinModule(props: PinModuleType & Props) {
         </View>
         <CopyToClipboard value={value} kind="pin" />
       </View>
+      <View style={{ flexDirection: "row", paddingTop: 8 }}>
+        <AppChip
+          compact
+          onPress={() => {
+            Keyboard.dismiss();
+            setGeneratorVisible(true);
+          }}
+          style={{ minHeight: 30 }}
+          textStyle={{ color: theme.colors.onSurfaceVariant }}
+        >
+          {t("common:generatePin")}
+        </AppChip>
+      </View>
+      <GeneratorModal
+        visible={generatorVisible}
+        setVisible={setGeneratorVisible}
+        onUse={() => {
+          if (generated) setValue(generated);
+        }}
+        useDisabled={!generated}
+      >
+        <PinGeneratorPanel onChange={setGenerated} />
+      </GeneratorModal>
     </ModuleContainer>
   );
 }

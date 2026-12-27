@@ -67,6 +67,9 @@ export type TranslationSchema = {
     showPassword: string;
     hidePassword: string;
     generatePassword: string;
+    generatePin: string;
+    generateUsername: string;
+    generateEmailAlias: string;
     openApp: string;
     openUrl: string;
     callPhoneNumber: string;
@@ -1050,8 +1053,10 @@ export type TranslationSchema = {
     randomRoll: string;
     randomNumber: string;
     randomInvalid: string;
-    aliasGenerator: string;
-    aliasGeneratorDescription: string;
+    usernameGenerator: string;
+    usernameGeneratorDescription: string;
+    emailAlias: string;
+    emailAliasDescription: string;
     aliasUsername: string;
     aliasStyleWords: string;
     aliasStyleRandom: string;

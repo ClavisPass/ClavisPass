@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { View } from "react-native";
+import { Keyboard, View } from "react-native";
 
 import { TextInput } from "react-native-paper";
 
@@ -11,12 +11,17 @@ import { useTheme } from "../../../../app/providers/ThemeProvider";
 import { useTranslation } from "react-i18next";
 import { MODULE_ICON } from "../../model/ModuleIconsEnum";
 import ModulesEnum from "../../model/ModulesEnum";
+import AppChip from "../../../../shared/components/chips/AppChip";
+import GeneratorModal from "../modals/GeneratorModal";
+import UsernameGeneratorPanel from "../../../tools/components/UsernameGeneratorPanel";
 
 function UsernameModule(props: UsernameModuleType & Props) {
   const didMount = useRef(false);
-  const { globalStyles } = useTheme();
+  const { globalStyles, theme } = useTheme();
   const { t } = useTranslation();
   const [value, setValue] = useState(props.value);
+  const [generatorVisible, setGeneratorVisible] = useState(false);
+  const [generated, setGenerated] = useState("");
   useEffect(() => {
     setValue(props.value);
   }, [props.value]);
@@ -58,6 +63,29 @@ function UsernameModule(props: UsernameModuleType & Props) {
         </View>
         <CopyToClipboard value={value} kind="username" />
       </View>
+      <View style={{ flexDirection: "row", paddingTop: 8 }}>
+        <AppChip
+          compact
+          onPress={() => {
+            Keyboard.dismiss();
+            setGeneratorVisible(true);
+          }}
+          style={{ minHeight: 30 }}
+          textStyle={{ color: theme.colors.onSurfaceVariant }}
+        >
+          {t("common:generateUsername")}
+        </AppChip>
+      </View>
+      <GeneratorModal
+        visible={generatorVisible}
+        setVisible={setGeneratorVisible}
+        onUse={() => {
+          if (generated) setValue(generated);
+        }}
+        useDisabled={!generated}
+      >
+        <UsernameGeneratorPanel onChange={setGenerated} />
+      </GeneratorModal>
     </ModuleContainer>
   );
 }

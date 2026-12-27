@@ -96,7 +96,8 @@ export type ToolsStackParamList = {
   TotpSecretGenerator: undefined;
   PinGenerator: undefined;
   RandomGenerator: undefined;
-  AliasGenerator: undefined;
+  UsernameGenerator: undefined;
+  EmailAlias: undefined;
   JwtDecoder: undefined;
   FileHash: undefined;
 };

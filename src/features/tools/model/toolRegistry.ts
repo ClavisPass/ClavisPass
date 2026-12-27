@@ -17,7 +17,8 @@ export const TOOL_KEYS = [
   "TotpSecretGenerator",
   "PinGenerator",
   "RandomGenerator",
-  "AliasGenerator",
+  "UsernameGenerator",
+  "EmailAlias",
   "JwtDecoder",
   "FileHash",
 ] as const;
@@ -45,7 +46,8 @@ export const TOOL_DEFINITIONS: Record<ToolKey, ToolDefinition> = {
   TotpSecretGenerator: { icon: "cellphone-key", i18nKey: "totpSecretGenerator" },
   PinGenerator: { icon: "dialpad", i18nKey: "pinGenerator" },
   RandomGenerator: { icon: "dice-multiple-outline", i18nKey: "randomGenerator" },
-  AliasGenerator: { icon: "at", i18nKey: "aliasGenerator" },
+  UsernameGenerator: { icon: "account-outline", i18nKey: "usernameGenerator" },
+  EmailAlias: { icon: "at", i18nKey: "emailAlias" },
   JwtDecoder: { icon: "code-json", i18nKey: "jwtDecoder" },
   FileHash: { icon: "file-check-outline", i18nKey: "fileHash" },
 };

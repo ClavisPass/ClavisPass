@@ -25,6 +25,9 @@ import AnimatedPressable from "../../../../shared/components/AnimatedPressable";
 import { useTranslation } from "react-i18next";
 import { useVault } from "../../../../app/providers/VaultProvider";
 import { MODULE_ICON } from "../../model/ModuleIconsEnum";
+import AppChip from "../../../../shared/components/chips/AppChip";
+import GeneratorModal from "../modals/GeneratorModal";
+import EmailAliasPanel from "../../../tools/components/EmailAliasPanel";
 
 const ITEM_HEIGHT = 44;
 const MAX_VISIBLE_ITEMS = 4;
@@ -41,6 +44,8 @@ function EmailModule(props: EmailModuleType & Props) {
   const isValid = useMemo(() => validateEmail(value ?? ""), [value]);
 
   const [isFocused, setIsFocused] = useState(false);
+  const [generatorVisible, setGeneratorVisible] = useState(false);
+  const [generated, setGenerated] = useState("");
   const interactingListRef = useRef(false);
   const [inputHeight, setInputHeight] = useState<number>(40);
   const inputAnchorRef = useRef<View>(null);
@@ -348,6 +353,29 @@ function EmailModule(props: EmailModuleType & Props) {
             </View>
           </View>
         </View>
+      <View style={{ flexDirection: "row", paddingTop: 8 }}>
+        <AppChip
+          compact
+          onPress={() => {
+            Keyboard.dismiss();
+            setGeneratorVisible(true);
+          }}
+          style={{ minHeight: 30 }}
+          textStyle={{ color: theme.colors.onSurfaceVariant }}
+        >
+          {t("common:generateEmailAlias")}
+        </AppChip>
+      </View>
+      <GeneratorModal
+        visible={generatorVisible}
+        setVisible={setGeneratorVisible}
+        onUse={() => {
+          if (generated) setValue(generated);
+        }}
+        useDisabled={!generated}
+      >
+        <EmailAliasPanel onChange={setGenerated} initialEmail={isValid ? value : ""} />
+      </GeneratorModal>
       </ModuleContainer>
       <Portal>
         {Platform.OS !== "web" && showSuggestions ? (
