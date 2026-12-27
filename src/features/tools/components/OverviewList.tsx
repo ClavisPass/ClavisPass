@@ -1,4 +1,4 @@
-import React, { ReactNode } from "react";
+import React, { ReactNode, useCallback, useState } from "react";
 import { ScrollView, View, useWindowDimensions } from "react-native";
 import { NestableScrollContainer } from "react-native-draggable-flatlist";
 
@@ -54,6 +54,11 @@ function OverviewList<K extends string>({
 }: Props<K>) {
   const { theme, darkmode } = useTheme();
   const { width } = useWindowDimensions();
+  const [dismissSignal, setDismissSignal] = useState(0);
+  const dismissSearchIfEmpty = useCallback(() => {
+    setDismissSignal((current) => current + 1);
+    return false;
+  }, []);
   const Scroll: React.ComponentType<any> = nestable
     ? NestableScrollContainer
     : ScrollView;
@@ -74,11 +79,13 @@ function OverviewList<K extends string>({
           onChangeText={search.onChange}
           resetLabel={search.resetLabel}
           rightActions={headerRight}
+          dismissCompactSearchSignal={dismissSignal}
         />
       ) : (
         <Header title={title}>{headerRight}</Header>
       )}
       <View
+        onStartShouldSetResponderCapture={dismissSearchIfEmpty}
         style={{
           flex: 1,
           width: "100%",

@@ -108,6 +108,12 @@ function WalletScreen() {
   const vault = useVault();
   const tabNav = useNavigation<BottomTabNavigationProp<AppTabsParamList>>();
   const [searchQuery, setSearchQuery] = useState("");
+  const [dismissCompactSearchSignal, setDismissCompactSearchSignal] =
+    useState(0);
+  const dismissCompactSearchIfEmpty = useCallback(() => {
+    setDismissCompactSearchSignal((current) => current + 1);
+    return false;
+  }, []);
 
   const values = useMemo<ValuesType[]>(() => {
     try {
@@ -240,8 +246,10 @@ function WalletScreen() {
         value={searchQuery}
         onChangeText={setSearchQuery}
         resetLabel={t("common:reset")}
+        dismissCompactSearchSignal={dismissCompactSearchSignal}
       />
       <View
+        onStartShouldSetResponderCapture={dismissCompactSearchIfEmpty}
         style={{
           flex: 1,
           width: "100%",
