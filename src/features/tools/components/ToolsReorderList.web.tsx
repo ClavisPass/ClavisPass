@@ -1,4 +1,5 @@
 import React from "react";
+import { createPortal } from "react-dom";
 import {
   DragDropContext,
   Draggable,
@@ -32,7 +33,26 @@ function ToolsReorderList({ items, onReorder, onHide }: Props) {
 
   return (
     <DragDropContext onDragEnd={handleDragEnd}>
-      <Droppable droppableId="tools-droppable">
+      <Droppable
+        droppableId="tools-droppable"
+        // The dragged row is rendered in document.body: ancestors with a
+        // backdrop-filter or transform would otherwise offset it from the cursor.
+        renderClone={(provided: DraggableProvided, _snapshot, rubric) => {
+          const item = items[rubric.source.index];
+          return createPortal(
+            <div
+              ref={provided.innerRef}
+              {...provided.draggableProps}
+              style={{ userSelect: "none", ...provided.draggableProps.style }}
+            >
+              <WebDragHandlePropsProvider dragHandleProps={provided.dragHandleProps}>
+                <ToolReorderRow item={item} onHide={onHide} />
+              </WebDragHandlePropsProvider>
+            </div>,
+            document.body,
+          );
+        }}
+      >
         {(provided: DroppableProvided) => (
           <div
             {...provided.droppableProps}

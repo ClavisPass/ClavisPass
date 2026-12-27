@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { EditRowControlsContainer } from "../../vault/components/EditRowControlsContainer";
 import AppIcon from "../../../shared/components/icons/AppIcon";
+import TooltipIconButton from "../../../shared/components/buttons/TooltipIconButton";
 import { useTheme } from "../../../app/providers/ThemeProvider";
 import type { ToolKey } from "../model/toolRegistry";
 
@@ -22,7 +23,7 @@ type Props = {
   onHide: (key: ToolKey) => void;
 };
 
-/** One tool in customize mode: drag rail on the left, hide button on the right. */
+/** One tool in customize mode: drag rail on the left, hide (eye) button on the right. */
 function ToolReorderRow({ item, onDragStart, onHide }: Props) {
   const { t } = useTranslation();
   const { theme } = useTheme();
@@ -31,10 +32,6 @@ function ToolReorderRow({ item, onDragStart, onHide }: Props) {
     <EditRowControlsContainer
       id={item.key}
       onDragStart={onDragStart}
-      onDelete={() => onHide(item.key)}
-      deleteTooltip={t("tools:toolsRemove")}
-      topRightInset={36}
-      swipeActionBottomInset={8}
       style={{ marginVertical: 4 }}
     >
       <View
@@ -68,6 +65,14 @@ function ToolReorderRow({ item, onDragStart, onHide }: Props) {
             {item.description}
           </Text>
         </View>
+        <TooltipIconButton
+          tooltip={t("tools:toolsRemove")}
+          icon="eye-off-outline"
+          size={20}
+          iconColor={theme.colors.primary}
+          style={{ margin: 0, borderRadius: 12 }}
+          onPress={() => onHide(item.key)}
+        />
       </View>
     </EditRowControlsContainer>
   );
