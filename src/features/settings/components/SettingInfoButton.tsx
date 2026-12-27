@@ -51,6 +51,7 @@ const styles = StyleSheet.create({
   compactButton: {
     width: 24,
     height: 24,
+    borderRadius: 12,
     marginLeft: -4,
     marginRight: 0,
     marginTop: 0,
@@ -75,7 +76,7 @@ function SettingInfoButton({ title, body, bullets, compact }: Props) {
         size={compact ? 15 : 20}
         iconColor={theme.colors.primary}
         onPress={openInfo}
-        style={compact ? styles.compactButton : { margin: 0 }}
+        style={compact ? styles.compactButton : { margin: 0, borderRadius: 12 }}
       />
       <Modal visible={visible} onDismiss={() => setVisible(false)}>
         <View style={styles.modal}>

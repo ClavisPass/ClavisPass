@@ -15,6 +15,8 @@ type Props = {
   kind?: ClipboardContentKind;
   sensitive?: boolean;
   compact?: boolean;
+  /** Corner radius of the button; round by default. */
+  borderRadius?: number;
   confirmTitle?: string;
   confirmMessage?: string;
 };
@@ -26,6 +28,7 @@ function CopyToClipboard({
   kind,
   sensitive,
   compact,
+  borderRadius,
   confirmTitle,
   confirmMessage,
 }: Props) {
@@ -97,6 +100,7 @@ function CopyToClipboard({
           margin: margin ?? 0,
           width: buttonSize,
           height: buttonSize,
+          ...(borderRadius !== undefined ? { borderRadius } : null),
         }}
       />
     </View>

@@ -126,7 +126,7 @@ function KeyGeneratorPanel({ onKeyChange }: Props) {
             iconColor={theme.colors.primary}
             icon="autorenew"
             size={20}
-            style={{ margin: 0 }}
+            style={{ margin: 0, borderRadius: 12 }}
             accessibilityLabel={t("tools:regenerate")}
             onPress={() => setNonce((value) => value + 1)}
           />

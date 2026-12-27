@@ -1,7 +1,7 @@
 # Graph Report - ClavisPass  (2026-12-27)
 
 ## Corpus Check
-- 676 files · ~395,074 words
+- 676 files · ~395,121 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 36 file(s) not represented in the graph (top: .xml 11, (none) 8, .properties 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `acf0ccbd`
+- Built from commit: `56645153`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -934,7 +934,7 @@ Nodes (4): BrowserWriteKind, CreateEntryFromBrowser, ReservePasskeyAssertion, Up
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `vitest` connect `vitest` to `zod`, `package.json`, `KeyGeneratorPanel.tsx`, `BrowserBridgeWriteSync.tsx`, `TotpModule.tsx`, `model/types.ts`, `passwordPolicy.ts`, `ClavisPassHubClient.ts`, `ValuesType.ts`, `riskModel.ts`, `GoogleDriveLoginButton.tsx`, `DraggableModulesList.shared.tsx`, `pin.ts`, `withIosGoogleOAuthScheme.js`, `store.test.ts`, `MenuItem`, `VaultProvider.tsx`, `vaultDevices.ts`, `domain.ts`, `vite.config.ts`, `Login.tsx`, `PasswordStrengthLevel`, `appScheme.test.ts`, `convertText.ts`, `bitwarden.ts`, `qrPayload.ts`, `totpSecret.ts`, `DropboxClient.ts`, `store.ts`, `jwt.ts`, `GlassAppearanceSettings.tsx`, `GoogleDriveClient.ts`, `CryptoProvider.ts`, `PasswordGeneratorPanel.tsx`, `DeviceStorageClient.ts`, `alias.ts`, `HomeScreen.tsx`?**
-  _High betweenness centrality (0.101) - this node is a cross-community bridge._
+  _High betweenness centrality (0.105) - this node is a cross-community bridge._
 - **What connects `react`, `react-dom`, `tldts` to the rest of the system?**
   _134 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `useTheme` be split into smaller, more focused modules?**

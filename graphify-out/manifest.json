@@ -942,10 +942,10 @@
     "semantic_hash": "fa11aac5b98d34ccc7f8847307364b4b"
   },
   "src/features/settings/components/SettingInfoButton.tsx": {
-    "mtime": 1782682211.1832755,
-    "seen": 1791564566.803268,
-    "ast_hash": "e0ec09cbe98561a6c58097d3bd9db9c9",
-    "semantic_hash": "e0ec09cbe98561a6c58097d3bd9db9c9"
+    "mtime": 1798330872.5548668,
+    "seen": 1798330918.71461,
+    "ast_hash": "b6c28612140730f403baab30afaf1910",
+    "semantic_hash": ""
   },
   "src/features/settings/components/SettingsContainer.tsx": {
     "mtime": 1791753274.6905308,
@@ -2694,9 +2694,9 @@
     "semantic_hash": "eab253c66aa5c4bf33b775e6c3daeac0"
   },
   "src/shared/components/buttons/CopyToClipboard.tsx": {
-    "mtime": 1791979855.2930098,
-    "seen": 1791980066.0449214,
-    "ast_hash": "c1720be6861add0182a0d287e1c6bd40",
+    "mtime": 1798330847.986964,
+    "seen": 1798330918.7151144,
+    "ast_hash": "71512d656a05219ea3b03375f41aacf4",
     "semantic_hash": ""
   },
   "src/shared/components/buttons/SquaredContainerButton.tsx": {
@@ -3966,9 +3966,9 @@
     "semantic_hash": ""
   },
   "src/features/vault/components/PasswordGeneratorPanel.tsx": {
-    "mtime": 1797955558.4954727,
-    "seen": 1798042604.104199,
-    "ast_hash": "81f5195800c4344eb4e39bafd60c9aba",
+    "mtime": 1798330847.9977033,
+    "seen": 1798330918.71461,
+    "ast_hash": "ced36345a4cc184ed95ea40e6d271f98",
     "semantic_hash": ""
   },
   "src/screens/PasswordGeneratorScreen.tsx": {
@@ -3978,15 +3978,15 @@
     "semantic_hash": ""
   },
   "src/screens/ToolsScreen.tsx": {
-    "mtime": 1798329276.414767,
-    "seen": 1798329411.006085,
-    "ast_hash": "fc4498def97ff2199300bc89b17e7d2d",
+    "mtime": 1798330866.971614,
+    "seen": 1798330918.7151144,
+    "ast_hash": "9c47a9380246993e2aad8061faa7babb",
     "semantic_hash": ""
   },
   "src/features/vault/components/KeyGeneratorPanel.tsx": {
-    "mtime": 1797955558.493467,
-    "seen": 1798042604.104199,
-    "ast_hash": "a2b3ebf63cdfcc1a617584918801a957",
+    "mtime": 1798330847.9977033,
+    "seen": 1798330918.71461,
+    "ast_hash": "54986aaa72c1428c5d31e398fedece3d",
     "semantic_hash": ""
   },
   "src/features/vault/components/modals/KeyGeneratorModal.tsx": {
@@ -4020,9 +4020,9 @@
     "semantic_hash": ""
   },
   "src/features/tools/components/ToolFields.tsx": {
-    "mtime": 1798329178.6297655,
-    "seen": 1798329411.006085,
-    "ast_hash": "db3681b768e0214da304c69053f9b94a",
+    "mtime": 1798330841.2180538,
+    "seen": 1798330918.71461,
+    "ast_hash": "2bae5d996a4f2b3cf320655561bb041b",
     "semantic_hash": ""
   },
   "src/features/tools/components/ToolScreen.tsx": {

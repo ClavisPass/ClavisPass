@@ -58,7 +58,7 @@ function ToolsScreen({ navigation }: ToolsScreenProps) {
           <IconButton
             icon="chevron-up"
             size={20}
-            style={{ margin: 0 }}
+            style={{ margin: 0, borderRadius: 12 }}
             disabled={index === 0}
             accessibilityLabel={t("tools:toolsMoveUp")}
             onPress={() => setStoredTools(moveTool(enabled, key, -1))}
@@ -66,7 +66,7 @@ function ToolsScreen({ navigation }: ToolsScreenProps) {
           <IconButton
             icon="chevron-down"
             size={20}
-            style={{ margin: 0 }}
+            style={{ margin: 0, borderRadius: 12 }}
             disabled={index === enabled.length - 1}
             accessibilityLabel={t("tools:toolsMoveDown")}
             onPress={() => setStoredTools(moveTool(enabled, key, 1))}
@@ -74,7 +74,7 @@ function ToolsScreen({ navigation }: ToolsScreenProps) {
           <IconButton
             icon="eye-off-outline"
             size={20}
-            style={{ margin: 0 }}
+            style={{ margin: 0, borderRadius: 12 }}
             accessibilityLabel={t("tools:toolsRemove")}
             onPress={() => setStoredTools(removeTool(enabled, key))}
           />
@@ -96,7 +96,7 @@ function ToolsScreen({ navigation }: ToolsScreenProps) {
         <IconButton
           icon={editing ? "check" : "tune-variant"}
           size={20}
-          style={{ margin: 0 }}
+          style={{ margin: 0, borderRadius: 12 }}
           iconColor={theme.colors.primary}
           accessibilityLabel={editing ? t("tools:toolsCustomizeDone") : t("tools:toolsCustomize")}
           onPress={() => setEditing((current) => !current)}
@@ -142,6 +142,7 @@ function ToolsScreen({ navigation }: ToolsScreenProps) {
               <Button
                 mode="text"
                 icon="restore"
+                style={{ borderRadius: 12 }}
                 onPress={() => setStoredTools(getDefaultEnabledTools())}
               >
                 {t("tools:toolsReset")}

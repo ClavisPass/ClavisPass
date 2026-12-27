@@ -107,6 +107,7 @@ export function ToolOutput({ label, value, multiline, error, kind, sensitive }: 
             kind={kind}
             sensitive={sensitive}
             margin={0}
+            borderRadius={12}
           />
         </View>
       </View>
@@ -233,6 +234,7 @@ export function ToolButton({
       onPress={onPress}
       loading={loading}
       disabled={disabled || loading}
+      style={{ borderRadius: 12 }}
     >
       {children}
     </Button>
