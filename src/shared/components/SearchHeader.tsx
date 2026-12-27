@@ -213,9 +213,14 @@ export default function SearchHeader({
     }
 
     setSearchHeaderVisible(true);
+    // The input mounts with an enter animation; retry so the keyboard opens
+    // reliably on native.
     requestAnimationFrame(() => {
       searchRef.current?.focus?.();
     });
+    setTimeout(() => {
+      searchRef.current?.focus?.();
+    }, 120);
   }, []);
 
   useEffect(() => {
@@ -344,6 +349,7 @@ export default function SearchHeader({
             >
               <SearchInput
                 ref={searchRef}
+                autoFocus
                 placeholder={placeholder}
                 value={value}
                 onChangeText={onChangeText}
