@@ -45,3 +45,16 @@ export function hashText(
     base64: digest.toString(CryptoJS.enc.Base64),
   };
 }
+
+/** Hashes raw bytes, e.g. the content of a file. */
+export function hashBytes(bytes: Uint8Array, algorithm: HashAlgorithm): HashResult {
+  const words: number[] = [];
+  for (let i = 0; i < bytes.length; i++) {
+    words[i >>> 2] |= bytes[i] << (24 - (i % 4) * 8);
+  }
+  const digest = HASHERS[algorithm](CryptoJS.lib.WordArray.create(words, bytes.length));
+  return {
+    hex: digest.toString(CryptoJS.enc.Hex),
+    base64: digest.toString(CryptoJS.enc.Base64),
+  };
+}

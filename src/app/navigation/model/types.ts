@@ -89,6 +89,16 @@ export type ToolsStackParamList = {
   Converter: undefined;
   TotpTester: undefined;
   QrGenerator: undefined;
+  PasswordStrength: undefined;
+  LeakCheck: undefined;
+  PolicyChecker: undefined;
+  TextEncrypt: undefined;
+  TotpSecretGenerator: undefined;
+  PinGenerator: undefined;
+  RandomGenerator: undefined;
+  AliasGenerator: undefined;
+  JwtDecoder: undefined;
+  FileHash: undefined;
 };
 
 export type SettingsStackParamList = {

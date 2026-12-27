@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hashText } from "./hashText";
+import { hashBytes, hashText } from "./hashText";
 
 describe("hashText", () => {
   it("matches known digests", () => {
@@ -30,5 +30,15 @@ describe("hashText", () => {
 
   it("also returns base64", () => {
     expect(hashText("abc", "MD5").base64).toBe("kAFQmDzST7DWlj99KOF/cg==");
+  });
+});
+
+describe("hashBytes", () => {
+  it("matches the text hash for the same bytes", () => {
+    const bytes = new TextEncoder().encode("abc");
+    expect(hashBytes(bytes, "SHA256").hex).toBe(hashText("abc", "SHA256").hex);
+    expect(hashBytes(new Uint8Array(0), "MD5").hex).toBe(
+      "d41d8cd98f00b204e9800998ecf8427e",
+    );
   });
 });

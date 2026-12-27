@@ -1,4 +1,4 @@
-import React from "react";
+import React, { ReactNode } from "react";
 import { ScrollView, View, useWindowDimensions } from "react-native";
 
 import AnimatedContainer from "../../../shared/components/container/AnimatedContainer";
@@ -13,16 +13,32 @@ export type OverviewEntry<K extends string> = {
   icon: string;
   title: string;
   description: string;
+  /** Replaces the chevron, e.g. with action buttons. */
+  trailing?: ReactNode;
+  /** Icon on the right; `null` hides it. Defaults to a chevron. */
+  rightIcon?: string | null;
+  /** Overrides `onOpen` for this entry. */
+  onPress?: () => void;
 };
 
 type Props<K extends string> = {
   title: string;
   entries: OverviewEntry<K>[];
   onOpen: (key: K) => void;
+  /** Actions in the header, right aligned. */
+  headerRight?: ReactNode;
+  /** Rendered below the entries inside the scroll area. */
+  children?: ReactNode;
 };
 
 /** Top level overview screen: a header and one tappable card per entry. */
-function OverviewList<K extends string>({ title, entries, onOpen }: Props<K>) {
+function OverviewList<K extends string>({
+  title,
+  entries,
+  onOpen,
+  headerRight,
+  children,
+}: Props<K>) {
   const { theme, darkmode } = useTheme();
   const { width } = useWindowDimensions();
 
@@ -33,7 +49,7 @@ function OverviewList<K extends string>({ title, entries, onOpen }: Props<K>) {
         style={darkmode ? "light" : "dark"}
         translucent
       />
-      <Header title={title} />
+      <Header title={title}>{headerRight}</Header>
       <View
         style={{
           flex: 1,
@@ -57,12 +73,14 @@ function OverviewList<K extends string>({ title, entries, onOpen }: Props<K>) {
               key={entry.key}
               leadingIcon={entry.icon}
               subtitle={entry.description}
-              rightIcon="chevron-right"
-              onPress={() => onOpen(entry.key)}
+              rightIcon={entry.rightIcon === undefined ? "chevron-right" : entry.rightIcon}
+              trailing={entry.trailing}
+              onPress={entry.onPress ?? (() => onOpen(entry.key))}
             >
               {entry.title}
             </SettingsItem>
           ))}
+          {children}
         </ScrollView>
       </View>
     </AnimatedContainer>

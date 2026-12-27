@@ -6,6 +6,8 @@ import {
   normalizeHotkeySettings,
 } from "../platform/hotkeys";
 import { logger } from "../logging/logger";
+import { DEFAULT_ENABLED_TOOLS, ToolKey } from "../../features/tools/model/toolRegistry";
+import { normalizeEnabledTools } from "../../features/tools/model/toolLayout";
 
 type EnumDef<V extends readonly string[], D extends V[number]> = {
   readonly type: "enum";
@@ -144,6 +146,11 @@ export const storeSchema = {
     validate: (v: unknown): v is ModulesEnum[] =>
       normalizeFavoriteModules(v) !== null,
   },
+  TOOLS_ENABLED: {
+    type: "json",
+    default: [...DEFAULT_ENABLED_TOOLS] as ToolKey[],
+    validate: (v: unknown): v is ToolKey[] => normalizeEnabledTools(v) !== null,
+  },
   LANGUAGE: {
     type: "enum",
     values: ["en", "de"] as const,
@@ -260,6 +267,7 @@ const SETTINGS_RESET_KEYS = [
   "TWOFA_FILTER",
   "CARD_FILTER",
   "FAVORITE_MODULES",
+  "TOOLS_ENABLED",
   "LANGUAGE",
   "DATE_FORMAT",
   "TIME_FORMAT",

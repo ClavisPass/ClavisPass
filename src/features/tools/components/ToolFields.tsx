@@ -1,6 +1,6 @@
 import React from "react";
 import { Platform, View } from "react-native";
-import { Text, TextInput } from "react-native-paper";
+import { Button, Switch, Text, TextInput } from "react-native-paper";
 
 import CopyToClipboard from "../../../shared/components/buttons/CopyToClipboard";
 import AppChip from "../../../shared/components/chips/AppChip";
@@ -17,6 +17,7 @@ type InputProps = {
   multiline?: boolean;
   secureTextEntry?: boolean;
   mono?: boolean;
+  keyboardType?: "default" | "numeric" | "email-address";
 };
 
 /** Labelled text field. Multiline fields grow to a readable height. */
@@ -28,6 +29,7 @@ export function ToolInput({
   multiline,
   secureTextEntry,
   mono,
+  keyboardType,
 }: InputProps) {
   const { globalStyles, theme } = useTheme();
   return (
@@ -45,6 +47,7 @@ export function ToolInput({
         placeholder={placeholder}
         multiline={multiline}
         secureTextEntry={secureTextEntry}
+        keyboardType={keyboardType}
         autoCapitalize="none"
         autoCorrect={false}
         spellCheck={false}
@@ -153,5 +156,85 @@ export function ToolChipRow<T extends string>({
         ))}
       </View>
     </View>
+  );
+}
+
+/** Small explanatory text below a field. */
+export function ToolHint({
+  children,
+  color,
+}: {
+  children: React.ReactNode;
+  color?: string;
+}) {
+  const { theme } = useTheme();
+  return (
+    <Text
+      variant="bodySmall"
+      style={{
+        color: color ?? theme.colors.onSurfaceVariant,
+        paddingHorizontal: 8,
+      }}
+    >
+      {children}
+    </Text>
+  );
+}
+
+/** Label with a switch on the right. */
+export function ToolSwitchRow({
+  label,
+  value,
+  onValueChange,
+}: {
+  label: string;
+  value: boolean;
+  onValueChange: (value: boolean) => void;
+}) {
+  return (
+    <View
+      style={{
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        paddingHorizontal: 8,
+        minHeight: 44,
+        gap: 8,
+      }}
+    >
+      <Text variant="bodyLarge" style={[{ flex: 1 }, { userSelect: "none" } as any]}>
+        {label}
+      </Text>
+      <Switch value={value} onValueChange={onValueChange} />
+    </View>
+  );
+}
+
+/** Full width action button. */
+export function ToolButton({
+  children,
+  onPress,
+  icon,
+  loading,
+  disabled,
+  mode = "contained",
+}: {
+  children: React.ReactNode;
+  onPress: () => void;
+  icon?: string;
+  loading?: boolean;
+  disabled?: boolean;
+  mode?: "contained" | "contained-tonal" | "outlined" | "text";
+}) {
+  return (
+    <Button
+      mode={mode}
+      icon={icon}
+      onPress={onPress}
+      loading={loading}
+      disabled={disabled || loading}
+    >
+      {children}
+    </Button>
   );
 }
