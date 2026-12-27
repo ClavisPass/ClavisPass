@@ -1,5 +1,7 @@
 import React from "react";
+import { BackHandler, Platform } from "react-native";
 import {
+  CommonActions,
   NavigationContainer as ReactNavigationContainer,
   useNavigationContainerRef,
   type NavigationState,
@@ -19,6 +21,7 @@ import {
 } from "../../infrastructure/events/openAddValueBus";
 
 import ProfileMenu from "./ProfileMenu";
+import { findStackBackTarget } from "./backNavigation";
 
 const titlebarContentDragRoutes = new Set([
   "HomeStack",
@@ -78,6 +81,30 @@ function NavigationnContainer() {
 
     subscribeOpenAddValueRequest(openAddValue);
     return () => unsubscribeOpenAddValueRequest(openAddValue);
+  }, [navigationRef]);
+
+  // Android back: pop the inner stack first, switch tabs only afterwards.
+  React.useEffect(() => {
+    if (Platform.OS !== "android") return;
+
+    const subscription = BackHandler.addEventListener(
+      "hardwareBackPress",
+      () => {
+        if (!navigationRef.isReady()) return false;
+
+        const target = findStackBackTarget(navigationRef.getRootState() as any);
+        if (!target) return false;
+
+        navigationRef.dispatch({
+          ...CommonActions.goBack(),
+          target: target.stackKey,
+        });
+        if (target.returnTo) navigationRef.navigate(target.returnTo as never);
+        return true;
+      },
+    );
+
+    return () => subscription.remove();
   }, [navigationRef]);
 
   return (
