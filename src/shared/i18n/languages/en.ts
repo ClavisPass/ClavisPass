@@ -775,6 +775,8 @@ const en: TranslationSchema = {
     attachmentFileTooLarge: "This file is larger than {{limit}}.",
     attachmentEntryTooLarge:
       "This entry's attachments may be {{limit}} in total.",
+    attachmentStorageFull:
+      "Local storage is too full for this file ({{used}} of {{limit}}). Remove attachments or choose a smaller file.",
     attachmentTooMany: "Maximum {{count}} files per attachment module.",
     company: "Company",
     companyName: "Company name",

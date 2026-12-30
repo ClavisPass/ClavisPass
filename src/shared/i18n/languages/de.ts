@@ -793,6 +793,8 @@ const de: TranslationSchema = {
     attachmentFileTooLarge: "Diese Datei ist größer als {{limit}}.",
     attachmentEntryTooLarge:
       "Die Anhänge dieses Eintrags dürfen zusammen maximal {{limit}} groß sein.",
+    attachmentStorageFull:
+      "Der lokale Speicher ist für diese Datei zu knapp ({{used}} von {{limit}}). Entferne Anhänge oder wähle eine kleinere Datei.",
     attachmentTooMany: "Maximal {{count}} Dateien pro Anhang-Modul.",
     company: "Firma",
     companyName: "Firmenname",

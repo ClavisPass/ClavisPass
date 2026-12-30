@@ -11,6 +11,7 @@ import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
 import { HomeStackParamList } from "../../../../app/navigation/model/types";
 import { useTheme } from "../../../../app/providers/ThemeProvider";
+import { useVault } from "../../../../app/providers/VaultProvider";
 import TooltipIconButton from "../../../../shared/components/buttons/TooltipIconButton";
 import AnimatedPressable from "../../../../shared/components/AnimatedPressable";
 import createUniqueID from "../../../../shared/utils/createUniqueID";
@@ -23,6 +24,10 @@ import AttachmentModuleType, {
 } from "../../model/modules/AttachmentModuleType";
 import ModuleContainer from "../ModuleContainer";
 import { setAttachmentPreview } from "../../utils/attachmentPreviewStore";
+import {
+  checkAttachmentCapacity,
+  getSavedAttachmentBase64Length,
+} from "../../utils/vaultCapacity";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const MAX_ENTRY_ATTACHMENT_SIZE = 25 * 1024 * 1024;
@@ -213,6 +218,7 @@ function AttachmentModule(props: AttachmentModuleType & Props) {
     useNavigation<NativeStackNavigationProp<HomeStackParamList>>();
   const { theme } = useTheme();
   const { t } = useTranslation();
+  const vault = useVault();
   const [files, setFiles] = useState<AttachmentFile[]>(props.files ?? []);
   const [error, setError] = useState<string | null>(null);
 
@@ -270,6 +276,38 @@ function AttachmentModule(props: AttachmentModuleType & Props) {
           }),
         );
         return;
+      }
+
+      // Stop before the local vault storage overflows (see vaultCapacity.ts).
+      let saved: unknown = null;
+      try {
+        saved = vault.exportFullData();
+      } catch {
+        saved = null;
+      }
+      if (saved) {
+        const capacity = checkAttachmentCapacity({
+          platform: Platform.OS,
+          savedJsonLength: JSON.stringify(saved).length,
+          savedModuleBase64Length: getSavedAttachmentBase64Length(
+            saved,
+            props.id,
+          ),
+          currentModuleBase64Length: files.reduce(
+            (sum, item) => sum + item.dataBase64.length,
+            0,
+          ),
+          newFileBase64Length: file.dataBase64.length,
+        });
+        if (!capacity.fits) {
+          setError(
+            t("modules:attachmentStorageFull", {
+              used: formatBytes(capacity.projectedBytes),
+              limit: formatBytes(capacity.limitBytes),
+            }),
+          );
+          return;
+        }
       }
 
       setFiles((current) => [...current, file]);

@@ -709,6 +709,7 @@ export type TranslationSchema = {
     attachmentPreviewLoadingPdf: string;
     attachmentFileTooLarge: string;
     attachmentEntryTooLarge: string;
+    attachmentStorageFull: string;
     attachmentTooMany: string;
     company: string;
     companyName: string;
